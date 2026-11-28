@@ -114,6 +114,32 @@ export interface Certification {
   skills: string[];
 }
 
+export interface ProjectChallenge {
+  title: string;
+  problem: string;
+  solution: string;
+  result?: string;
+}
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+  description?: string;
+}
+export interface ProjectDetail {
+  role: string;
+  organization?: string;
+  period?: string;
+  projectType: 'professional' | 'personal';
+  overview: string;
+  features: string[];
+  responsibilities: string[];
+  challenges?: ProjectChallenge[];
+  achievements?: string[];
+  metrics?: ProjectMetric[];
+  gallery?: string[];
+}
+
 export interface PortfolioProject {
   id: string;
   name: string;
@@ -123,4 +149,5 @@ export interface PortfolioProject {
   imageUrl?: string;
   demoUrl?: string;
   sourceUrl?: string;
+  detail?: ProjectDetail;
 }

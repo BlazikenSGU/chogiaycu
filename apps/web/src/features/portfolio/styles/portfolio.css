@@ -115,3 +115,79 @@
     padding-block: 44px;
   }
 }
+
+
+/* ========================================
+   Project Detail Modal
+======================================== */
+
+.portfolio-root .pf-project-dialog {
+  position: fixed;
+  inset: 0;
+
+  width: min(960px, calc(100% - 32px));
+  max-width: none;
+
+  max-height: calc(100dvh - 48px);
+
+  margin: auto;
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--pf-border);
+  border-radius: 16px;
+
+  background: var(--pf-card);
+  color: var(--pf-foreground);
+
+  box-shadow: 0 24px 80px rgb(0 0 0 / 20%);
+}
+
+.portfolio-root .pf-project-dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+  backdrop-filter: blur(4px);
+}
+
+.portfolio-root .pf-project-dialog-layout {
+  display: flex;
+  flex-direction: column;
+
+  max-height: calc(100dvh - 50px);
+  min-height: 0;
+}
+
+.portfolio-root .pf-project-dialog[open] {
+  animation: pf-dialog-enter 180ms ease-out;
+}
+
+@keyframes pf-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-root .pf-project-dialog {
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 24px);
+
+    border-radius: 12px;
+  }
+
+  .portfolio-root .pf-project-dialog-layout {
+    max-height: calc(100dvh - 26px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-root .pf-project-dialog[open] {
+    animation: none;
+  }
+}
