@@ -3,8 +3,9 @@ import type {
   CareerItem,
   Education,
   Certification,
-  PortfolioProject,
 } from '../types/portfolio.types';
+
+export { PROJECTS } from './projects.config';
 
 export const PROFILE: PortfolioProfile = {
   fullName: 'Nguyen Nhat Truong',
@@ -110,90 +111,6 @@ export const EDUCATION: Education[] = [
 ];
 
 export const CERTIFICATIONS: Certification[] = [];
-
-export const PROJECTS: PortfolioProject[] = [
-  {
-    id: 's3work-system',
-    name: 'S3Work System Business Management',
-    imageUrl: '/portfolio/projects/s3work.webp',
-    category: 'Enterprise ERP & Multi-tenant SaaS',
-    description:
-      'An enterprise management platform built on the Frappe and ERPNext ecosystem, supporting ERP, CRM, HRMS, and multi-tenant business operations. Contributed as a Full Stack Developer and Development Team Lead, implementing tenant-level data isolation and optimizing database queries and API response times from 4,000ms to 200ms.',
-    technologies: [
-      'Python',
-      'Frappe Framework',
-      'ERPNext',
-      'React.js',
-      'Vue.js',
-      'Nginx',
-      'Kubernetes',
-      'Elasticsearch',
-    ],
-  },
-
-  {
-    id: 's3-onsuite',
-    name: 'S3 Onsuite',
-    imageUrl: '/portfolio/projects/s3-onsuite.webp',
-    category: 'Enterprise Business Management',
-    description:
-      'An enterprise management platform for a US-based client, integrating HRM, payroll, accounting, POS, and Omnichannel communication. Developed backend modules, independent Python services, RESTful APIs, Elasticsearch integrations, and automated data synchronization workflows.',
-    technologies: [
-      'PHP',
-      'Laravel',
-      'Python',
-      'FastAPI',
-      'Flask',
-      'Elasticsearch',
-      'Node.js',
-      'React.js',
-      'RESTful APIs',
-    ],
-  },
-
-  {
-    id: 'blazik-app',
-    name: 'Blazik App',
-    imageUrl: '/portfolio/projects/blazik-app.webp',
-    category: 'Modular Business Management Platform',
-    description:
-      'A personal project currently in development, designed to integrate independent business modules into a centralized administration system. Built with a modular Laravel architecture using Composer packages, reusable administrative interfaces, centralized authentication, RBAC, and automated deployment workflows.',
-    technologies: [
-      'PHP',
-      'Laravel 12',
-      'MySQL',
-      'Blade',
-      'Tailwind CSS',
-      'Alpine.js',
-      'Composer',
-      'GitHub Actions',
-    ],
-
-    demoUrl: 'https://blazikensgu.id.vn',
-  },
-
-  {
-    id: '72market',
-    name: '72Market',
-    imageUrl: '/portfolio/projects/72market.webp',
-    category: 'E-commerce Platform',
-    description:
-      'A football footwear e-commerce platform featuring product management, brand and category management, user authentication, and image management.',
-
-    technologies: [
-      'React',
-      'TypeScript',
-      'NestJS',
-      'PostgreSQL',
-      'Prisma',
-      'Tailwind CSS',
-      'ImageKit',
-      'Resend',
-    ],
-
-    demoUrl: '/',
-  },
-];
 
 export const RESUME_FACTS = [
   {
