@@ -110,33 +110,63 @@ export default function ProductQuickView({
                 : 'Không còn hàng'}
             </p>
 
-            <button
-              type="button"
-              disabled={
-                !isProductAvailable(product) ||
-                isAddingToCart
-              }
-              onClick={() => addToCart(product.id, 1)}
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-black px-5 py-4 text-sm font-semibold transition hover:bg-neutral-100 disabled:opacity-40"
-            >
-              <ShoppingBag size={18} />
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                disabled={
+                  !isProductAvailable(product) ||
+                  isAddingToCart
+                }
+                onClick={() => addToCart(product.id, 1)}
+                className="
+                  flex min-h-12 min-w-0
+                  cursor-pointer items-center justify-center
+                  gap-2 rounded-full border border-[#171717]
+                  px-3 py-3
+                  text-xs font-semibold
+                  transition-colors duration-200
+                  hover:bg-neutral-100
+                  active:scale-[0.98]
+                  disabled:cursor-not-allowed
+                  disabled:opacity-40
+                  sm:text-sm
+                "
+              >
+                <ShoppingBag
+                  size={18}
+                  className="shrink-0"
+                />
 
-              {isAddingToCart
-                ? 'Đang thêm...'
-                : isProductAvailable(product)
-                  ? 'Thêm vào giỏ hàng'
-                  : 'Hết hàng'}
-            </button>
+                {isAddingToCart
+                  ? 'Đang thêm...'
+                  : isProductAvailable(product)
+                    ? 'Thêm vào giỏ'
+                    : 'Hết hàng'}
+              </button>
 
-            <Link
-              to={getProductDetailPath(product)}
-              onClick={onClose}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#171717] px-5 py-4 text-sm font-semibold text-white transition hover:bg-neutral-800"
-            >
-              Xem chi tiết sản phẩm
+              <Link
+                to={getProductDetailPath(product)}
+                onClick={onClose}
+                className="
+                  flex min-h-12 min-w-0
+                  items-center justify-center
+                  gap-2 rounded-full bg-[#171717]
+                  px-3 py-3
+                  text-xs font-semibold text-white
+                  transition-colors duration-200
+                  hover:bg-neutral-700
+                  active:scale-[0.98]
+                  sm:text-sm
+                "
+              >
+                Xem chi tiết
 
-              <ArrowRight size={18} />
-            </Link>
+                <ArrowRight
+                  size={18}
+                  className="shrink-0"
+                />
+              </Link>
+            </div>
           </div>
         </div>
       )}
