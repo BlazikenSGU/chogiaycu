@@ -5,10 +5,14 @@ import type {
 import {
   getPrimaryImage,
   getDiscountPercent,
+  isProductAvailable
 } from '../utils/product.utils';
 
 import ProductImage from './ProductImage';
 import ProductPrice from './ProductPrice';
+
+import { ShoppingBag } from 'lucide-react';
+import { useAddToCart } from '../../cart/hooks/useAddToCart';
 
 interface Props {
   product: Product;
@@ -30,6 +34,11 @@ export default function ProductCard({
   function handleQuickView() {
     onQuickView(product.slug);
   }
+
+  const {
+    addToCart,
+    isPending: isAddingToCart,
+  } = useAddToCart();
 
   return (
     <article className="group min-w-0">
@@ -86,6 +95,24 @@ export default function ProductCard({
             originalPrice={product.originalPrice}
           />
         </div>
+
+        <button
+          type="button"
+          aria-label="Thêm vào giỏ hàng"
+          disabled={
+            !isProductAvailable(product) ||
+            isAddingToCart
+          }
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            addToCart(product.id, 1);
+          }}
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white transition hover:bg-neutral-800 disabled:opacity-40"
+        >
+          <ShoppingBag size={18} />
+        </button>
       </div>
     </article>
   );

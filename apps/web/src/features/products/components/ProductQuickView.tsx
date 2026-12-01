@@ -19,6 +19,8 @@ import ProductPrice from './ProductPrice';
 
 import ProductAttributes from './detail/ProductAttributes';
 import ProductDescription from './detail/ProductDescription';
+import { ShoppingBag } from 'lucide-react';
+import { useAddToCart } from '../../cart/hooks/useAddToCart';
 
 interface Props {
   slug: string;
@@ -40,6 +42,11 @@ export default function ProductQuickView({
   const notFound =
     isAxiosError(error) &&
     error.response?.status === 404;
+
+  const {
+    addToCart,
+    isPending: isAddingToCart,
+  } = useAddToCart();
 
   return (
     <Modal
@@ -102,6 +109,24 @@ export default function ProductQuickView({
                 ? `Còn ${product.stock} sản phẩm`
                 : 'Không còn hàng'}
             </p>
+
+            <button
+              type="button"
+              disabled={
+                !isProductAvailable(product) ||
+                isAddingToCart
+              }
+              onClick={() => addToCart(product.id, 1)}
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-black px-5 py-4 text-sm font-semibold transition hover:bg-neutral-100 disabled:opacity-40"
+            >
+              <ShoppingBag size={18} />
+
+              {isAddingToCart
+                ? 'Đang thêm...'
+                : isProductAvailable(product)
+                  ? 'Thêm vào giỏ hàng'
+                  : 'Hết hàng'}
+            </button>
 
             <Link
               to={getProductDetailPath(product)}

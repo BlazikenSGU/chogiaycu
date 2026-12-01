@@ -34,6 +34,7 @@ import ProductAttributes from '../components/detail/ProductAttributes';
 import ProductQuantity from '../components/detail/ProductQuantity';
 import ProductPurchaseBar from '../components/detail/ProductPurchaseBar';
 import ProductDetailSkeleton from '../components/detail/ProductDetailSkeleton';
+import { useAddToCart } from '../../cart/hooks/useAddToCart';
 
 import ErrorState from '../../../components/common/ErrorState';
 import Footer from '../../../components/layout/Footer';
@@ -134,8 +135,13 @@ function ProductDetailContent({
   const originalTotalPrice =
     product.originalPrice !== null
       ? product.originalPrice *
-        quantity.quantity
+      quantity.quantity
       : null;
+
+  const {
+    addToCart,
+    isPending: isAddingToCart,
+  } = useAddToCart();
 
   return (
     <>
@@ -207,6 +213,13 @@ function ProductDetailContent({
             totalPrice={quantity.totalPrice}
             originalTotalPrice={originalTotalPrice}
             available={available}
+            isPending={isAddingToCart}
+            onAddToCart={() =>
+              addToCart(
+                product.id,
+                quantity.quantity,
+              )
+            }
           />
 
         </section>

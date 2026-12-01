@@ -22,6 +22,7 @@ model User {
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updateAt  DateTime @updatedAt
+  cart      Cart?
 
   emailVerifiedAt           DateTime?
   emailVerificationRequired Boolean                 @default(false)
@@ -97,8 +98,10 @@ model Product {
   brand            Brand          @relation(fields: [brandId], references: [id], onDelete: Restrict)
   category         Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   images           ProductImage[]
-  createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
+  cartItems        CartItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([brandId])
   @@index([categoryId])
@@ -207,4 +210,33 @@ model EmailVerificationToken {
 
   @@index([expiresAt])
   @@map("email_verification_tokens")
+}
+
+model Cart {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  items CartItem[]
+
+  @@map("carts")
+}
+
+model CartItem {
+  id        String   @id @default(uuid())
+  cartId    String
+  productId String
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  cart    Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, productId])
+  @@index([productId])
+  @@map("cart_items")
 }
