@@ -120,7 +120,7 @@ export default function ProductCard({
           onClick={() => addToCart(product.id, 1)}
           className="
             absolute bottom-3 right-3 z-10
-            flex h-9 w-9
+            flex h-8 w-8
             cursor-pointer items-center justify-center
             rounded-full bg-[#171717] text-white
             shadow-sm
@@ -129,18 +129,18 @@ export default function ProductCard({
             active:scale-90
             disabled:cursor-not-allowed
             disabled:opacity-40
-            md:h-10 md:w-10
+            md:h-8 md:w-8
           "
         >
           {isAddingToCart ? (
             <LoaderCircle
-              size={17}
+              size={14}
               className="animate-spin"
             />
           ) : (
             <ShoppingBag
-              size={17}
-              strokeWidth={1.8}
+              size={14}
+              strokeWidth={2}
             />
           )}
         </button>

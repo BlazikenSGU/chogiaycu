@@ -1,10 +1,23 @@
 import toast, { Toaster, ToastBar, useToasterStore } from 'react-hot-toast';
 import { X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { TOAST_CONFIG } from '../../config/toast.config';
 
 export default function AppToaster() {
     const popoverRef = useRef<HTMLDivElement>(null);
     const { toasts } = useToasterStore();
+
+    useEffect(() => {
+        const visibleToasts = toasts.filter((item) => item.visible);
+
+        if (visibleToasts.length <= TOAST_CONFIG.maxVisible) return;
+
+        const excessToasts = [...visibleToasts].sort((a, b) => b.createdAt - a.createdAt).slice(TOAST_CONFIG.maxVisible);
+
+        excessToasts.forEach((item) => {
+            toast.remove(item.id);
+        });
+    })
 
     const hasVisibleToast = toasts.some((toast) => toast.visible);
 
@@ -46,7 +59,7 @@ export default function AppToaster() {
                     zIndex: 99999,
                 }}
                 toastOptions={{
-                    duration: 4000,
+                    duration: TOAST_CONFIG.duration.default,
 
                     style: {
                         background: '#ffffff',
@@ -62,7 +75,7 @@ export default function AppToaster() {
                     },
 
                     success: {
-                        duration: 4000,
+                        duration: TOAST_CONFIG.duration.success,
                         style: {
                             border: '1px solid #16a34a',
                         },
@@ -73,7 +86,7 @@ export default function AppToaster() {
                     },
 
                     error: {
-                        duration: 6000,
+                        duration: TOAST_CONFIG.duration.error,
                         style: {
                             border: '1px solid #dc2626',
                         },
@@ -84,7 +97,7 @@ export default function AppToaster() {
                     },
 
                     loading: {
-                        duration: Infinity,
+                        duration: TOAST_CONFIG.duration.loading,
                         style: {
                             border: '1px solid #64748b',
                         },
