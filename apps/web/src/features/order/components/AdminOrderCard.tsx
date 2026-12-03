@@ -14,6 +14,8 @@ import type {
 
 import OrderStatusBadge from './OrderStatusBadge';
 import AdminOrderPayment from './AdminOrderPayment';
+import CollectionCard from '../../../components/layout/CollectionCard';
+import CollectionField from '../../../components/layout/CollectionField';
 
 interface Props {
     order: {
@@ -39,77 +41,47 @@ export default function AdminOrderCard({
     actions,
 }: Props) {
     return (
-        <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white p-3">
+        <CollectionCard actions={actions}>
 
-            {/* Header */}
-            <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gray-100">
-                        <ShoppingBag
-                            size={16}
-                            className="text-gray-500"
-                        />
-                    </div>
+            <div className="flex size-9 items-center justify-center rounded-lg bg-gray-100">
+                <ShoppingBag
+                    size={18}
+                    className="text-gray-500"
+                />
+            </div>
 
-                    <span className="text-xs font-medium text-gray-500">
-                        Đơn hàng
-                    </span>
-                </div>
-
+            <div className="space-y-1">
                 <p className="break-all text-xs font-semibold text-gray-900">
                     {order.orderNumber}
                 </p>
 
-                <p className="break-words text-[11px] text-gray-400">
+                <p className="text-[11px] text-gray-400">
                     {formatOrderDate(order.createdAt)}
                 </p>
-
-                <OrderStatusBadge
-                    status={order.status}
-                />
             </div>
 
-            {/* Customer */}
-            <div className="mt-3 space-y-1 border-t border-gray-100 pt-3">
-                <p className="text-[11px] text-gray-400">
-                    Khách hàng
-                </p>
+            <OrderStatusBadge status={order.status} />
 
-                <p className="break-words text-xs font-medium text-gray-900">
-                    {order.recipient.name}
-                </p>
+            <CollectionField label="Khách hàng">
+                {order.recipient.name}
 
-                <p className="break-all text-xs text-gray-500">
+                <p className="mt-1 break-all text-xs text-gray-500">
                     {order.recipient.phone}
                 </p>
-            </div>
+            </CollectionField>
 
-            {/* Payment */}
-            <div className="mt-3 space-y-1">
-                <p className="text-[11px] text-gray-400">
-                    Thanh toán
-                </p>
-
+            <CollectionField label="Thanh toán">
                 <AdminOrderPayment
                     payment={order.payment}
                 />
-            </div>
+            </CollectionField>
 
-            {/* Total amount */}
-            <div className="mt-3 border-t border-gray-100 pt-3">
-                <p className="text-[11px] text-gray-400">
-                    Tổng tiền
-                </p>
-
-                <p className="mt-1 break-words text-sm font-bold text-gray-900">
+            <CollectionField label="Tổng tiền">
+                <span className="text-sm font-bold text-gray-900">
                     {formatMoney(order.totalAmount)}
-                </p>
-            </div>
+                </span>
+            </CollectionField>
 
-            {/* Actions */}
-            <div className="mt-auto pt-4">
-                {actions}
-            </div>
-        </article>
+        </CollectionCard>
     );
 }

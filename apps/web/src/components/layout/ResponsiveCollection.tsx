@@ -10,9 +10,10 @@ export default function ResponsiveCollection({
     mobile,
 }: ResponsiveCollectionProps) {
     return (
-        <>
+        <div className="min-w-0 w-full">
+
             {/* Mobile & Tablet */}
-            <div className="grid grid-cols-2 gap-3 p-3 lg:hidden">
+            <div className="grid min-w-0 grid-cols-2 gap-2 p-2 sm:gap-3 sm:p-4 lg:hidden">
                 {mobile}
             </div>
 
@@ -20,6 +21,7 @@ export default function ResponsiveCollection({
             <div className="hidden min-w-0 lg:block">
                 {desktop}
             </div>
-        </>
+
+        </div>
     );
 }
