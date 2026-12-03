@@ -9,6 +9,7 @@ import {
   Bell,
   Heart,
   LogOut,
+  ShoppingBag,
 } from 'lucide-react';
 
 import {
@@ -135,6 +136,15 @@ export default function HomeHeader() {
               >
                 <UserRound size={18} />
                 Thông tin cá nhân
+              </Link>
+
+              <Link
+                to="/orders"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm hover:bg-neutral-100"
+              >
+                <ShoppingBag size={18} />
+                Đơn hàng của tôi
               </Link>
 
               <button

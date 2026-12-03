@@ -7,11 +7,15 @@ import {
 interface Props {
   selectedCount: number;
   totalPrice: number;
+  onCheckout?: () => void;
+  disabled?: boolean;
 }
 
 export default function CartSummary({
   selectedCount,
   totalPrice,
+  onCheckout,
+  disabled=false,
 }: Props) {
   return (
     <aside className="rounded-3xl border border-neutral-200 bg-white p-6 md:sticky md:top-6">
@@ -55,15 +59,12 @@ export default function CartSummary({
 
       <button
         type="button"
-        disabled
+        onClick={onCheckout}
+        disabled={disabled || selectedCount === 0}
         className="mt-6 w-full rounded-full bg-black py-4 text-sm font-semibold text-white disabled:opacity-50"
       >
         Thanh toán ({selectedCount})
       </button>
-
-      <p className="mt-2 text-center text-xs text-neutral-400">
-        Chức năng thanh toán đang phát triển
-      </p>
 
       <Link
         to="/"

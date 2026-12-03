@@ -283,11 +283,6 @@ export type EmailVerificationTokenUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type EmailVerificationTokenNullableScalarRelationFilter = {
-  is?: Prisma.EmailVerificationTokenWhereInput | null
-  isNot?: Prisma.EmailVerificationTokenWhereInput | null
-}
-
 export type EmailVerificationTokenCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -310,6 +305,11 @@ export type EmailVerificationTokenMinOrderByAggregateInput = {
   tokenHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type EmailVerificationTokenNullableScalarRelationFilter = {
+  is?: Prisma.EmailVerificationTokenWhereInput | null
+  isNot?: Prisma.EmailVerificationTokenWhereInput | null
 }
 
 export type EmailVerificationTokenCreateNestedOneWithoutUserInput = {

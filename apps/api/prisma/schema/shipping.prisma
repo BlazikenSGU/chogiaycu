@@ -1,0 +1,17 @@
+model ShippingMethod {
+  id            String  @id @default(uuid())
+  code          String  @unique
+  name          String
+  description   String?
+  fee           Int
+  estimatedDays String
+  isActive      Boolean @default(true)
+  sortOrder     Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders Order[]
+
+  @@map("shipping_method")
+}

@@ -37,7 +37,7 @@ import ProductDetailSkeleton from '../components/detail/ProductDetailSkeleton';
 import { useAddToCart } from '../../cart/hooks/useAddToCart';
 
 import ErrorState from '../../../components/common/ErrorState';
-import Footer from '../../../components/layout/Footer';
+import Footer from '../../../app/layouts/components/Footer';
 
 export default function ProductDetailPage() {
   const { slug = '' } =
@@ -106,12 +106,7 @@ export default function ProductDetailPage() {
 
       </main>
 
-      <div className={product && !isError
-        ? 'pb-32 md:pb-0'
-        : ''}
-      >
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }

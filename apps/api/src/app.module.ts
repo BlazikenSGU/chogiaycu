@@ -12,6 +12,15 @@ import { ProductsModule } from './products/products.module.js';
 import { UploadsModule } from './uploads/uploads.module.js';
 import { HealthModule } from './health/health.module.js';
 import { CartModule } from './cart/cart.module.js';
+import { AddressesModule } from './addresses/addresses.module.js';
+import { ShippingModule } from './shipping/shipping.module.js';
+import { PromotionsModule } from './promotions/promotions.module.js';
+import { CheckoutModule } from './checkout/checkout.module.js';
+import { OrdersModule } from './orders/orders.module.js';
+import { PaymentsModule } from './payments/payments.module.js';
+import { InvoicesModule } from './invoices/invoices.module.js';
+import { ScheduleModule } from '@nestjs/schedule';
+import { ReviewsModule } from './reviews/reviews.module.js';
 
 @Module({
   imports: [
@@ -27,6 +36,15 @@ import { CartModule } from './cart/cart.module.js';
     UploadsModule,
     HealthModule,
     CartModule,
+    AddressesModule,
+    ShippingModule,
+    PromotionsModule,
+    CheckoutModule,
+    OrdersModule,
+    PaymentsModule,
+    InvoicesModule,
+    ScheduleModule.forRoot(),
+    ReviewsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,0 +1,20 @@
+model ProductReview {
+  id          String   @id @default(uuid())
+  orderItemId String   @unique
+  userId      String
+  productId   String?
+  rating      Int
+  comment     String?  @db.Text
+  imageUrls   String[] @default([])
+  isVisible   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItem OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Restrict)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  product   Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([productId, isVisible, createdAt])
+  @@index([userId, createdAt])
+  @@map("product_reviews")
+}
