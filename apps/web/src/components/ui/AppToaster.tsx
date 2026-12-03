@@ -17,7 +17,7 @@ export default function AppToaster() {
         excessToasts.forEach((item) => {
             toast.remove(item.id);
         });
-    })
+    },[toasts]);
 
     const hasVisibleToast = toasts.some((toast) => toast.visible);
 

@@ -61,8 +61,9 @@ export const notify = {
         });
     },
 
-    loading(message: string) {
+    loading(message: string, key?: string) {
         return toast.loading(message, {
+            id: createToastId('loading', key ?? message),
             duration: TOAST_CONFIG.duration.loading,
         });
     },
