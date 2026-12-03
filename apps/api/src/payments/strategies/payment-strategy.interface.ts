@@ -12,6 +12,11 @@ export interface PaymentContext {
     paymentStatus: PaymentStatus;
     amount: number;
     expiresAt: Date | null;
+    bankBin?: string | null;
+    bankName?: string | null;
+    accountNumber?: string | null;
+    accountName?: string | null;
+    qrTemplate?: string | null;
 }
 
 export interface PaymentInstructions {

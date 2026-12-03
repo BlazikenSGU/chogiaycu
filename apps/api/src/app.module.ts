@@ -21,6 +21,7 @@ import { PaymentsModule } from './payments/payments.module.js';
 import { InvoicesModule } from './invoices/invoices.module.js';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ReviewsModule } from './reviews/reviews.module.js';
+import { SettingsModule } from './settings/settings.module.js';
 
 @Module({
   imports: [
@@ -45,6 +46,7 @@ import { ReviewsModule } from './reviews/reviews.module.js';
     InvoicesModule,
     ScheduleModule.forRoot(),
     ReviewsModule,
+    SettingsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

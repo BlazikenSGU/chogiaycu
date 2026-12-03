@@ -164,10 +164,22 @@ export default function AdminLayout() {
         </div>
 
         <div className="space-y-2 border-t border-white/10 p-4">
-          <div className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm text-gray-600">
+          <NavLink
+            to="/admin/settings"
+            onClick={() => setSidebarOpen(false)}
+            className={({ isActive }) =>
+              `flex items-center gap-3 rounded-xl
+              px-4 py-3 text-sm font-medium
+              transition-colors
+              ${isActive
+                ? 'bg-white text-black'
+                : 'text-gray-400 hover:bg-white/10 hover:text-white'
+              }`
+            }
+          >
             <Settings size={19} />
             <span>Cài đặt</span>
-          </div>
+          </NavLink>
 
           <button
             type="button"
@@ -197,7 +209,9 @@ export default function AdminLayout() {
               <span className="text-gray-400">Admin</span>
               <ChevronRight size={15} className="text-gray-400" />
               <span className="font-medium text-black">
-                {currentPage?.label ?? 'Dashboard'}
+                {location.pathname.startsWith('/admin/settings')
+                  ? 'Cài đặt'
+                  : currentPage?.label ?? 'Dashboard'}
               </span>
             </div>
           </div>

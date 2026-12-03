@@ -34,6 +34,9 @@ import { ConfigService } from '@nestjs/config';
 import {
   OrderHistoryWriter,
 } from './domain/order-history.writer.js';
+import {
+  PaymentSettingsService,
+} from '../settings/services/payment-settings.service.js';
 
 @Injectable()
 export class OrdersService {
@@ -41,6 +44,8 @@ export class OrdersService {
     private readonly prisma: PrismaService,
     private readonly checkout: CheckoutService,
     private readonly config: ConfigService,
+    private readonly paymentSettings: PaymentSettingsService,
+
   ) { }
 
   private getPaymentTimeoutMs(): number {
@@ -98,6 +103,11 @@ export class OrdersService {
 
               return existing;
             }
+
+            const bankSnapshot =
+              dto.paymentMethod === PaymentMethod.BANK_TRANSFER
+                ? await this.paymentSettings.requireBankTransfer(tx)
+                : null;
 
             const preview = await this.checkout.preview(
               userId,
@@ -208,6 +218,7 @@ export class OrdersService {
                     paymentNumber: `PAY-${randomUUID()}`,
                     method: dto.paymentMethod,
                     amount: preview.totalAmount,
+                    ...(bankSnapshot ?? {}),
                   },
                 },
               },

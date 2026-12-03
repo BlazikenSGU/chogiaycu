@@ -70,6 +70,7 @@ export const ModelName = {
   ProductImage: 'ProductImage',
   Promotion: 'Promotion',
   ProductReview: 'ProductReview',
+  PaymentSettings: 'PaymentSettings',
   ShippingMethod: 'ShippingMethod',
   User: 'User'
 } as const
@@ -316,6 +317,11 @@ export const PaymentScalarFieldEnum = {
   confirmedBy: 'confirmedBy',
   paidAt: 'paidAt',
   failedAt: 'failedAt',
+  bankBin: 'bankBin',
+  bankName: 'bankName',
+  accountNumber: 'accountNumber',
+  accountName: 'accountName',
+  qrTemplate: 'qrTemplate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -393,6 +399,22 @@ export const ProductReviewScalarFieldEnum = {
 } as const
 
 export type ProductReviewScalarFieldEnum = (typeof ProductReviewScalarFieldEnum)[keyof typeof ProductReviewScalarFieldEnum]
+
+
+export const PaymentSettingsScalarFieldEnum = {
+  id: 'id',
+  bankTransferEnabled: 'bankTransferEnabled',
+  bankBin: 'bankBin',
+  bankName: 'bankName',
+  accountNumber: 'accountNumber',
+  accountName: 'accountName',
+  qrTemplate: 'qrTemplate',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentSettingsScalarFieldEnum = (typeof PaymentSettingsScalarFieldEnum)[keyof typeof PaymentSettingsScalarFieldEnum]
 
 
 export const ShippingMethodScalarFieldEnum = {

@@ -45,6 +45,11 @@ export type PaymentMinAggregateOutputType = {
   confirmedBy: string | null
   paidAt: Date | null
   failedAt: Date | null
+  bankBin: string | null
+  bankName: string | null
+  accountNumber: string | null
+  accountName: string | null
+  qrTemplate: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,6 +65,11 @@ export type PaymentMaxAggregateOutputType = {
   confirmedBy: string | null
   paidAt: Date | null
   failedAt: Date | null
+  bankBin: string | null
+  bankName: string | null
+  accountNumber: string | null
+  accountName: string | null
+  qrTemplate: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -75,6 +85,11 @@ export type PaymentCountAggregateOutputType = {
   confirmedBy: number
   paidAt: number
   failedAt: number
+  bankBin: number
+  bankName: number
+  accountNumber: number
+  accountName: number
+  qrTemplate: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -100,6 +115,11 @@ export type PaymentMinAggregateInputType = {
   confirmedBy?: true
   paidAt?: true
   failedAt?: true
+  bankBin?: true
+  bankName?: true
+  accountNumber?: true
+  accountName?: true
+  qrTemplate?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -115,6 +135,11 @@ export type PaymentMaxAggregateInputType = {
   confirmedBy?: true
   paidAt?: true
   failedAt?: true
+  bankBin?: true
+  bankName?: true
+  accountNumber?: true
+  accountName?: true
+  qrTemplate?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -130,6 +155,11 @@ export type PaymentCountAggregateInputType = {
   confirmedBy?: true
   paidAt?: true
   failedAt?: true
+  bankBin?: true
+  bankName?: true
+  accountNumber?: true
+  accountName?: true
+  qrTemplate?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -232,6 +262,11 @@ export type PaymentGroupByOutputType = {
   confirmedBy: string | null
   paidAt: Date | null
   failedAt: Date | null
+  bankBin: string | null
+  bankName: string | null
+  accountNumber: string | null
+  accountName: string | null
+  qrTemplate: string | null
   createdAt: Date
   updatedAt: Date
   _count: PaymentCountAggregateOutputType | null
@@ -270,6 +305,11 @@ export type PaymentWhereInput = {
   confirmedBy?: Prisma.StringNullableFilter<"Payment"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   failedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  bankBin?: Prisma.StringNullableFilter<"Payment"> | string | null
+  bankName?: Prisma.StringNullableFilter<"Payment"> | string | null
+  accountNumber?: Prisma.StringNullableFilter<"Payment"> | string | null
+  accountName?: Prisma.StringNullableFilter<"Payment"> | string | null
+  qrTemplate?: Prisma.StringNullableFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
@@ -286,6 +326,11 @@ export type PaymentOrderByWithRelationInput = {
   confirmedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   failedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankBin?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankName?: Prisma.SortOrderInput | Prisma.SortOrder
+  accountNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  accountName?: Prisma.SortOrderInput | Prisma.SortOrder
+  qrTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   order?: Prisma.OrderOrderByWithRelationInput
@@ -305,6 +350,11 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   confirmedBy?: Prisma.StringNullableFilter<"Payment"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   failedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
+  bankBin?: Prisma.StringNullableFilter<"Payment"> | string | null
+  bankName?: Prisma.StringNullableFilter<"Payment"> | string | null
+  accountNumber?: Prisma.StringNullableFilter<"Payment"> | string | null
+  accountName?: Prisma.StringNullableFilter<"Payment"> | string | null
+  qrTemplate?: Prisma.StringNullableFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
@@ -321,6 +371,11 @@ export type PaymentOrderByWithAggregationInput = {
   confirmedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   failedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankBin?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankName?: Prisma.SortOrderInput | Prisma.SortOrder
+  accountNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  accountName?: Prisma.SortOrderInput | Prisma.SortOrder
+  qrTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PaymentCountOrderByAggregateInput
@@ -344,6 +399,11 @@ export type PaymentScalarWhereWithAggregatesInput = {
   confirmedBy?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
   failedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
+  bankBin?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  bankName?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  accountNumber?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  accountName?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  qrTemplate?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Payment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Payment"> | Date | string
 }
@@ -358,6 +418,11 @@ export type PaymentCreateInput = {
   confirmedBy?: string | null
   paidAt?: Date | string | null
   failedAt?: Date | string | null
+  bankBin?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  accountName?: string | null
+  qrTemplate?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   order: Prisma.OrderCreateNestedOneWithoutPaymentInput
@@ -374,6 +439,11 @@ export type PaymentUncheckedCreateInput = {
   confirmedBy?: string | null
   paidAt?: Date | string | null
   failedAt?: Date | string | null
+  bankBin?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  accountName?: string | null
+  qrTemplate?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -388,6 +458,11 @@ export type PaymentUpdateInput = {
   confirmedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bankBin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutPaymentNestedInput
@@ -404,6 +479,11 @@ export type PaymentUncheckedUpdateInput = {
   confirmedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bankBin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -419,6 +499,11 @@ export type PaymentCreateManyInput = {
   confirmedBy?: string | null
   paidAt?: Date | string | null
   failedAt?: Date | string | null
+  bankBin?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  accountName?: string | null
+  qrTemplate?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -433,6 +518,11 @@ export type PaymentUpdateManyMutationInput = {
   confirmedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bankBin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -448,6 +538,11 @@ export type PaymentUncheckedUpdateManyInput = {
   confirmedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bankBin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -468,6 +563,11 @@ export type PaymentCountOrderByAggregateInput = {
   confirmedBy?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   failedAt?: Prisma.SortOrder
+  bankBin?: Prisma.SortOrder
+  bankName?: Prisma.SortOrder
+  accountNumber?: Prisma.SortOrder
+  accountName?: Prisma.SortOrder
+  qrTemplate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -487,6 +587,11 @@ export type PaymentMaxOrderByAggregateInput = {
   confirmedBy?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   failedAt?: Prisma.SortOrder
+  bankBin?: Prisma.SortOrder
+  bankName?: Prisma.SortOrder
+  accountNumber?: Prisma.SortOrder
+  accountName?: Prisma.SortOrder
+  qrTemplate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -502,6 +607,11 @@ export type PaymentMinOrderByAggregateInput = {
   confirmedBy?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   failedAt?: Prisma.SortOrder
+  bankBin?: Prisma.SortOrder
+  bankName?: Prisma.SortOrder
+  accountNumber?: Prisma.SortOrder
+  accountName?: Prisma.SortOrder
+  qrTemplate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -560,6 +670,11 @@ export type PaymentCreateWithoutOrderInput = {
   confirmedBy?: string | null
   paidAt?: Date | string | null
   failedAt?: Date | string | null
+  bankBin?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  accountName?: string | null
+  qrTemplate?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -574,6 +689,11 @@ export type PaymentUncheckedCreateWithoutOrderInput = {
   confirmedBy?: string | null
   paidAt?: Date | string | null
   failedAt?: Date | string | null
+  bankBin?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  accountName?: string | null
+  qrTemplate?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -604,6 +724,11 @@ export type PaymentUpdateWithoutOrderInput = {
   confirmedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bankBin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -618,6 +743,11 @@ export type PaymentUncheckedUpdateWithoutOrderInput = {
   confirmedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bankBin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -635,6 +765,11 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   confirmedBy?: boolean
   paidAt?: boolean
   failedAt?: boolean
+  bankBin?: boolean
+  bankName?: boolean
+  accountNumber?: boolean
+  accountName?: boolean
+  qrTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
@@ -651,6 +786,11 @@ export type PaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   confirmedBy?: boolean
   paidAt?: boolean
   failedAt?: boolean
+  bankBin?: boolean
+  bankName?: boolean
+  accountNumber?: boolean
+  accountName?: boolean
+  qrTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
@@ -667,6 +807,11 @@ export type PaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   confirmedBy?: boolean
   paidAt?: boolean
   failedAt?: boolean
+  bankBin?: boolean
+  bankName?: boolean
+  accountNumber?: boolean
+  accountName?: boolean
+  qrTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
@@ -683,11 +828,16 @@ export type PaymentSelectScalar = {
   confirmedBy?: boolean
   paidAt?: boolean
   failedAt?: boolean
+  bankBin?: boolean
+  bankName?: boolean
+  accountNumber?: boolean
+  accountName?: boolean
+  qrTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "paymentNumber" | "method" | "status" | "amount" | "transactionRef" | "confirmedBy" | "paidAt" | "failedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
+export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "paymentNumber" | "method" | "status" | "amount" | "transactionRef" | "confirmedBy" | "paidAt" | "failedAt" | "bankBin" | "bankName" | "accountNumber" | "accountName" | "qrTemplate" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
 export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
 }
@@ -714,6 +864,11 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     confirmedBy: string | null
     paidAt: Date | null
     failedAt: Date | null
+    bankBin: string | null
+    bankName: string | null
+    accountNumber: string | null
+    accountName: string | null
+    qrTemplate: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["payment"]>
@@ -1150,6 +1305,11 @@ export interface PaymentFieldRefs {
   readonly confirmedBy: Prisma.FieldRef<"Payment", 'String'>
   readonly paidAt: Prisma.FieldRef<"Payment", 'DateTime'>
   readonly failedAt: Prisma.FieldRef<"Payment", 'DateTime'>
+  readonly bankBin: Prisma.FieldRef<"Payment", 'String'>
+  readonly bankName: Prisma.FieldRef<"Payment", 'String'>
+  readonly accountNumber: Prisma.FieldRef<"Payment", 'String'>
+  readonly accountName: Prisma.FieldRef<"Payment", 'String'>
+  readonly qrTemplate: Prisma.FieldRef<"Payment", 'String'>
   readonly createdAt: Prisma.FieldRef<"Payment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Payment", 'DateTime'>
 }

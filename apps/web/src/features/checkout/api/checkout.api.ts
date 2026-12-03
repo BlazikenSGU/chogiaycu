@@ -7,6 +7,7 @@ import type {
     Promotion,
     CheckoutPreview,
     CheckoutPreviewDto,
+    PaymentMethodOption
 } from '../types/checkout.types';
 
 export const checkoutApi = {
@@ -78,6 +79,15 @@ export const checkoutApi = {
             await api.post<CheckoutPreview>(
                 '/checkout/preview',
                 data,
+            );
+
+        return response.data;
+    },
+
+    async getPaymentMethods() {
+        const response =
+            await api.get<PaymentMethodOption[]>(
+                '/payment-methods',
             );
 
         return response.data;

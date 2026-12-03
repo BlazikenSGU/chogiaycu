@@ -5,10 +5,6 @@ import {
 } from '@nestjs/common';
 
 import {
-    ConfigService,
-} from '@nestjs/config';
-
-import {
     OrderStatus,
     PaymentMethod,
     PaymentStatus,
@@ -27,49 +23,34 @@ export class BankTransferPaymentStrategy
     readonly method =
         PaymentMethod.BANK_TRANSFER;
 
-    constructor(
-        private readonly config: ConfigService,
-    ) {}
-
     getInstructions(
         context: PaymentContext,
     ): PaymentInstructions {
         this.validateConfirmation(context);
 
         const bankBin =
-            this.config.get<string>(
-                'PAYMENT_BANK_BIN',
-            )?.trim();
-
-        const accountNumber =
-            this.config.get<string>(
-                'PAYMENT_BANK_ACCOUNT_NUMBER',
-            )?.trim();
-
-        const accountName =
-            this.config.get<string>(
-                'PAYMENT_BANK_ACCOUNT_NAME',
-            )?.trim();
+            context.bankBin?.trim();
 
         const bankName =
-            this.config.get<string>(
-                'PAYMENT_BANK_NAME',
-            )?.trim();
+            context.bankName?.trim();
+
+        const accountNumber =
+            context.accountNumber?.trim();
+
+        const accountName =
+            context.accountName?.trim();
 
         const template =
-            this.config.get<string>(
-                'PAYMENT_QR_TEMPLATE',
-                'compact2',
-            );
+            context.qrTemplate ?? 'compact2';
 
         if (
             !bankBin ||
+            !bankName ||
             !accountNumber ||
-            !accountName ||
-            !bankName
+            !accountName
         ) {
             throw new ServiceUnavailableException(
-                'Chưa cấu hình tài khoản nhận thanh toán',
+                'Giao dịch chưa có thông tin tài khoản nhận thanh toán',
             );
         }
 
