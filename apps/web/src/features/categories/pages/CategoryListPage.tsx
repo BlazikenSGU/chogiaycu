@@ -1,59 +1,60 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Layers3,
   Search,
   Plus,
-  Pencil,
   Trash2,
   RefreshCw,
 } from 'lucide-react';
 
-import { categoriesApi } from '../api/category.api';
 import type { Category } from '../types/category.types';
 import { getApiErrorMessage } from '../../../lib/api-error';
 import CategoryFormModal from '../components/CategoryFormModal';
 
+import ResponsiveCollection from '../../../components/layout/ResponsiveCollection';
+import CollectionActions from '../../../components/layout/CollectionActions';
+import AdminCategoryCard from '../components/AdminCategoryCard';
+import {
+  useAdminCategories,
+} from '../hooks/useAdminCategories';
+
 export default function CategoryListPage() {
-  const [categories, setCategories] = useState<Category[]>([]);
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [createModalOpen, setCreateModalOpen] = useState<boolean>(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
-
   const [deletingCategory, setDeletingCategory] = useState<Category | null>(null);
-  const [deleting, setDeleting] = useState<boolean>(false);
   const [deleteError, setDeleteError] = useState<string>('');
 
-  async function loadCategories() {
-    try {
-      setLoading(true);
-      setError('');
+  const {
+    categories,
+    loading,
+    refreshing,
+    error: queryError,
+    refresh,
+    invalidateCategories,
+    deleteCategory,
+    deleting,
+  } = useAdminCategories();
 
-      const data = await categoriesApi.getAll();
-      setCategories(data);
-    } catch (err) {
-      setError(getApiErrorMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    void loadCategories();
-  }, []);
+  const error = queryError
+    ? getApiErrorMessage(queryError)
+    : '';
 
   const filteredCategories = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
-    return categories.filter((category) =>
-      category.name.toLowerCase().includes(keyword) ||
-      category.slug.toLowerCase().includes(keyword) ||
-      (category.description ?? '')
-        .toLowerCase()
-        .includes(keyword)
-    );
+    return categories
+      .filter(category =>
+        category.name.toLowerCase().includes(keyword) ||
+        category.slug.toLowerCase().includes(keyword) ||
+        (category.description ?? '')
+          .toLowerCase()
+          .includes(keyword)
+      )
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, 'vi')
+      );
   }, [categories, search]);
 
   const formatDate = (date: string) =>
@@ -65,30 +66,24 @@ export default function CategoryListPage() {
     }).format(new Date(date));
 
 
-
   async function handleDeleteCategory() {
     if (!deletingCategory || deleting) return;
 
     try {
-      setDeleting(true);
       setDeleteError('');
 
-      await categoriesApi.remove(deletingCategory.id);
-
-      setCategories((previous) =>
-        previous.filter(
-          (category) => category.id !== deletingCategory.id
-        )
-      );
+      await deleteCategory(deletingCategory.id);
 
       setDeletingCategory(null);
     } catch (err) {
       setDeleteError(getApiErrorMessage(err));
-    } finally {
-      setDeleting(false);
     }
   }
 
+  function handleOpenDeleteCategory(category: Category) {
+    setDeletingCategory(category);
+    setDeleteError('');
+  }
 
   return (
     <div className="space-y-6">
@@ -96,12 +91,8 @@ export default function CategoryListPage() {
       <CategoryFormModal
         open={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
-        onSuccess={(category) => {
-          setCategories((previous) =>
-            [...previous, category].sort((a, b) =>
-              a.name.localeCompare(b.name)
-            )
-          );
+        onSuccess={() => {
+          void invalidateCategories();
         }}
       />
 
@@ -109,16 +100,8 @@ export default function CategoryListPage() {
         open={editingCategory !== null}
         category={editingCategory}
         onClose={() => setEditingCategory(null)}
-        onSuccess={(updatedCategory) => {
-          setCategories((previous) =>
-            previous
-              .map((category) =>
-                category.id === updatedCategory.id
-                  ? updatedCategory
-                  : category
-              )
-              .sort((a, b) => a.name.localeCompare(b.name))
-          );
+        onSuccess={() => {
+          void invalidateCategories();
         }}
       />
 
@@ -180,15 +163,15 @@ export default function CategoryListPage() {
 
             <button
               type="button"
-              onClick={() => void loadCategories()}
-              disabled={loading}
+              onClick={() => void refresh()}
+              disabled={refreshing}
               title="Tải lại danh sách"
               aria-label="Tải lại danh sách"
               className="rounded-xl border border-gray-200 p-2.5 hover:bg-gray-50 disabled:opacity-50"
             >
               <RefreshCw
                 size={17}
-                className={loading ? 'animate-spin' : ''}
+                className={refreshing ? 'animate-spin' : ''}
               />
             </button>
           </div>
@@ -208,103 +191,106 @@ export default function CategoryListPage() {
             Đang tải danh sách danh mục...
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[750px] text-left text-sm">
-              <thead className="bg-gray-50 text-xs uppercase text-gray-500">
-                <tr>
-                  <th className="px-6 py-4 font-medium">
-                    Danh mục
-                  </th>
-                  <th className="px-6 py-4 font-medium">
-                    Slug
-                  </th>
-                  <th className="px-6 py-4 font-medium">
-                    Mô tả
-                  </th>
-                  <th className="px-6 py-4 font-medium">
-                    Ngày tạo
-                  </th>
-                  <th className="px-6 py-4 text-right font-medium">
-                    Thao tác
-                  </th>
-                </tr>
-              </thead>
-
-              <tbody className="divide-y divide-gray-100">
-                {filteredCategories.map((category) => (
-                  <tr
+          <ResponsiveCollection
+            mobile={
+              filteredCategories.length > 0 ? (
+                filteredCategories.map(category => (
+                  <AdminCategoryCard
                     key={category.id}
-                    className="hover:bg-gray-50"
-                  >
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gray-100">
-                          <Layers3 size={20} className="text-gray-600" />
-                        </div>
+                    category={category}
+                    formatDate={formatDate}
+                    onEdit={setEditingCategory}
+                    onDelete={handleOpenDeleteCategory}
+                  />
+                ))
+              ) : (
+                <div className="col-span-full py-12 text-center text-sm text-gray-400">
+                  Không tìm thấy danh mục nào.
+                </div>
+              )
+            }
 
-                        <span className="font-semibold text-gray-900">
-                          {category.name}
-                        </span>
-                      </div>
-                    </td>
+            desktop={
+              <div className="w-full overflow-x-auto">
+                <table className="w-full min-w-[750px] text-left text-sm">
+                  <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+                    <tr>
+                      <th className="px-6 py-4 font-medium">
+                        Danh mục
+                      </th>
+                      <th className="px-6 py-4 font-medium">
+                        Slug
+                      </th>
+                      <th className="px-6 py-4 font-medium">
+                        Mô tả
+                      </th>
+                      <th className="px-6 py-4 font-medium">
+                        Ngày tạo
+                      </th>
+                      <th className="px-6 py-4 text-right font-medium">
+                        Thao tác
+                      </th>
+                    </tr>
+                  </thead>
 
-                    <td className="px-6 py-4 text-gray-500">
-                      {category.slug}
-                    </td>
+                  <tbody className="divide-y divide-gray-100">
+                    {filteredCategories.map((category) => (
+                      <tr
+                        key={category.id}
+                        className="hover:bg-gray-50"
+                      >
+                        <td className="px-6 py-4">
+                          <div className="flex items-center gap-3">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gray-100">
+                              <Layers3 size={20} className="text-gray-600" />
+                            </div>
 
-                    <td className="max-w-[250px] px-6 py-4 text-gray-500">
-                      <p className="truncate" title={category.description ?? ''}>
-                        {category.description || '—'}
-                      </p>
-                    </td>
+                            <span className="font-semibold text-gray-900">
+                              {category.name}
+                            </span>
+                          </div>
+                        </td>
 
-                    <td className="px-6 py-4 text-gray-500">
-                      {formatDate(category.createdAt)}
-                    </td>
+                        <td className="px-6 py-4 text-gray-500">
+                          {category.slug}
+                        </td>
 
-                    <td className="px-6 py-4">
-                      <div className="flex justify-end gap-2">
-                        <button
-                          type="button"
-                          onClick={() => { setEditingCategory(category) }}
-                          title={`Chỉnh sửa ${category.name}`}
-                          aria-label={`Chỉnh sửa ${category.name}`}
-                          className="rounded-lg border border-gray-200 p-2 text-gray-600 transition hover:border-black hover:bg-gray-100 hover:text-black"
+                        <td className="max-w-[250px] px-6 py-4 text-gray-500">
+                          <p className="truncate" title={category.description ?? ''}>
+                            {category.description || '—'}
+                          </p>
+                        </td>
+
+                        <td className="px-6 py-4 text-gray-500">
+                          {formatDate(category.createdAt)}
+                        </td>
+
+                        <td className="px-6 py-4">
+                          <CollectionActions
+                            onEdit={() => setEditingCategory(category)}
+                            onDelete={() => handleOpenDeleteCategory(category)}
+                            editLabel={`Chỉnh sửa ${category.name}`}
+                            deleteLabel={`Xóa ${category.name}`}
+                          />
+                        </td>
+                      </tr>
+                    ))}
+
+                    {filteredCategories.length === 0 && (
+                      <tr>
+                        <td
+                          colSpan={5}
+                          className="px-6 py-16 text-center text-gray-400"
                         >
-                          <Pencil size={16} />
-                        </button>
-
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDeletingCategory(category);
-                            setDeleteError('');
-                          }}
-                          title={`Xóa ${category.name}`}
-                          aria-label={`Xóa ${category.name}`}
-                          className="rounded-lg border border-gray-200 p-2 text-gray-500 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600"
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-
-                {filteredCategories.length === 0 && (
-                  <tr>
-                    <td
-                      colSpan={5}
-                      className="px-6 py-16 text-center text-gray-400"
-                    >
-                      Không tìm thấy danh mục nào.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+                          Không tìm thấy danh mục nào.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            }
+          />
         )}
       </section>
 

@@ -4,13 +4,11 @@ import {
     Package,
     Search,
     Plus,
-    Pencil,
     RefreshCw,
     ChevronLeft,
     ChevronRight,
     ImageOff,
     RotateCcw,
-    Trash2,
     X,
 } from 'lucide-react';
 
@@ -31,27 +29,14 @@ import type { Category } from '../../categories/types/category.types';
 import ProductFormModal from '../components/ProductFormModal';
 import ProductDeleteModal from '../components/ProductDeleteModal';
 import type { CreateProductDto, UpdateProductDto } from '../types/product.types';
-
-const statusLabels: Record<ProductStatus, string> = {
-    DRAFT: 'Bản nháp',
-    ACTIVE: 'Đang bán',
-    SOLD_OUT: 'Hết hàng',
-    HIDDEN: 'Đã ẩn',
-};
-
-const statusClasses: Record<ProductStatus, string> = {
-    DRAFT: 'bg-gray-100 text-gray-600',
-    ACTIVE: 'bg-green-50 text-green-700',
-    SOLD_OUT: 'bg-orange-50 text-orange-700',
-    HIDDEN: 'bg-red-50 text-red-600',
-};
-
-const formatPrice = (value: number) =>
-    new Intl.NumberFormat('vi-VN', {
-        style: 'currency',
-        currency: 'VND',
-        maximumFractionDigits: 0,
-    }).format(value);
+import ResponsiveCollection from '../../../components/layout/ResponsiveCollection';
+import CollectionActions from '../../../components/layout/CollectionActions';
+import AdminProductCard from '../components/AdminProductCard';
+import {
+    statusLabels,
+    statusClasses,
+    formatPrice,
+} from '../constants/product.constants';
 
 export default function ProductListPage() {
     const [products, setProducts] = useState<Product[]>([]);
@@ -740,157 +725,156 @@ export default function ProductListPage() {
                         Đang tải danh sách sản phẩm...
                     </div>
                 ) : !error ? (
-                    <div className="w-full overflow-x-auto">
-                        <table className="w-full min-w-[900px] table-fixed text-left text-sm">
-                            <colgroup>
-                                <col className="w-[27%]" />
-                                <col className="w-[16%]" />
-                                <col className="w-[13%]" />
-                                <col className="w-[8%]" />
-                                <col className="w-[8%]" />
-                                <col className="w-[14%]" />
-                                <col className="w-[14%]" />
-                            </colgroup>
-                            <thead className="bg-gray-50 text-xs uppercase text-gray-500">
-                                <tr>
-                                    <th className="px-6 py-4 font-medium">
-                                        Sản phẩm
-                                    </th>
-                                    <th className="px-6 py-4 font-medium">
-                                        Thương hiệu
-                                    </th>
-                                    <th className="px-6 py-4 font-medium">
-                                        Giá bán
-                                    </th>
-                                    <th className="px-6 py-4 font-medium">
-                                        Size
-                                    </th>
-                                    <th className="px-6 py-4 font-medium">
-                                        Kho
-                                    </th>
-                                    <th className="px-6 py-4 font-medium">
-                                        Trạng thái
-                                    </th>
-                                    <th className="px-6 py-4 text-right font-medium">
-                                        Thao tác
-                                    </th>
-                                </tr>
-                            </thead>
+                    <ResponsiveCollection
+                        mobile={
+                            products.length > 0 ? (
+                                products.map(product => (
+                                    <AdminProductCard
+                                        key={product.id}
+                                        product={product}
+                                        deleting={deleting}
+                                        onEdit={setEditingProduct}
+                                        onDelete={handleOpenDeleteModal}
+                                    />
+                                ))
+                            ) : (
+                                <div className="col-span-full py-12 text-center text-sm text-gray-400">
+                                    Không tìm thấy sản phẩm nào.
+                                </div>
+                            )
+                        }
 
-                            <tbody className="divide-y divide-gray-100">
-                                {products.map((product) => {
-                                    const image =
-                                        product.images.find(
-                                            (item) => item.isPrimary,
-                                        ) ?? product.images[0];
-
-                                    return (
-                                        <tr
-                                            key={product.id}
-                                            className="transition hover:bg-gray-50"
-                                        >
-                                            <td className="px-6 py-4">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
-                                                        {image ? (
-                                                            <img
-                                                                src={image.url}
-                                                                alt={image.alt ?? product.name}
-                                                                loading="lazy"
-                                                                className="h-full w-full object-cover"
-                                                            />
-                                                        ) : (
-                                                            <ImageOff
-                                                                size={22}
-                                                                className="text-gray-300"
-                                                            />
-                                                        )}
-                                                    </div>
-
-                                                    <div className="min-w-0">
-                                                        <p className="max-w-[250px] truncate font-semibold text-gray-900">
-                                                            {product.name}
-                                                        </p>
-                                                        <p className="mt-1 truncate text-xs text-gray-400">
-                                                            {product.category.name}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </td>
-
-                                            <td className="wrap-anywhere px-6 py-4 text-gray-600">
-                                                {product.brand.name}
-                                            </td>
-
-                                            <td className="px-6 py-4 font-medium text-gray-900">
-                                                {formatPrice(product.price)}
-                                            </td>
-
-                                            <td className="px-6 py-4 text-gray-600">
-                                                {product.size}
-                                            </td>
-
-                                            <td className="px-6 py-4 text-gray-600">
-                                                {product.stock}
-                                            </td>
-
-                                            <td className="px-6 py-4">
-                                                <span
-                                                    className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${statusClasses[product.status]}`}
-                                                >
-                                                    {statusLabels[product.status]}
-                                                </span>
-                                            </td>
-
-                                            <td className="px-6 py-4">
-                                                <div className="flex justify-end">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => setEditingProduct(product)}
-                                                        title={`Chỉnh sửa ${product.name}`}
-                                                        aria-label={`Chỉnh sửa ${product.name}`}
-                                                        className="rounded-lg border border-gray-200 p-2 text-gray-600 transition hover:border-black hover:bg-gray-100 hover:text-black"
-                                                    >
-                                                        <Pencil size={16} />
-                                                    </button>
-
-                                                    <button
-                                                        type="button"
-                                                        title={`Xóa ${product.name}`}
-                                                        aria-label={`Xóa ${product.name}`}
-                                                        onClick={() => handleOpenDeleteModal(product)}
-                                                        disabled={deleting}
-                                                        className="
-                                                            rounded-lg border border-red-200
-                                                            p-2 text-red-500 transition
-                                                            hover:border-red-500
-                                                            hover:bg-red-50
-                                                            hover:text-red-600
-                                                            disabled:cursor-not-allowed
-                                                            disabled:opacity-50
-                                                        "
-                                                    >
-                                                        <Trash2 size={16} />
-                                                    </button>
-                                                </div>
-                                            </td>
+                        desktop={
+                            <div className="w-full overflow-x-auto">
+                                <table className="w-full min-w-[900px] table-fixed text-left text-sm">
+                                    <colgroup>
+                                        <col className="w-[27%]" />
+                                        <col className="w-[16%]" />
+                                        <col className="w-[13%]" />
+                                        <col className="w-[8%]" />
+                                        <col className="w-[8%]" />
+                                        <col className="w-[14%]" />
+                                        <col className="w-[14%]" />
+                                    </colgroup>
+                                    <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+                                        <tr>
+                                            <th className="px-6 py-4 font-medium">
+                                                Sản phẩm
+                                            </th>
+                                            <th className="px-6 py-4 font-medium">
+                                                Thương hiệu
+                                            </th>
+                                            <th className="px-6 py-4 font-medium">
+                                                Giá bán
+                                            </th>
+                                            <th className="px-6 py-4 font-medium">
+                                                Size
+                                            </th>
+                                            <th className="px-6 py-4 font-medium">
+                                                Kho
+                                            </th>
+                                            <th className="px-6 py-4 font-medium">
+                                                Trạng thái
+                                            </th>
+                                            <th className="px-6 py-4 text-right font-medium">
+                                                Thao tác
+                                            </th>
                                         </tr>
-                                    );
-                                })}
+                                    </thead>
 
-                                {products.length === 0 && (
-                                    <tr>
-                                        <td
-                                            colSpan={7}
-                                            className="px-6 py-16 text-center text-gray-400"
-                                        >
-                                            Không tìm thấy sản phẩm nào.
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </table>
-                    </div>
+                                    <tbody className="divide-y divide-gray-100">
+                                        {products.map((product) => {
+                                            const image =
+                                                product.images.find(
+                                                    (item) => item.isPrimary,
+                                                ) ?? product.images[0];
+
+                                            return (
+                                                <tr
+                                                    key={product.id}
+                                                    className="transition hover:bg-gray-50"
+                                                >
+                                                    <td className="px-6 py-4">
+                                                        <div className="flex items-center gap-3">
+                                                            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
+                                                                {image ? (
+                                                                    <img
+                                                                        src={image.url}
+                                                                        alt={image.alt ?? product.name}
+                                                                        loading="lazy"
+                                                                        className="h-full w-full object-cover"
+                                                                    />
+                                                                ) : (
+                                                                    <ImageOff
+                                                                        size={22}
+                                                                        className="text-gray-300"
+                                                                    />
+                                                                )}
+                                                            </div>
+
+                                                            <div className="min-w-0">
+                                                                <p className="max-w-[250px] truncate font-semibold text-gray-900">
+                                                                    {product.name}
+                                                                </p>
+                                                                <p className="mt-1 truncate text-xs text-gray-400">
+                                                                    {product.category.name}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+
+                                                    <td className="wrap-anywhere px-6 py-4 text-gray-600">
+                                                        {product.brand.name}
+                                                    </td>
+
+                                                    <td className="px-6 py-4 font-medium text-gray-900">
+                                                        {formatPrice(product.price)}
+                                                    </td>
+
+                                                    <td className="px-6 py-4 text-gray-600">
+                                                        {product.size}
+                                                    </td>
+
+                                                    <td className="px-6 py-4 text-gray-600">
+                                                        {product.stock}
+                                                    </td>
+
+                                                    <td className="px-6 py-4">
+                                                        <span
+                                                            className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${statusClasses[product.status]}`}
+                                                        >
+                                                            {statusLabels[product.status]}
+                                                        </span>
+                                                    </td>
+
+                                                    <td className="px-6 py-4">
+                                                        <CollectionActions
+                                                            disabled={deleting}
+                                                            onEdit={() => setEditingProduct(product)}
+                                                            onDelete={() => handleOpenDeleteModal(product)}
+                                                            editLabel={`Chỉnh sửa ${product.name}`}
+                                                            deleteLabel={`Xóa ${product.name}`}
+                                                        />
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+
+                                        {products.length === 0 && (
+                                            <tr>
+                                                <td
+                                                    colSpan={7}
+                                                    className="px-6 py-16 text-center text-gray-400"
+                                                >
+                                                    Không tìm thấy sản phẩm nào.
+                                                </td>
+                                            </tr>
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    />
                 ) : null}
 
                 {/* Pagination */}

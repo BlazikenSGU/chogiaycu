@@ -26,6 +26,11 @@ interface BrandFormModalProps {
   brand?: Brand | null;
 }
 
+type BrandFormContentProps = Omit<
+  BrandFormModalProps,
+  'open'
+>;
+
 const MAX_FILE_SIZE = 2 * 1024 * 1024;
 const ALLOWED_TYPES = [
   'image/jpeg',
@@ -51,9 +56,34 @@ export default function BrandFormModal({
   onSuccess,
   brand = null,
 }: BrandFormModalProps) {
-  const [name, setName] = useState('');
-  const [slug, setSlug] = useState('');
-  const [slugEdited, setSlugEdited] = useState(false);
+  if (!open) return null;
+
+  return (
+    <BrandFormContent
+      key={brand ? `edit-${brand.id}` : 'create'}
+      brand={brand}
+      onClose={onClose}
+      onSuccess={onSuccess}
+    />
+  );
+}
+
+function BrandFormContent({
+  onClose,
+  onSuccess,
+  brand = null,
+}: BrandFormContentProps) {
+  const [name, setName] = useState(
+    brand?.name ?? '',
+  );
+
+  const [slug, setSlug] = useState(
+    brand?.slug ?? '',
+  );
+
+  const [slugEdited, setSlugEdited] = useState(
+    Boolean(brand),
+  );
 
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState('');
@@ -63,28 +93,19 @@ export default function BrandFormModal({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const previewObjectUrlRef =
+    useRef<string | null>(null);
+
   const isEditing = Boolean(brand);
-
-  useEffect(() => {
-    if (!open) return;
-
-    setName(brand?.name ?? '');
-    setSlug(brand?.slug ?? '');
-    setSlugEdited(Boolean(brand));
-    updatePreview(null);
-    setError('');
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  }, [open, brand]);
-
-  const previewObjectUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
     return () => {
       if (previewObjectUrlRef.current) {
-        URL.revokeObjectURL(previewObjectUrlRef.current);
+        URL.revokeObjectURL(
+          previewObjectUrlRef.current,
+        );
+
+        previewObjectUrlRef.current = null;
       }
     };
   }, []);
@@ -97,6 +118,7 @@ export default function BrandFormModal({
       : null;
 
     previewObjectUrlRef.current = nextUrl;
+
     setPreviewUrl(nextUrl ?? '');
     setFile(nextFile);
 
@@ -104,8 +126,6 @@ export default function BrandFormModal({
       URL.revokeObjectURL(previousUrl);
     }
   }
-
-  if (!open) return null;
 
   function handleNameChange(value: string) {
     setName(value);
@@ -416,3 +436,4 @@ export default function BrandFormModal({
     </div>
   );
 }
+

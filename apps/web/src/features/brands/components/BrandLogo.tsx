@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from 'react';
+import type { SyntheticEvent } from 'react';
 
 interface BrandLogoProps {
     src?: string | null;
@@ -14,24 +13,25 @@ export default function BrandLogo({
     alt,
     className,
 }: BrandLogoProps) {
-    const [imageSrc, setImageSrc] = useState(
-        src?.trim() || FALLBACK_LOGO,
-    );
+    const imageSrc = src?.trim() || FALLBACK_LOGO;
 
-    useEffect(() => {
-        setImageSrc(src?.trim() || FALLBACK_LOGO);
-    }, [src]);
+    function handleImageError(
+        event: SyntheticEvent<HTMLImageElement>,
+    ) {
+        const image = event.currentTarget;
+
+        if (image.getAttribute('src') !== FALLBACK_LOGO) {
+            image.src = FALLBACK_LOGO;
+        }
+    }
 
     return (
         <img
+            key={imageSrc}
             src={imageSrc}
             alt={alt}
             className={className}
-            onError={() => {
-                if (imageSrc !== FALLBACK_LOGO) {
-                    setImageSrc(FALLBACK_LOGO);
-                }
-            }}
+            onError={handleImageError}
         />
     );
 }

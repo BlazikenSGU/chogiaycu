@@ -1,55 +1,56 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import {
+  useAdminBrands,
+} from '../hooks/useAdminBrands';
 import {
   Search,
   Plus,
-  Pencil,
   Trash2,
   RefreshCw,
 } from 'lucide-react';
 
-import { brandsApi } from '../api/brand.api';
 import type { Brand } from '../types/brand.types';
 import { getApiErrorMessage } from '../../../lib/api-error';
 import BrandFormModal from '../components/BrandFormModal';
 import BrandLogo from '../components/BrandLogo';
+import ResponsiveCollection from '../../../components/layout/ResponsiveCollection';
+import CollectionActions from '../../../components/layout/CollectionActions';
+import AdminBrandCard from '../components/AdminBrandCard';
 
 export default function BrandListPage() {
-  const [brands, setBrands] = useState<Brand[]>([]);
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [createModalOpen, setCreateModalOpen] = useState<boolean>(false);
   const [editingBrand, setEditingBrand] = useState<Brand | null>(null);
   const [deletingBrand, setDeletingBrand] = useState<Brand | null>(null);
-  const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
 
-  async function loadBrands() {
-    try {
-      setLoading(true);
-      setError('');
+  const {
+    brands,
+    loading,
+    refreshing,
+    error: queryError,
+    refresh,
+    invalidateBrands,
+    deleteBrand,
+    deleting,
+  } = useAdminBrands();
 
-      const data = await brandsApi.getAll();
-      setBrands(data);
-    } catch (err) {
-      setError(getApiErrorMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    void loadBrands();
-  }, []);
+  const error = queryError
+    ? getApiErrorMessage(queryError)
+    : '';
 
   const filteredBrands = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
-    return brands.filter((brand) =>
-      brand.name.toLowerCase().includes(keyword) ||
-      brand.slug.toLowerCase().includes(keyword)
-    );
+    return brands
+      .filter(brand =>
+        brand.name.toLowerCase().includes(keyword) ||
+        brand.slug.toLowerCase().includes(keyword)
+      )
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, 'vi')
+      );
   }, [brands, search]);
 
   const formatDate = (date: string) =>
@@ -64,21 +65,19 @@ export default function BrandListPage() {
     if (!deletingBrand || deleting) return;
 
     try {
-      setDeleting(true);
       setDeleteError('');
 
-      await brandsApi.remove(deletingBrand.id);
-
-      setBrands((previous) =>
-        previous.filter((brand) => brand.id !== deletingBrand.id)
-      );
+      await deleteBrand(deletingBrand.id);
 
       setDeletingBrand(null);
     } catch (err) {
       setDeleteError(getApiErrorMessage(err));
-    } finally {
-      setDeleting(false);
     }
+  }
+
+  function handleOpenDeleteBrand(brand: Brand) {
+    setDeletingBrand(brand);
+    setDeleteError('');
   }
 
   return (
@@ -86,12 +85,8 @@ export default function BrandListPage() {
       <BrandFormModal
         open={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
-        onSuccess={(brand) => {
-          setBrands((previous) =>
-            [...previous, brand].sort((a, b) =>
-              a.name.localeCompare(b.name)
-            )
-          );
+        onSuccess={() => {
+          void invalidateBrands();
         }}
       />
 
@@ -99,14 +94,8 @@ export default function BrandListPage() {
         open={editingBrand !== null}
         brand={editingBrand}
         onClose={() => setEditingBrand(null)}
-        onSuccess={(updatedBrand) => {
-          setBrands((previous) =>
-            previous
-              .map((brand) =>
-                brand.id === updatedBrand.id ? updatedBrand : brand
-              )
-              .sort((a, b) => a.name.localeCompare(b.name))
-          );
+        onSuccess={() => {
+          void invalidateBrands();
         }}
       />
 
@@ -190,13 +179,16 @@ export default function BrandListPage() {
 
             <button
               type="button"
-              onClick={() => void loadBrands()}
-              disabled={loading}
+              onClick={() => void refresh()}
+              disabled={refreshing}
               title="Tải lại danh sách"
               aria-label="Tải lại danh sách"
               className="rounded-xl border border-gray-200 p-2.5 hover:bg-gray-50 disabled:opacity-50"
             >
-              <RefreshCw size={17} />
+              <RefreshCw
+                size={17}
+                className={refreshing ? 'animate-spin' : ''}
+              />
             </button>
           </div>
         </div>
@@ -212,83 +204,88 @@ export default function BrandListPage() {
             Đang tải danh sách thương hiệu...
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[700px] text-left text-sm">
-              <thead className="bg-gray-50 text-xs uppercase text-gray-500">
-                <tr>
-                  <th className="px-6 py-4 font-medium">Thương hiệu</th>
-                  <th className="px-6 py-4 font-medium">Slug</th>
-                  <th className="px-6 py-4 font-medium">Ngày tạo</th>
-                  <th className="px-6 py-4 text-right font-medium">
-                    Thao tác
-                  </th>
-                </tr>
-              </thead>
+          <ResponsiveCollection
+            mobile={
+              filteredBrands.length > 0 ? (
+                filteredBrands.map(brand => (
+                  <AdminBrandCard
+                    key={brand.id}
+                    brand={brand}
+                    formatDate={formatDate}
+                    onEdit={setEditingBrand}
+                    onDelete={handleOpenDeleteBrand}
+                  />
+                ))
+              ) : (
+                <div className="col-span-full py-12 text-center text-sm text-gray-400">
+                  Không tìm thấy thương hiệu nào.
+                </div>
+              )
+            }
 
-              <tbody className="divide-y divide-gray-100">
-                {filteredBrands.map((brand) => (
-                  <tr key={brand.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white">
-                          <BrandLogo
-                            src={brand.logoUrl}
-                            alt={brand.name}
-                            className="h-10 w-10 rounded-lg object-contain"
+            desktop={
+              <div className="w-full overflow-x-auto">
+                <table className="w-full min-w-[700px] text-left text-sm">
+                  <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+                    <tr>
+                      <th className="px-6 py-4 font-medium">Thương hiệu</th>
+                      <th className="px-6 py-4 font-medium">Slug</th>
+                      <th className="px-6 py-4 font-medium">Ngày tạo</th>
+                      <th className="px-6 py-4 text-right font-medium">
+                        Thao tác
+                      </th>
+                    </tr>
+                  </thead>
+
+                  <tbody className="divide-y divide-gray-100">
+                    {filteredBrands.map((brand) => (
+                      <tr key={brand.id} className="hover:bg-gray-50">
+                        <td className="px-6 py-4">
+                          <div className="flex items-center gap-3">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white">
+                              <BrandLogo
+                                src={brand.logoUrl}
+                                alt={brand.name}
+                                className="h-10 w-10 rounded-lg object-contain"
+                              />
+                            </div>
+                            <span className="font-semibold text-gray-900">
+                              {brand.name}
+                            </span>
+                          </div>
+                        </td>
+
+                        <td className="px-6 py-4 text-gray-500">
+                          {brand.slug}
+                        </td>
+
+                        <td className="px-6 py-4 text-gray-500">
+                          {formatDate(brand.createdAt)}
+                        </td>
+
+                        <td className="px-6 py-4">
+                          <CollectionActions
+                            onEdit={() => setEditingBrand(brand)}
+                            onDelete={() => handleOpenDeleteBrand(brand)}
+                            editLabel={`Chỉnh sửa ${brand.name}`}
+                            deleteLabel={`Xóa ${brand.name}`}
                           />
-                        </div>
-                        <span className="font-semibold text-gray-900">
-                          {brand.name}
-                        </span>
-                      </div>
-                    </td>
+                        </td>
+                      </tr>
+                    ))}
 
-                    <td className="px-6 py-4 text-gray-500">
-                      {brand.slug}
-                    </td>
-
-                    <td className="px-6 py-4 text-gray-500">
-                      {formatDate(brand.createdAt)}
-                    </td>
-
-                    <td className="px-6 py-4">
-                      <div className="flex justify-end gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setEditingBrand(brand)}
-                          title={`Chỉnh sửa ${brand.name}`}
-                          aria-label={`Chỉnh sửa ${brand.name}`}
-                          className="rounded-lg border border-gray-200 p-2 text-gray-600 transition hover:border-black hover:bg-gray-100 hover:text-black"
-                        >
-                          <Pencil size={16} />
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDeletingBrand(brand);
-                            setDeleteError('');
-                          }}
-                          title={`Xóa ${brand.name}`}
-                          className="rounded-lg border border-gray-200 p-2 text-gray-500 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600"
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-
-                {filteredBrands.length === 0 && (
-                  <tr>
-                    <td colSpan={4} className="px-6 py-16 text-center text-gray-400">
-                      Không tìm thấy thương hiệu nào.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+                    {filteredBrands.length === 0 && (
+                      <tr>
+                        <td colSpan={4} className="px-6 py-16 text-center text-gray-400">
+                          Không tìm thấy thương hiệu nào.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            }
+          />
         )}
       </section>
 
