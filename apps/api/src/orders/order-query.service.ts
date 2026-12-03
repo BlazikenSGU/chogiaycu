@@ -19,12 +19,15 @@ import {
     orderInclude,
     OrderResponseMapper,
 } from './order-response.mapper.js';
+import {
+    ORDER_STATUS_GROUPS,
+} from './domain/order-status-group.js';
 
 @Injectable()
 export class OrderQueryService {
     constructor(
         private readonly prisma: PrismaService,
-    ) {}
+    ) { }
 
     async findAll(
         query: QueryOrderDto,
@@ -41,9 +44,17 @@ export class OrderQueryService {
                 userId,
             }),
 
-            ...(query.status && {
-                status: query.status,
-            }),
+            ...(query.group
+                ? {
+                    status: {
+                        in: ORDER_STATUS_GROUPS[query.group],
+                    },
+                }
+                : query.status
+                    ? {
+                        status: query.status,
+                    }
+                    : {}),
 
             ...(search && {
                 OR: [

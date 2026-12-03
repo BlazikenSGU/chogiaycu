@@ -36,6 +36,10 @@ import type {
     PaymentContext,
 } from './strategies/payment-strategy.interface.js';
 
+import {
+    OrderHistoryWriter,
+} from '../orders/domain/order-history.writer.js';
+
 const paymentInclude = {
     order: true,
 } satisfies Prisma.PaymentInclude;
@@ -51,7 +55,7 @@ export class PaymentsService {
         private readonly prisma: PrismaService,
         private readonly factory: PaymentStrategyFactory,
         private readonly invoices: InvoicesService,
-    ) {}
+    ) { }
 
     private createContext(
         payment: PaymentWithOrder,
@@ -115,7 +119,7 @@ export class PaymentsService {
             isExpired:
                 payment.order.expiresAt !== null &&
                 payment.order.expiresAt.getTime()
-                    <= Date.now(),
+                <= Date.now(),
         };
     }
 
@@ -223,7 +227,7 @@ export class PaymentsService {
 
                         if (
                             payment.method ===
-                                PaymentMethod.BANK_TRANSFER &&
+                            PaymentMethod.BANK_TRANSFER &&
                             !transactionRef
                         ) {
                             throw new BadRequestException(
@@ -294,10 +298,10 @@ export class PaymentsService {
 
                                     ...(payment.method ===
                                         PaymentMethod.BANK_TRANSFER && {
-                                            expiresAt: {
-                                                gt: now,
-                                            },
-                                        }),
+                                        expiresAt: {
+                                            gt: now,
+                                        },
+                                    }),
                                 },
 
                                 data: {
@@ -341,6 +345,25 @@ export class PaymentsService {
                                 'Trạng thái thanh toán đã thay đổi',
                             );
                         }
+
+                        await OrderHistoryWriter.write(tx, {
+                            orderId: payment.orderId,
+
+                            event: 'PAYMENT_CONFIRMED',
+
+                            fromStatus: payment.order.status,
+
+                            toStatus: nextStatus,
+
+                            actorType: 'ADMIN',
+
+                            actorId: adminId,
+
+                            description:
+                                payment.method === PaymentMethod.COD
+                                    ? 'Đã xác nhận thu tiền COD'
+                                    : 'Đã xác nhận thanh toán chuyển khoản',
+                        });
 
                         const invoice =
                             await this.invoices.issue(

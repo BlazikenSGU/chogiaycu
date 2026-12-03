@@ -31,6 +31,9 @@ import {
   orderInclude,
 } from './order-response.mapper.js';
 import { ConfigService } from '@nestjs/config';
+import {
+  OrderHistoryWriter,
+} from './domain/order-history.writer.js';
 
 @Injectable()
 export class OrdersService {
@@ -52,7 +55,7 @@ export class OrdersService {
       return 10 * 60_000;
     }
 
-    return minutes * 60_000;
+    return Math.min(minutes, 10) * 60_000;
   }
 
   async createOrder(
@@ -212,6 +215,16 @@ export class OrdersService {
               include: orderInclude,
             });
 
+            await OrderHistoryWriter.write(tx, {
+              orderId: order.id,
+              event: 'CREATED',
+              fromStatus: null,
+              toStatus: order.status,
+              actorType: 'CUSTOMER',
+              actorId: userId,
+              description: 'Đơn hàng đã được tạo',
+            });
+
             await tx.cartItem.deleteMany({
               where: {
                 id: { in: dto.cartItemIds },
@@ -219,7 +232,12 @@ export class OrdersService {
               },
             });
 
-            return order;
+            return tx.order.findUniqueOrThrow({
+              where: {
+                id: order.id,
+              },
+              include: orderInclude,
+            });
           },
           {
             isolationLevel:

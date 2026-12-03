@@ -338,6 +338,57 @@ export type EnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel>
 }
 
+export type EnumOrderHistoryEventFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderHistoryEvent | Prisma.EnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  in?: $Enums.OrderHistoryEvent[] | Prisma.ListEnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OrderHistoryEvent[] | Prisma.ListEnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOrderHistoryEventFilter<$PrismaModel> | $Enums.OrderHistoryEvent
+}
+
+export type EnumOrderStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderStatus | Prisma.EnumOrderStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.OrderStatus[] | Prisma.ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.OrderStatus[] | Prisma.ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumOrderStatusNullableFilter<$PrismaModel> | $Enums.OrderStatus | null
+}
+
+export type EnumOrderHistoryActorFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderHistoryActor | Prisma.EnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  in?: $Enums.OrderHistoryActor[] | Prisma.ListEnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OrderHistoryActor[] | Prisma.ListEnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOrderHistoryActorFilter<$PrismaModel> | $Enums.OrderHistoryActor
+}
+
+export type EnumOrderHistoryEventWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderHistoryEvent | Prisma.EnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  in?: $Enums.OrderHistoryEvent[] | Prisma.ListEnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OrderHistoryEvent[] | Prisma.ListEnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOrderHistoryEventWithAggregatesFilter<$PrismaModel> | $Enums.OrderHistoryEvent
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOrderHistoryEventFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOrderHistoryEventFilter<$PrismaModel>
+}
+
+export type EnumOrderStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderStatus | Prisma.EnumOrderStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.OrderStatus[] | Prisma.ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.OrderStatus[] | Prisma.ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumOrderStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.OrderStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOrderStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOrderStatusNullableFilter<$PrismaModel>
+}
+
+export type EnumOrderHistoryActorWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderHistoryActor | Prisma.EnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  in?: $Enums.OrderHistoryActor[] | Prisma.ListEnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OrderHistoryActor[] | Prisma.ListEnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOrderHistoryActorWithAggregatesFilter<$PrismaModel> | $Enums.OrderHistoryActor
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOrderHistoryActorFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOrderHistoryActorFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -673,6 +724,57 @@ export type NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPaymentStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumOrderHistoryEventFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderHistoryEvent | Prisma.EnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  in?: $Enums.OrderHistoryEvent[] | Prisma.ListEnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OrderHistoryEvent[] | Prisma.ListEnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOrderHistoryEventFilter<$PrismaModel> | $Enums.OrderHistoryEvent
+}
+
+export type NestedEnumOrderStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderStatus | Prisma.EnumOrderStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.OrderStatus[] | Prisma.ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.OrderStatus[] | Prisma.ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumOrderStatusNullableFilter<$PrismaModel> | $Enums.OrderStatus | null
+}
+
+export type NestedEnumOrderHistoryActorFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderHistoryActor | Prisma.EnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  in?: $Enums.OrderHistoryActor[] | Prisma.ListEnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OrderHistoryActor[] | Prisma.ListEnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOrderHistoryActorFilter<$PrismaModel> | $Enums.OrderHistoryActor
+}
+
+export type NestedEnumOrderHistoryEventWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderHistoryEvent | Prisma.EnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  in?: $Enums.OrderHistoryEvent[] | Prisma.ListEnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OrderHistoryEvent[] | Prisma.ListEnumOrderHistoryEventFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOrderHistoryEventWithAggregatesFilter<$PrismaModel> | $Enums.OrderHistoryEvent
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOrderHistoryEventFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOrderHistoryEventFilter<$PrismaModel>
+}
+
+export type NestedEnumOrderStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderStatus | Prisma.EnumOrderStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.OrderStatus[] | Prisma.ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.OrderStatus[] | Prisma.ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumOrderStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.OrderStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOrderStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOrderStatusNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumOrderHistoryActorWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderHistoryActor | Prisma.EnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  in?: $Enums.OrderHistoryActor[] | Prisma.ListEnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OrderHistoryActor[] | Prisma.ListEnumOrderHistoryActorFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOrderHistoryActorWithAggregatesFilter<$PrismaModel> | $Enums.OrderHistoryActor
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOrderHistoryActorFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOrderHistoryActorFilter<$PrismaModel>
 }
 
 

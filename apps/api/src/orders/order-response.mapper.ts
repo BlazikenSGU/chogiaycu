@@ -3,9 +3,29 @@ import type {
 } from '../generated/prisma/client.js';
 
 export const orderInclude = {
-    items: true,
+    items: {
+        include: {
+            review: {
+                select: {
+                    id: true,
+                    rating: true,
+                    comment: true,
+                    isVisible: true,
+                    createdAt: true,
+                },
+            },
+        },
+    },
+
     payment: true,
     invoice: true,
+
+    histories: {
+        orderBy: [
+            { createdAt: 'desc' },
+            { id: 'desc' },
+        ],
+    },
 } satisfies Prisma.OrderInclude;
 
 type OrderWithRelations =
@@ -52,6 +72,7 @@ export class OrderResponseMapper {
                 unitPrice: item.unitPrice,
                 quantity: item.quantity,
                 subtotal: item.subtotal,
+                review: item.review,
             })),
 
             payment: order.payment
@@ -83,6 +104,15 @@ export class OrderResponseMapper {
             completedAt: order.completedAt,
             createdAt: order.createdAt,
             updatedAt: order.updatedAt,
+
+            histories: order.histories.map(history => ({
+                id: history.id,
+                event: history.event,
+                fromStatus: history.fromStatus,
+                toStatus: history.toStatus,
+                description: history.description,
+                createdAt: history.createdAt,
+            })),
         };
     }
 }

@@ -6,6 +6,8 @@ import type {
 
 import type {
     Order,
+    OrderQuery,
+    OrderListResponse,
 } from '../types/order.types';
 
 export const ordersApi = {
@@ -32,6 +34,16 @@ export const ordersApi = {
         const response =
             await api.patch<Order>(
                 `/orders/${encodeURIComponent(id)}/cancel`,
+            );
+
+        return response.data;
+    },
+
+    async getAll(params: OrderQuery) {
+        const response =
+            await api.get<OrderListResponse>(
+                '/orders',
+                { params },
             );
 
         return response.data;

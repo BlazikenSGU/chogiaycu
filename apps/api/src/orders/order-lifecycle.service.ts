@@ -27,6 +27,9 @@ import {
     orderInclude,
     OrderResponseMapper,
 } from './order-response.mapper.js';
+import {
+    OrderHistoryWriter,
+} from './domain/order-history.writer.js';
 
 type CancelActor =
     | 'CUSTOMER'
@@ -38,7 +41,7 @@ export class OrderLifecycleService {
     constructor(
         private readonly prisma: PrismaService,
         private readonly inventory: OrderInventoryService,
-    ) {}
+    ) { }
 
     private async transaction<T>(
         callback: (
@@ -57,7 +60,7 @@ export class OrderLifecycleService {
             } catch (error) {
                 const retryable =
                     error instanceof
-                        Prisma.PrismaClientKnownRequestError &&
+                    Prisma.PrismaClientKnownRequestError &&
                     error.code === 'P2034';
 
                 if (!retryable) {
@@ -84,10 +87,12 @@ export class OrderLifecycleService {
 
     async cancelByAdmin(
         orderId: string,
+        adminId: string,
     ) {
         return this.cancel(
             orderId,
             'ADMIN',
+            adminId
         );
     }
 
@@ -140,11 +145,11 @@ export class OrderLifecycleService {
             if (actor === 'SYSTEM') {
                 const expired =
                     order.status ===
-                        OrderStatus.PENDING_PAYMENT &&
+                    OrderStatus.PENDING_PAYMENT &&
                     order.payment.method ===
-                        PaymentMethod.BANK_TRANSFER &&
+                    PaymentMethod.BANK_TRANSFER &&
                     order.payment.status ===
-                        PaymentStatus.PENDING &&
+                    PaymentStatus.PENDING &&
                     order.expiresAt !== null &&
                     order.expiresAt.getTime() <= Date.now();
 
@@ -208,6 +213,28 @@ export class OrderLifecycleService {
                 order.promotionId,
             );
 
+            await OrderHistoryWriter.write(tx, {
+                orderId: order.id,
+
+                event: actor === 'SYSTEM'
+                    ? 'EXPIRED'
+                    : 'CANCELLED',
+
+                fromStatus: order.status,
+
+                toStatus: OrderStatus.CANCELLED,
+
+                actorType: actor,
+
+                actorId: userId,
+
+                description: actor === 'SYSTEM'
+                    ? 'Đơn hàng hết thời hạn thanh toán'
+                    : actor === 'CUSTOMER'
+                        ? 'Khách hàng đã hủy đơn hàng'
+                        : 'Quản trị viên đã hủy đơn hàng',
+            });
+
             const result =
                 await tx.order.findUniqueOrThrow({
                     where: {
@@ -226,9 +253,10 @@ export class OrderLifecycleService {
     async updateStatus(
         orderId: string,
         nextStatus: OrderStatus,
+        adminId: string,
     ) {
         if (nextStatus === OrderStatus.CANCELLED) {
-            return this.cancelByAdmin(orderId);
+            return this.cancelByAdmin(orderId, adminId);
         }
 
         return this.transaction(async (tx) => {
@@ -301,6 +329,15 @@ export class OrderLifecycleService {
                     'Trạng thái đơn hàng vừa thay đổi',
                 );
             }
+
+            await OrderHistoryWriter.write(tx, {
+                orderId,
+                event: 'STATUS_CHANGED',
+                fromStatus: order.status,
+                toStatus: nextStatus,
+                actorType: 'ADMIN',
+                actorId: adminId,
+            });
 
             const updated =
                 await tx.order.findUniqueOrThrow({

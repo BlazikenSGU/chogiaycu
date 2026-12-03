@@ -6,6 +6,7 @@ import {
     Max,
     MaxLength,
     Min,
+    IsIn,
 } from 'class-validator';
 
 import { Type } from 'class-transformer';
@@ -37,4 +38,8 @@ export class QueryOrderDto {
     @IsString()
     @MaxLength(100)
     search?: string;
+
+    @IsOptional()
+    @IsIn(['ONGOING', 'COMPLETED', 'CANCELLED'])
+    group?: 'ONGOING' | 'COMPLETED' | 'CANCELLED';
 }

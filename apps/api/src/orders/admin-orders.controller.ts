@@ -7,6 +7,7 @@ import {
     Patch,
     Query,
     UseGuards,
+    Req,
 } from '@nestjs/common';
 
 import {
@@ -40,6 +41,13 @@ import {
 import {
     UpdateOrderStatusDto,
 } from './dto/update-order-status.dto.js';
+import type { Request } from 'express';
+
+type AuthRequest = Request & {
+    user: {
+        id: string;
+    };
+};
 
 @Controller('admin/orders')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -68,19 +76,22 @@ export class AdminOrdersController {
 
     @Patch(':id/status')
     updateStatus(
+        @Req() req: AuthRequest,
         @Param('id', ParseUUIDPipe) id: string,
         @Body() dto: UpdateOrderStatusDto,
     ) {
         return this.lifecycle.updateStatus(
             id,
             dto.status,
+            req.user.id,
         );
     }
 
     @Patch(':id/cancel')
     cancel(
+        @Req() req: AuthRequest,
         @Param('id', ParseUUIDPipe) id: string,
     ) {
-        return this.lifecycle.cancelByAdmin(id);
+        return this.lifecycle.cancelByAdmin(id, req.user.id);
     }
 }

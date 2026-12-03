@@ -84,3 +84,23 @@ export const PromotionType = {
 } as const
 
 export type PromotionType = (typeof PromotionType)[keyof typeof PromotionType]
+
+
+export const OrderHistoryActor = {
+  CUSTOMER: 'CUSTOMER',
+  ADMIN: 'ADMIN',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type OrderHistoryActor = (typeof OrderHistoryActor)[keyof typeof OrderHistoryActor]
+
+
+export const OrderHistoryEvent = {
+  CREATED: 'CREATED',
+  STATUS_CHANGED: 'STATUS_CHANGED',
+  PAYMENT_CONFIRMED: 'PAYMENT_CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type OrderHistoryEvent = (typeof OrderHistoryEvent)[keyof typeof OrderHistoryEvent]

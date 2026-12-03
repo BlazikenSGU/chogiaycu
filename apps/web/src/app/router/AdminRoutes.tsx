@@ -5,6 +5,7 @@ import ProtectedRoute from './ProtectedRoute';
 
 import BrandListPage from "../../features/brands/pages/BrandListPage";
 import CategoryListPage from '../../features/categories/pages/CategoryListPage';
+import AdminOrdersPage from '../../features/order/pages/AdminOrdersPage';
 
 export const adminRoutes: RouteObject[] = [
     {
@@ -29,6 +30,10 @@ export const adminRoutes: RouteObject[] = [
                     {
                         path: 'categories',
                         element: <CategoryListPage />,
+                    },
+                    {
+                        path: 'orders',
+                        element: <AdminOrdersPage />,
                     },
                 ],
             }

@@ -179,6 +179,13 @@ export default function OrderSuccessPage() {
                 </div>
 
                 <Link
+                    to={`/orders/${order.id}`}
+                    className="mt-4 block rounded-full border border-black py-4 text-center font-semibold"
+                >
+                    Xem chi tiết đơn hàng
+                </Link>
+
+                <Link
                     to="/"
                     className="block w-full rounded-full bg-black py-4 text-center font-semibold text-white"
                 >

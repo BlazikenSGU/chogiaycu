@@ -169,6 +169,8 @@ export default function ProfilePage() {
 
                         )}
 
+
+
                         <button
                             type="button"
                             onClick={() => setShowChangePassword(true)}
@@ -176,6 +178,10 @@ export default function ProfilePage() {
                         >
                             Đổi mật khẩu
                         </button>
+
+                        <Link to="/orders">
+                            Đơn hàng của tôi
+                        </Link>
 
                         <Link
                             to="/"

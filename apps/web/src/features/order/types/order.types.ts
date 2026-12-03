@@ -19,6 +19,54 @@ export type PaymentStatus =
     | 'CANCELLED'
     | 'REFUNDED';
 
+export type OrderGroup =
+    | 'ONGOING'
+    | 'COMPLETED'
+    | 'CANCELLED';
+
+export interface OrderHistory {
+    id: string;
+
+    event:
+    | 'CREATED'
+    | 'STATUS_CHANGED'
+    | 'PAYMENT_CONFIRMED'
+    | 'CANCELLED'
+    | 'EXPIRED';
+
+    fromStatus: OrderStatus | null;
+    toStatus: OrderStatus;
+    description: string | null;
+    createdAt: string;
+}
+
+export interface OrderReview {
+    id: string;
+    rating: number;
+    comment: string | null;
+    isVisible: boolean;
+    createdAt: string;
+}
+
+export interface OrderQuery {
+    page?: number;
+    limit?: number;
+    search?: string;
+    group?: OrderGroup;
+    status?: OrderStatus;
+}
+
+export interface OrderListResponse {
+    items: Order[];
+
+    meta: {
+        page: number;
+        limit: number;
+        total: number;
+        totalPages: number;
+    };
+}
+
 export interface OrderPayment {
     id: string;
     paymentNumber: string;
@@ -46,6 +94,7 @@ export interface OrderItem {
     unitPrice: number;
     quantity: number;
     subtotal: number;
+    review: OrderReview | null;
 }
 
 export interface Order
@@ -81,4 +130,5 @@ export interface Order
     completedAt: string | null;
     createdAt: string;
     updatedAt: string;
+    histories: OrderHistory[];
 }

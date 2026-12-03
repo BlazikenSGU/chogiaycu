@@ -13,6 +13,10 @@ import CheckoutPage from '../../features/checkout/pages/CheckoutPage';
 import BankTransferPage from '../../features/payment/pages/BankTransferPage';
 import OrderSuccessPage from '../../features/payment/pages/OrderSuccessPage';
 import PaymentExpiredPage from '../../features/payment/pages/PaymentExpiredPage';
+import MyOrdersPage from '../../features/order/pages/MyOrdersPage';
+import OrderDetailPage from '../../features/order/pages/OrderDetailPage';
+import TrackOrderPage from '../../features/order/pages/TrackOrderPage';
+import InvoicePage from '../../features/invoice/pages/InvoicePage';
 
 const router = createBrowserRouter([
     ...publicRoutes,
@@ -43,6 +47,22 @@ const router = createBrowserRouter([
             {
                 path: '/orders/:orderId/success',
                 element: <OrderSuccessPage />,
+            },
+            {
+                path: '/orders',
+                element: <MyOrdersPage />,
+            },
+            {
+                path: '/orders/:orderId',
+                element: <OrderDetailPage />,
+            },
+            {
+                path: '/orders/:orderId/track',
+                element: <TrackOrderPage />,
+            },
+            {
+                path: '/orders/:orderId/invoice',
+                element: <InvoicePage />,
             },
         ],
     },

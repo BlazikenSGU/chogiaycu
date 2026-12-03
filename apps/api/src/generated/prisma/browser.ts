@@ -112,3 +112,13 @@ export type Payment = Prisma.PaymentModel
  * 
  */
 export type Invoice = Prisma.InvoiceModel
+/**
+ * Model OrderStatusHistory
+ * 
+ */
+export type OrderStatusHistory = Prisma.OrderStatusHistoryModel
+/**
+ * Model ProductReview
+ * 
+ */
+export type ProductReview = Prisma.ProductReviewModel
