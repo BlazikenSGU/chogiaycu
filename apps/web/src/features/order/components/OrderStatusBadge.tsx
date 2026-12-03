@@ -4,28 +4,28 @@ import type {
 
 import {
     ORDER_STATUS_LABELS,
+    ORDER_STATUS_COLORS,
 } from '../constants/order.constants';
+
+interface OrderStatusBadgeProps {
+    status: OrderStatus;
+}
 
 export default function OrderStatusBadge({
     status,
-}: {
-    status: OrderStatus;
-}) {
+}: OrderStatusBadgeProps) {
     const colors =
-        status === 'COMPLETED'
-            ? 'bg-green-50 text-green-700'
-            : status === 'CANCELLED'
-                ? 'bg-red-50 text-red-700'
-                : status === 'PENDING_PAYMENT'
-                    ? 'bg-amber-50 text-amber-700'
-                    : 'bg-neutral-100 text-neutral-700';
+        ORDER_STATUS_COLORS[status]
+        ?? 'bg-neutral-100 text-neutral-700';
 
     return (
-        <span className={`
-            inline-flex rounded-md
-            px-2.5 py-1 text-xs font-medium
-            ${colors}
-        `}>
+        <span
+            className={`
+                inline-flex w-fit items-center rounded-md
+                px-2.5 py-1 text-xs font-medium
+                ${colors}
+            `}
+        >
             {ORDER_STATUS_LABELS[status]}
         </span>
     );
