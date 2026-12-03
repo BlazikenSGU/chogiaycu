@@ -40,6 +40,7 @@ const availablePaths = [
   '/admin/products',
   '/admin/brands',
   '/admin/categories',
+  '/admin/orders',
 ];
 
 export default function AdminLayout() {

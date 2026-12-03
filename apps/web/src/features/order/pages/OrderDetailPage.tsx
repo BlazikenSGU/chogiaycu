@@ -168,13 +168,6 @@ export default function OrderDetailPage() {
                 </Link>
             )}
 
-            <Link
-                to={`/orders/${order.id}/track`}
-                className="block rounded-full bg-black py-4 text-center font-semibold text-white"
-            >
-                Theo dõi đơn hàng
-            </Link>
-
             {order.status === 'PENDING_PAYMENT' && (
                 <Link
                     to={`/payment/${order.id}`}

@@ -47,7 +47,7 @@ export function usePayment(orderId: string) {
                 payment.orderStatus === 'PENDING_PAYMENT' &&
                 !payment.isExpired
             ) {
-                return 5_000;
+                return 10_000;
             }
 
             return false;
