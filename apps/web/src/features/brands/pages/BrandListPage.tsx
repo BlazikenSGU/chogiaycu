@@ -1,5 +1,8 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import {
+  useAdminBrands,
+} from '../hooks/useAdminBrands';
 import {
   Search,
   Plus,
@@ -7,7 +10,6 @@ import {
   RefreshCw,
 } from 'lucide-react';
 
-import { brandsApi } from '../api/brand.api';
 import type { Brand } from '../types/brand.types';
 import { getApiErrorMessage } from '../../../lib/api-error';
 import BrandFormModal from '../components/BrandFormModal';
@@ -17,41 +19,38 @@ import CollectionActions from '../../../components/layout/CollectionActions';
 import AdminBrandCard from '../components/AdminBrandCard';
 
 export default function BrandListPage() {
-  const [brands, setBrands] = useState<Brand[]>([]);
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [createModalOpen, setCreateModalOpen] = useState<boolean>(false);
   const [editingBrand, setEditingBrand] = useState<Brand | null>(null);
   const [deletingBrand, setDeletingBrand] = useState<Brand | null>(null);
-  const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
 
-  async function loadBrands() {
-    try {
-      setLoading(true);
-      setError('');
+  const {
+    brands,
+    loading,
+    refreshing,
+    error: queryError,
+    refresh,
+    invalidateBrands,
+    deleteBrand,
+    deleting,
+  } = useAdminBrands();
 
-      const data = await brandsApi.getAll();
-      setBrands(data);
-    } catch (err) {
-      setError(getApiErrorMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    void loadBrands();
-  }, []);
+  const error = queryError
+    ? getApiErrorMessage(queryError)
+    : '';
 
   const filteredBrands = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
-    return brands.filter((brand) =>
-      brand.name.toLowerCase().includes(keyword) ||
-      brand.slug.toLowerCase().includes(keyword)
-    );
+    return brands
+      .filter(brand =>
+        brand.name.toLowerCase().includes(keyword) ||
+        brand.slug.toLowerCase().includes(keyword)
+      )
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, 'vi')
+      );
   }, [brands, search]);
 
   const formatDate = (date: string) =>
@@ -66,20 +65,13 @@ export default function BrandListPage() {
     if (!deletingBrand || deleting) return;
 
     try {
-      setDeleting(true);
       setDeleteError('');
 
-      await brandsApi.remove(deletingBrand.id);
-
-      setBrands((previous) =>
-        previous.filter((brand) => brand.id !== deletingBrand.id)
-      );
+      await deleteBrand(deletingBrand.id);
 
       setDeletingBrand(null);
     } catch (err) {
       setDeleteError(getApiErrorMessage(err));
-    } finally {
-      setDeleting(false);
     }
   }
 
@@ -93,12 +85,8 @@ export default function BrandListPage() {
       <BrandFormModal
         open={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
-        onSuccess={(brand) => {
-          setBrands((previous) =>
-            [...previous, brand].sort((a, b) =>
-              a.name.localeCompare(b.name)
-            )
-          );
+        onSuccess={() => {
+          void invalidateBrands();
         }}
       />
 
@@ -106,14 +94,8 @@ export default function BrandListPage() {
         open={editingBrand !== null}
         brand={editingBrand}
         onClose={() => setEditingBrand(null)}
-        onSuccess={(updatedBrand) => {
-          setBrands((previous) =>
-            previous
-              .map((brand) =>
-                brand.id === updatedBrand.id ? updatedBrand : brand
-              )
-              .sort((a, b) => a.name.localeCompare(b.name))
-          );
+        onSuccess={() => {
+          void invalidateBrands();
         }}
       />
 
@@ -197,13 +179,16 @@ export default function BrandListPage() {
 
             <button
               type="button"
-              onClick={() => void loadBrands()}
-              disabled={loading}
+              onClick={() => void refresh()}
+              disabled={refreshing}
               title="Tải lại danh sách"
               aria-label="Tải lại danh sách"
               className="rounded-xl border border-gray-200 p-2.5 hover:bg-gray-50 disabled:opacity-50"
             >
-              <RefreshCw size={17} />
+              <RefreshCw
+                size={17}
+                className={refreshing ? 'animate-spin' : ''}
+              />
             </button>
           </div>
         </div>

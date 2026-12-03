@@ -1,6 +1,5 @@
 
 import {
-  useEffect,
   useState,
   type FormEvent,
 } from 'react';
@@ -21,6 +20,11 @@ interface CategoryFormModalProps {
   category?: Category | null;
 }
 
+type CategoryFormContentProps = Omit<
+  CategoryFormModalProps,
+  'open'
+>;
+
 function toSlug(value: string): string {
   return value
     .normalize('NFD')
@@ -39,27 +43,43 @@ export default function CategoryFormModal({
   onSuccess,
   category = null,
 }: CategoryFormModalProps) {
-  const [name, setName] = useState('');
-  const [slug, setSlug] = useState('');
-  const [description, setDescription] = useState('');
-  const [slugEdited, setSlugEdited] = useState(false);
+  if (!open) return null;
+
+  return (
+    <CategoryFormContent
+      key={category ? `edit-${category.id}` : 'create'}
+      category={category}
+      onClose={onClose}
+      onSuccess={onSuccess}
+    />
+  );
+}
+
+function CategoryFormContent({
+  onClose,
+  onSuccess,
+  category = null,
+}: CategoryFormContentProps) {
+  const [name, setName] = useState(
+    category?.name ?? '',
+  );
+
+  const [slug, setSlug] = useState(
+    category?.slug ?? '',
+  );
+
+  const [description, setDescription] = useState(
+    category?.description ?? '',
+  );
+
+  const [slugEdited, setSlugEdited] = useState(
+    Boolean(category),
+  );
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   const isEditing = Boolean(category);
-
-  useEffect(() => {
-    if (!open) return;
-
-    setName(category?.name ?? '');
-    setSlug(category?.slug ?? '');
-    setDescription(category?.description ?? '');
-    setSlugEdited(Boolean(category));
-    setError('');
-  }, [open, category]);
-
-  if (!open) return null;
 
   function handleNameChange(value: string) {
     setName(value);

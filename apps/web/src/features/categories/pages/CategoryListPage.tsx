@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Layers3,
   Search,
@@ -8,7 +8,6 @@ import {
   RefreshCw,
 } from 'lucide-react';
 
-import { categoriesApi } from '../api/category.api';
 import type { Category } from '../types/category.types';
 import { getApiErrorMessage } from '../../../lib/api-error';
 import CategoryFormModal from '../components/CategoryFormModal';
@@ -16,47 +15,46 @@ import CategoryFormModal from '../components/CategoryFormModal';
 import ResponsiveCollection from '../../../components/layout/ResponsiveCollection';
 import CollectionActions from '../../../components/layout/CollectionActions';
 import AdminCategoryCard from '../components/AdminCategoryCard';
+import {
+  useAdminCategories,
+} from '../hooks/useAdminCategories';
 
 export default function CategoryListPage() {
-  const [categories, setCategories] = useState<Category[]>([]);
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [createModalOpen, setCreateModalOpen] = useState<boolean>(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
-
   const [deletingCategory, setDeletingCategory] = useState<Category | null>(null);
-  const [deleting, setDeleting] = useState<boolean>(false);
   const [deleteError, setDeleteError] = useState<string>('');
 
-  async function loadCategories() {
-    try {
-      setLoading(true);
-      setError('');
+  const {
+    categories,
+    loading,
+    refreshing,
+    error: queryError,
+    refresh,
+    invalidateCategories,
+    deleteCategory,
+    deleting,
+  } = useAdminCategories();
 
-      const data = await categoriesApi.getAll();
-      setCategories(data);
-    } catch (err) {
-      setError(getApiErrorMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    void loadCategories();
-  }, []);
+  const error = queryError
+    ? getApiErrorMessage(queryError)
+    : '';
 
   const filteredCategories = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
-    return categories.filter((category) =>
-      category.name.toLowerCase().includes(keyword) ||
-      category.slug.toLowerCase().includes(keyword) ||
-      (category.description ?? '')
-        .toLowerCase()
-        .includes(keyword)
-    );
+    return categories
+      .filter(category =>
+        category.name.toLowerCase().includes(keyword) ||
+        category.slug.toLowerCase().includes(keyword) ||
+        (category.description ?? '')
+          .toLowerCase()
+          .includes(keyword)
+      )
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, 'vi')
+      );
   }, [categories, search]);
 
   const formatDate = (date: string) =>
@@ -72,22 +70,13 @@ export default function CategoryListPage() {
     if (!deletingCategory || deleting) return;
 
     try {
-      setDeleting(true);
       setDeleteError('');
 
-      await categoriesApi.remove(deletingCategory.id);
-
-      setCategories((previous) =>
-        previous.filter(
-          (category) => category.id !== deletingCategory.id
-        )
-      );
+      await deleteCategory(deletingCategory.id);
 
       setDeletingCategory(null);
     } catch (err) {
       setDeleteError(getApiErrorMessage(err));
-    } finally {
-      setDeleting(false);
     }
   }
 
@@ -102,12 +91,8 @@ export default function CategoryListPage() {
       <CategoryFormModal
         open={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
-        onSuccess={(category) => {
-          setCategories((previous) =>
-            [...previous, category].sort((a, b) =>
-              a.name.localeCompare(b.name)
-            )
-          );
+        onSuccess={() => {
+          void invalidateCategories();
         }}
       />
 
@@ -115,16 +100,8 @@ export default function CategoryListPage() {
         open={editingCategory !== null}
         category={editingCategory}
         onClose={() => setEditingCategory(null)}
-        onSuccess={(updatedCategory) => {
-          setCategories((previous) =>
-            previous
-              .map((category) =>
-                category.id === updatedCategory.id
-                  ? updatedCategory
-                  : category
-              )
-              .sort((a, b) => a.name.localeCompare(b.name))
-          );
+        onSuccess={() => {
+          void invalidateCategories();
         }}
       />
 
@@ -186,15 +163,15 @@ export default function CategoryListPage() {
 
             <button
               type="button"
-              onClick={() => void loadCategories()}
-              disabled={loading}
+              onClick={() => void refresh()}
+              disabled={refreshing}
               title="Tải lại danh sách"
               aria-label="Tải lại danh sách"
               className="rounded-xl border border-gray-200 p-2.5 hover:bg-gray-50 disabled:opacity-50"
             >
               <RefreshCw
                 size={17}
-                className={loading ? 'animate-spin' : ''}
+                className={refreshing ? 'animate-spin' : ''}
               />
             </button>
           </div>
