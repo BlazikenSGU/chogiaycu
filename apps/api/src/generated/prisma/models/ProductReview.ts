@@ -414,6 +414,11 @@ export type ProductReviewUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type ProductReviewNullableScalarRelationFilter = {
+  is?: Prisma.ProductReviewWhereInput | null
+  isNot?: Prisma.ProductReviewWhereInput | null
+}
+
 export type ProductReviewListRelationFilter = {
   every?: Prisma.ProductReviewWhereInput
   some?: Prisma.ProductReviewWhereInput
@@ -422,11 +427,6 @@ export type ProductReviewListRelationFilter = {
 
 export type ProductReviewOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type ProductReviewNullableScalarRelationFilter = {
-  is?: Prisma.ProductReviewWhereInput | null
-  isNot?: Prisma.ProductReviewWhereInput | null
 }
 
 export type StringNullableListFilter<$PrismaModel = never> = {
@@ -482,46 +482,36 @@ export type ProductReviewSumOrderByAggregateInput = {
   rating?: Prisma.SortOrder
 }
 
-export type ProductReviewCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput> | Prisma.ProductReviewCreateWithoutUserInput[] | Prisma.ProductReviewUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutUserInput | Prisma.ProductReviewCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.ProductReviewCreateManyUserInputEnvelope
-  connect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
+export type ProductReviewCreateNestedOneWithoutOrderItemInput = {
+  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutOrderItemInput, Prisma.ProductReviewUncheckedCreateWithoutOrderItemInput>
+  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutOrderItemInput
+  connect?: Prisma.ProductReviewWhereUniqueInput
 }
 
-export type ProductReviewUncheckedCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput> | Prisma.ProductReviewCreateWithoutUserInput[] | Prisma.ProductReviewUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutUserInput | Prisma.ProductReviewCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.ProductReviewCreateManyUserInputEnvelope
-  connect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
+export type ProductReviewUncheckedCreateNestedOneWithoutOrderItemInput = {
+  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutOrderItemInput, Prisma.ProductReviewUncheckedCreateWithoutOrderItemInput>
+  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutOrderItemInput
+  connect?: Prisma.ProductReviewWhereUniqueInput
 }
 
-export type ProductReviewUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput> | Prisma.ProductReviewCreateWithoutUserInput[] | Prisma.ProductReviewUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutUserInput | Prisma.ProductReviewCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.ProductReviewUpsertWithWhereUniqueWithoutUserInput | Prisma.ProductReviewUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.ProductReviewCreateManyUserInputEnvelope
-  set?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
-  disconnect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
-  delete?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
-  connect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
-  update?: Prisma.ProductReviewUpdateWithWhereUniqueWithoutUserInput | Prisma.ProductReviewUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.ProductReviewUpdateManyWithWhereWithoutUserInput | Prisma.ProductReviewUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.ProductReviewScalarWhereInput | Prisma.ProductReviewScalarWhereInput[]
+export type ProductReviewUpdateOneWithoutOrderItemNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutOrderItemInput, Prisma.ProductReviewUncheckedCreateWithoutOrderItemInput>
+  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutOrderItemInput
+  upsert?: Prisma.ProductReviewUpsertWithoutOrderItemInput
+  disconnect?: Prisma.ProductReviewWhereInput | boolean
+  delete?: Prisma.ProductReviewWhereInput | boolean
+  connect?: Prisma.ProductReviewWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductReviewUpdateToOneWithWhereWithoutOrderItemInput, Prisma.ProductReviewUpdateWithoutOrderItemInput>, Prisma.ProductReviewUncheckedUpdateWithoutOrderItemInput>
 }
 
-export type ProductReviewUncheckedUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput> | Prisma.ProductReviewCreateWithoutUserInput[] | Prisma.ProductReviewUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutUserInput | Prisma.ProductReviewCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.ProductReviewUpsertWithWhereUniqueWithoutUserInput | Prisma.ProductReviewUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.ProductReviewCreateManyUserInputEnvelope
-  set?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
-  disconnect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
-  delete?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
-  connect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
-  update?: Prisma.ProductReviewUpdateWithWhereUniqueWithoutUserInput | Prisma.ProductReviewUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.ProductReviewUpdateManyWithWhereWithoutUserInput | Prisma.ProductReviewUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.ProductReviewScalarWhereInput | Prisma.ProductReviewScalarWhereInput[]
+export type ProductReviewUncheckedUpdateOneWithoutOrderItemNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutOrderItemInput, Prisma.ProductReviewUncheckedCreateWithoutOrderItemInput>
+  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutOrderItemInput
+  upsert?: Prisma.ProductReviewUpsertWithoutOrderItemInput
+  disconnect?: Prisma.ProductReviewWhereInput | boolean
+  delete?: Prisma.ProductReviewWhereInput | boolean
+  connect?: Prisma.ProductReviewWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductReviewUpdateToOneWithWhereWithoutOrderItemInput, Prisma.ProductReviewUpdateWithoutOrderItemInput>, Prisma.ProductReviewUncheckedUpdateWithoutOrderItemInput>
 }
 
 export type ProductReviewCreateNestedManyWithoutProductInput = {
@@ -566,38 +556,6 @@ export type ProductReviewUncheckedUpdateManyWithoutProductNestedInput = {
   deleteMany?: Prisma.ProductReviewScalarWhereInput | Prisma.ProductReviewScalarWhereInput[]
 }
 
-export type ProductReviewCreateNestedOneWithoutOrderItemInput = {
-  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutOrderItemInput, Prisma.ProductReviewUncheckedCreateWithoutOrderItemInput>
-  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutOrderItemInput
-  connect?: Prisma.ProductReviewWhereUniqueInput
-}
-
-export type ProductReviewUncheckedCreateNestedOneWithoutOrderItemInput = {
-  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutOrderItemInput, Prisma.ProductReviewUncheckedCreateWithoutOrderItemInput>
-  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutOrderItemInput
-  connect?: Prisma.ProductReviewWhereUniqueInput
-}
-
-export type ProductReviewUpdateOneWithoutOrderItemNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutOrderItemInput, Prisma.ProductReviewUncheckedCreateWithoutOrderItemInput>
-  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutOrderItemInput
-  upsert?: Prisma.ProductReviewUpsertWithoutOrderItemInput
-  disconnect?: Prisma.ProductReviewWhereInput | boolean
-  delete?: Prisma.ProductReviewWhereInput | boolean
-  connect?: Prisma.ProductReviewWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductReviewUpdateToOneWithWhereWithoutOrderItemInput, Prisma.ProductReviewUpdateWithoutOrderItemInput>, Prisma.ProductReviewUncheckedUpdateWithoutOrderItemInput>
-}
-
-export type ProductReviewUncheckedUpdateOneWithoutOrderItemNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutOrderItemInput, Prisma.ProductReviewUncheckedCreateWithoutOrderItemInput>
-  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutOrderItemInput
-  upsert?: Prisma.ProductReviewUpsertWithoutOrderItemInput
-  disconnect?: Prisma.ProductReviewWhereInput | boolean
-  delete?: Prisma.ProductReviewWhereInput | boolean
-  connect?: Prisma.ProductReviewWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductReviewUpdateToOneWithWhereWithoutOrderItemInput, Prisma.ProductReviewUpdateWithoutOrderItemInput>, Prisma.ProductReviewUncheckedUpdateWithoutOrderItemInput>
-}
-
 export type ProductReviewCreateimageUrlsInput = {
   set: string[]
 }
@@ -607,120 +565,46 @@ export type ProductReviewUpdateimageUrlsInput = {
   push?: string | string[]
 }
 
-export type ProductReviewCreateWithoutUserInput = {
-  id?: string
-  rating: number
-  comment?: string | null
-  imageUrls?: Prisma.ProductReviewCreateimageUrlsInput | string[]
-  isVisible?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  orderItem: Prisma.OrderItemCreateNestedOneWithoutReviewInput
-  product?: Prisma.ProductCreateNestedOneWithoutReviewsInput
+export type ProductReviewCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput> | Prisma.ProductReviewCreateWithoutUserInput[] | Prisma.ProductReviewUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutUserInput | Prisma.ProductReviewCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.ProductReviewCreateManyUserInputEnvelope
+  connect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
 }
 
-export type ProductReviewUncheckedCreateWithoutUserInput = {
-  id?: string
-  orderItemId: string
-  productId?: string | null
-  rating: number
-  comment?: string | null
-  imageUrls?: Prisma.ProductReviewCreateimageUrlsInput | string[]
-  isVisible?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
+export type ProductReviewUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput> | Prisma.ProductReviewCreateWithoutUserInput[] | Prisma.ProductReviewUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutUserInput | Prisma.ProductReviewCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.ProductReviewCreateManyUserInputEnvelope
+  connect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
 }
 
-export type ProductReviewCreateOrConnectWithoutUserInput = {
-  where: Prisma.ProductReviewWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput>
+export type ProductReviewUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput> | Prisma.ProductReviewCreateWithoutUserInput[] | Prisma.ProductReviewUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutUserInput | Prisma.ProductReviewCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.ProductReviewUpsertWithWhereUniqueWithoutUserInput | Prisma.ProductReviewUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.ProductReviewCreateManyUserInputEnvelope
+  set?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
+  disconnect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
+  delete?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
+  connect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
+  update?: Prisma.ProductReviewUpdateWithWhereUniqueWithoutUserInput | Prisma.ProductReviewUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.ProductReviewUpdateManyWithWhereWithoutUserInput | Prisma.ProductReviewUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.ProductReviewScalarWhereInput | Prisma.ProductReviewScalarWhereInput[]
 }
 
-export type ProductReviewCreateManyUserInputEnvelope = {
-  data: Prisma.ProductReviewCreateManyUserInput | Prisma.ProductReviewCreateManyUserInput[]
-  skipDuplicates?: boolean
-}
-
-export type ProductReviewUpsertWithWhereUniqueWithoutUserInput = {
-  where: Prisma.ProductReviewWhereUniqueInput
-  update: Prisma.XOR<Prisma.ProductReviewUpdateWithoutUserInput, Prisma.ProductReviewUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput>
-}
-
-export type ProductReviewUpdateWithWhereUniqueWithoutUserInput = {
-  where: Prisma.ProductReviewWhereUniqueInput
-  data: Prisma.XOR<Prisma.ProductReviewUpdateWithoutUserInput, Prisma.ProductReviewUncheckedUpdateWithoutUserInput>
-}
-
-export type ProductReviewUpdateManyWithWhereWithoutUserInput = {
-  where: Prisma.ProductReviewScalarWhereInput
-  data: Prisma.XOR<Prisma.ProductReviewUpdateManyMutationInput, Prisma.ProductReviewUncheckedUpdateManyWithoutUserInput>
-}
-
-export type ProductReviewScalarWhereInput = {
-  AND?: Prisma.ProductReviewScalarWhereInput | Prisma.ProductReviewScalarWhereInput[]
-  OR?: Prisma.ProductReviewScalarWhereInput[]
-  NOT?: Prisma.ProductReviewScalarWhereInput | Prisma.ProductReviewScalarWhereInput[]
-  id?: Prisma.StringFilter<"ProductReview"> | string
-  orderItemId?: Prisma.StringFilter<"ProductReview"> | string
-  userId?: Prisma.StringFilter<"ProductReview"> | string
-  productId?: Prisma.StringNullableFilter<"ProductReview"> | string | null
-  rating?: Prisma.IntFilter<"ProductReview"> | number
-  comment?: Prisma.StringNullableFilter<"ProductReview"> | string | null
-  imageUrls?: Prisma.StringNullableListFilter<"ProductReview">
-  isVisible?: Prisma.BoolFilter<"ProductReview"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"ProductReview"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"ProductReview"> | Date | string
-}
-
-export type ProductReviewCreateWithoutProductInput = {
-  id?: string
-  rating: number
-  comment?: string | null
-  imageUrls?: Prisma.ProductReviewCreateimageUrlsInput | string[]
-  isVisible?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  orderItem: Prisma.OrderItemCreateNestedOneWithoutReviewInput
-  user: Prisma.UserCreateNestedOneWithoutReviewsInput
-}
-
-export type ProductReviewUncheckedCreateWithoutProductInput = {
-  id?: string
-  orderItemId: string
-  userId: string
-  rating: number
-  comment?: string | null
-  imageUrls?: Prisma.ProductReviewCreateimageUrlsInput | string[]
-  isVisible?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ProductReviewCreateOrConnectWithoutProductInput = {
-  where: Prisma.ProductReviewWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductReviewCreateWithoutProductInput, Prisma.ProductReviewUncheckedCreateWithoutProductInput>
-}
-
-export type ProductReviewCreateManyProductInputEnvelope = {
-  data: Prisma.ProductReviewCreateManyProductInput | Prisma.ProductReviewCreateManyProductInput[]
-  skipDuplicates?: boolean
-}
-
-export type ProductReviewUpsertWithWhereUniqueWithoutProductInput = {
-  where: Prisma.ProductReviewWhereUniqueInput
-  update: Prisma.XOR<Prisma.ProductReviewUpdateWithoutProductInput, Prisma.ProductReviewUncheckedUpdateWithoutProductInput>
-  create: Prisma.XOR<Prisma.ProductReviewCreateWithoutProductInput, Prisma.ProductReviewUncheckedCreateWithoutProductInput>
-}
-
-export type ProductReviewUpdateWithWhereUniqueWithoutProductInput = {
-  where: Prisma.ProductReviewWhereUniqueInput
-  data: Prisma.XOR<Prisma.ProductReviewUpdateWithoutProductInput, Prisma.ProductReviewUncheckedUpdateWithoutProductInput>
-}
-
-export type ProductReviewUpdateManyWithWhereWithoutProductInput = {
-  where: Prisma.ProductReviewScalarWhereInput
-  data: Prisma.XOR<Prisma.ProductReviewUpdateManyMutationInput, Prisma.ProductReviewUncheckedUpdateManyWithoutProductInput>
+export type ProductReviewUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput> | Prisma.ProductReviewCreateWithoutUserInput[] | Prisma.ProductReviewUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.ProductReviewCreateOrConnectWithoutUserInput | Prisma.ProductReviewCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.ProductReviewUpsertWithWhereUniqueWithoutUserInput | Prisma.ProductReviewUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.ProductReviewCreateManyUserInputEnvelope
+  set?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
+  disconnect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
+  delete?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
+  connect?: Prisma.ProductReviewWhereUniqueInput | Prisma.ProductReviewWhereUniqueInput[]
+  update?: Prisma.ProductReviewUpdateWithWhereUniqueWithoutUserInput | Prisma.ProductReviewUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.ProductReviewUpdateManyWithWhereWithoutUserInput | Prisma.ProductReviewUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.ProductReviewScalarWhereInput | Prisma.ProductReviewScalarWhereInput[]
 }
 
 export type ProductReviewCreateWithoutOrderItemInput = {
@@ -787,7 +671,85 @@ export type ProductReviewUncheckedUpdateWithoutOrderItemInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ProductReviewCreateManyUserInput = {
+export type ProductReviewCreateWithoutProductInput = {
+  id?: string
+  rating: number
+  comment?: string | null
+  imageUrls?: Prisma.ProductReviewCreateimageUrlsInput | string[]
+  isVisible?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orderItem: Prisma.OrderItemCreateNestedOneWithoutReviewInput
+  user: Prisma.UserCreateNestedOneWithoutReviewsInput
+}
+
+export type ProductReviewUncheckedCreateWithoutProductInput = {
+  id?: string
+  orderItemId: string
+  userId: string
+  rating: number
+  comment?: string | null
+  imageUrls?: Prisma.ProductReviewCreateimageUrlsInput | string[]
+  isVisible?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProductReviewCreateOrConnectWithoutProductInput = {
+  where: Prisma.ProductReviewWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductReviewCreateWithoutProductInput, Prisma.ProductReviewUncheckedCreateWithoutProductInput>
+}
+
+export type ProductReviewCreateManyProductInputEnvelope = {
+  data: Prisma.ProductReviewCreateManyProductInput | Prisma.ProductReviewCreateManyProductInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProductReviewUpsertWithWhereUniqueWithoutProductInput = {
+  where: Prisma.ProductReviewWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductReviewUpdateWithoutProductInput, Prisma.ProductReviewUncheckedUpdateWithoutProductInput>
+  create: Prisma.XOR<Prisma.ProductReviewCreateWithoutProductInput, Prisma.ProductReviewUncheckedCreateWithoutProductInput>
+}
+
+export type ProductReviewUpdateWithWhereUniqueWithoutProductInput = {
+  where: Prisma.ProductReviewWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProductReviewUpdateWithoutProductInput, Prisma.ProductReviewUncheckedUpdateWithoutProductInput>
+}
+
+export type ProductReviewUpdateManyWithWhereWithoutProductInput = {
+  where: Prisma.ProductReviewScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductReviewUpdateManyMutationInput, Prisma.ProductReviewUncheckedUpdateManyWithoutProductInput>
+}
+
+export type ProductReviewScalarWhereInput = {
+  AND?: Prisma.ProductReviewScalarWhereInput | Prisma.ProductReviewScalarWhereInput[]
+  OR?: Prisma.ProductReviewScalarWhereInput[]
+  NOT?: Prisma.ProductReviewScalarWhereInput | Prisma.ProductReviewScalarWhereInput[]
+  id?: Prisma.StringFilter<"ProductReview"> | string
+  orderItemId?: Prisma.StringFilter<"ProductReview"> | string
+  userId?: Prisma.StringFilter<"ProductReview"> | string
+  productId?: Prisma.StringNullableFilter<"ProductReview"> | string | null
+  rating?: Prisma.IntFilter<"ProductReview"> | number
+  comment?: Prisma.StringNullableFilter<"ProductReview"> | string | null
+  imageUrls?: Prisma.StringNullableListFilter<"ProductReview">
+  isVisible?: Prisma.BoolFilter<"ProductReview"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"ProductReview"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ProductReview"> | Date | string
+}
+
+export type ProductReviewCreateWithoutUserInput = {
+  id?: string
+  rating: number
+  comment?: string | null
+  imageUrls?: Prisma.ProductReviewCreateimageUrlsInput | string[]
+  isVisible?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orderItem: Prisma.OrderItemCreateNestedOneWithoutReviewInput
+  product?: Prisma.ProductCreateNestedOneWithoutReviewsInput
+}
+
+export type ProductReviewUncheckedCreateWithoutUserInput = {
   id?: string
   orderItemId: string
   productId?: string | null
@@ -799,40 +761,30 @@ export type ProductReviewCreateManyUserInput = {
   updatedAt?: Date | string
 }
 
-export type ProductReviewUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  rating?: Prisma.IntFieldUpdateOperationsInput | number
-  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrls?: Prisma.ProductReviewUpdateimageUrlsInput | string[]
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  orderItem?: Prisma.OrderItemUpdateOneRequiredWithoutReviewNestedInput
-  product?: Prisma.ProductUpdateOneWithoutReviewsNestedInput
+export type ProductReviewCreateOrConnectWithoutUserInput = {
+  where: Prisma.ProductReviewWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput>
 }
 
-export type ProductReviewUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderItemId?: Prisma.StringFieldUpdateOperationsInput | string
-  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rating?: Prisma.IntFieldUpdateOperationsInput | number
-  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrls?: Prisma.ProductReviewUpdateimageUrlsInput | string[]
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type ProductReviewCreateManyUserInputEnvelope = {
+  data: Prisma.ProductReviewCreateManyUserInput | Prisma.ProductReviewCreateManyUserInput[]
+  skipDuplicates?: boolean
 }
 
-export type ProductReviewUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderItemId?: Prisma.StringFieldUpdateOperationsInput | string
-  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rating?: Prisma.IntFieldUpdateOperationsInput | number
-  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  imageUrls?: Prisma.ProductReviewUpdateimageUrlsInput | string[]
-  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type ProductReviewUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.ProductReviewWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductReviewUpdateWithoutUserInput, Prisma.ProductReviewUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.ProductReviewCreateWithoutUserInput, Prisma.ProductReviewUncheckedCreateWithoutUserInput>
+}
+
+export type ProductReviewUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.ProductReviewWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProductReviewUpdateWithoutUserInput, Prisma.ProductReviewUncheckedUpdateWithoutUserInput>
+}
+
+export type ProductReviewUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.ProductReviewScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductReviewUpdateManyMutationInput, Prisma.ProductReviewUncheckedUpdateManyWithoutUserInput>
 }
 
 export type ProductReviewCreateManyProductInput = {
@@ -875,6 +827,54 @@ export type ProductReviewUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderItemId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  rating?: Prisma.IntFieldUpdateOperationsInput | number
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrls?: Prisma.ProductReviewUpdateimageUrlsInput | string[]
+  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProductReviewCreateManyUserInput = {
+  id?: string
+  orderItemId: string
+  productId?: string | null
+  rating: number
+  comment?: string | null
+  imageUrls?: Prisma.ProductReviewCreateimageUrlsInput | string[]
+  isVisible?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProductReviewUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rating?: Prisma.IntFieldUpdateOperationsInput | number
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrls?: Prisma.ProductReviewUpdateimageUrlsInput | string[]
+  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderItem?: Prisma.OrderItemUpdateOneRequiredWithoutReviewNestedInput
+  product?: Prisma.ProductUpdateOneWithoutReviewsNestedInput
+}
+
+export type ProductReviewUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.IntFieldUpdateOperationsInput | number
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrls?: Prisma.ProductReviewUpdateimageUrlsInput | string[]
+  isVisible?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProductReviewUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrls?: Prisma.ProductReviewUpdateimageUrlsInput | string[]

@@ -1,0 +1,21 @@
+model Payment {
+  id            String        @id @default(uuid())
+  orderId       String        @unique
+  paymentNumber String        @unique
+  method        PaymentMethod
+  status        PaymentStatus @default(PENDING)
+
+  amount         Int
+  transactionRef String?   @unique
+  confirmedBy    String?
+  paidAt         DateTime?
+  failedAt       DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@index([status])
+  @@map("payments")
+}

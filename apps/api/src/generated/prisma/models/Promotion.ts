@@ -530,6 +530,11 @@ export type PromotionUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type PromotionNullableScalarRelationFilter = {
+  is?: Prisma.PromotionWhereInput | null
+  isNot?: Prisma.PromotionWhereInput | null
+}
+
 export type PromotionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
@@ -600,15 +605,6 @@ export type PromotionSumOrderByAggregateInput = {
   usedCount?: Prisma.SortOrder
 }
 
-export type PromotionNullableScalarRelationFilter = {
-  is?: Prisma.PromotionWhereInput | null
-  isNot?: Prisma.PromotionWhereInput | null
-}
-
-export type EnumPromotionTypeFieldUpdateOperationsInput = {
-  set?: $Enums.PromotionType
-}
-
 export type PromotionCreateNestedOneWithoutOrdersInput = {
   create?: Prisma.XOR<Prisma.PromotionCreateWithoutOrdersInput, Prisma.PromotionUncheckedCreateWithoutOrdersInput>
   connectOrCreate?: Prisma.PromotionCreateOrConnectWithoutOrdersInput
@@ -623,6 +619,10 @@ export type PromotionUpdateOneWithoutOrdersNestedInput = {
   delete?: Prisma.PromotionWhereInput | boolean
   connect?: Prisma.PromotionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.PromotionUpdateToOneWithWhereWithoutOrdersInput, Prisma.PromotionUpdateWithoutOrdersInput>, Prisma.PromotionUncheckedUpdateWithoutOrdersInput>
+}
+
+export type EnumPromotionTypeFieldUpdateOperationsInput = {
+  set?: $Enums.PromotionType
 }
 
 export type PromotionCreateWithoutOrdersInput = {

@@ -302,16 +302,6 @@ export type RefreshSessionUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type RefreshSessionListRelationFilter = {
-  every?: Prisma.RefreshSessionWhereInput
-  some?: Prisma.RefreshSessionWhereInput
-  none?: Prisma.RefreshSessionWhereInput
-}
-
-export type RefreshSessionOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type RefreshSessionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -337,6 +327,20 @@ export type RefreshSessionMinOrderByAggregateInput = {
   expiresAt?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type RefreshSessionListRelationFilter = {
+  every?: Prisma.RefreshSessionWhereInput
+  some?: Prisma.RefreshSessionWhereInput
+  none?: Prisma.RefreshSessionWhereInput
+}
+
+export type RefreshSessionOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type RefreshSessionCreateNestedManyWithoutUserInput = {

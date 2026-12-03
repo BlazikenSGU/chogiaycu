@@ -423,6 +423,11 @@ export type ShippingMethodUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type ShippingMethodScalarRelationFilter = {
+  is?: Prisma.ShippingMethodWhereInput
+  isNot?: Prisma.ShippingMethodWhereInput
+}
+
 export type ShippingMethodCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
@@ -470,11 +475,6 @@ export type ShippingMethodMinOrderByAggregateInput = {
 export type ShippingMethodSumOrderByAggregateInput = {
   fee?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
-}
-
-export type ShippingMethodScalarRelationFilter = {
-  is?: Prisma.ShippingMethodWhereInput
-  isNot?: Prisma.ShippingMethodWhereInput
 }
 
 export type ShippingMethodCreateNestedOneWithoutOrdersInput = {

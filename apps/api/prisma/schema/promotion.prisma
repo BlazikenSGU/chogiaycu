@@ -1,0 +1,24 @@
+model Promotion {
+  id             String        @id @default(uuid())
+  code           String        @unique
+  name           String
+  description    String?
+  type           PromotionType
+  value          Int
+  minOrderAmount Int           @default(0)
+  maxDiscount    Int?
+  usageLimit     Int?
+  usedCount      Int           @default(0)
+  isActive       Boolean       @default(true)
+
+  startsAt DateTime
+  endsAt   DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders Order[]
+
+  @@index([isActive, startsAt, endsAt])
+  @@map("promotions")
+}

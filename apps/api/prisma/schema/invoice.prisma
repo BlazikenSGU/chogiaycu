@@ -1,0 +1,20 @@
+model Invoice {
+  id            String @id @default(uuid())
+  orderId       String @unique
+  invoiceNumber String @unique
+
+  subtotal       Int
+  shippingFee    Int
+  discountAmount Int
+  totalAmount    Int
+
+  customerName    String
+  customerPhone   String
+  customerAddress String
+
+  issuedAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@map("invoices")
+}

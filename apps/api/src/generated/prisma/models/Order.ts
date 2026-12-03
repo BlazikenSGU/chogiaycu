@@ -744,14 +744,9 @@ export type OrderUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type OrderListRelationFilter = {
-  every?: Prisma.OrderWhereInput
-  some?: Prisma.OrderWhereInput
-  none?: Prisma.OrderWhereInput
-}
-
-export type OrderOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type OrderScalarRelationFilter = {
+  is?: Prisma.OrderWhereInput
+  isNot?: Prisma.OrderWhereInput
 }
 
 export type OrderUserIdIdempotencyKeyCompoundUniqueInput = {
@@ -857,50 +852,115 @@ export type OrderSumOrderByAggregateInput = {
   totalAmount?: Prisma.SortOrder
 }
 
-export type OrderScalarRelationFilter = {
-  is?: Prisma.OrderWhereInput
-  isNot?: Prisma.OrderWhereInput
+export type OrderListRelationFilter = {
+  every?: Prisma.OrderWhereInput
+  some?: Prisma.OrderWhereInput
+  none?: Prisma.OrderWhereInput
 }
 
-export type OrderCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput> | Prisma.OrderCreateWithoutUserInput[] | Prisma.OrderUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutUserInput | Prisma.OrderCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.OrderCreateManyUserInputEnvelope
+export type OrderOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type OrderCreateNestedOneWithoutInvoiceInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutInvoiceInput, Prisma.OrderUncheckedCreateWithoutInvoiceInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutInvoiceInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutInvoiceNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutInvoiceInput, Prisma.OrderUncheckedCreateWithoutInvoiceInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutInvoiceInput
+  upsert?: Prisma.OrderUpsertWithoutInvoiceInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutInvoiceInput, Prisma.OrderUpdateWithoutInvoiceInput>, Prisma.OrderUncheckedUpdateWithoutInvoiceInput>
+}
+
+export type EnumOrderStatusFieldUpdateOperationsInput = {
+  set?: $Enums.OrderStatus
+}
+
+export type OrderCreateNestedOneWithoutItemsInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutItemsInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutItemsInput
+  upsert?: Prisma.OrderUpsertWithoutItemsInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutItemsInput, Prisma.OrderUpdateWithoutItemsInput>, Prisma.OrderUncheckedUpdateWithoutItemsInput>
+}
+
+export type OrderCreateNestedOneWithoutHistoriesInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutHistoriesInput, Prisma.OrderUncheckedCreateWithoutHistoriesInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutHistoriesInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutHistoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutHistoriesInput, Prisma.OrderUncheckedCreateWithoutHistoriesInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutHistoriesInput
+  upsert?: Prisma.OrderUpsertWithoutHistoriesInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutHistoriesInput, Prisma.OrderUpdateWithoutHistoriesInput>, Prisma.OrderUncheckedUpdateWithoutHistoriesInput>
+}
+
+export type OrderCreateNestedOneWithoutPaymentInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentInput, Prisma.OrderUncheckedCreateWithoutPaymentInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutPaymentNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentInput, Prisma.OrderUncheckedCreateWithoutPaymentInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentInput
+  upsert?: Prisma.OrderUpsertWithoutPaymentInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutPaymentInput, Prisma.OrderUpdateWithoutPaymentInput>, Prisma.OrderUncheckedUpdateWithoutPaymentInput>
+}
+
+export type OrderCreateNestedManyWithoutPromotionInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput> | Prisma.OrderCreateWithoutPromotionInput[] | Prisma.OrderUncheckedCreateWithoutPromotionInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromotionInput | Prisma.OrderCreateOrConnectWithoutPromotionInput[]
+  createMany?: Prisma.OrderCreateManyPromotionInputEnvelope
   connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
 }
 
-export type OrderUncheckedCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput> | Prisma.OrderCreateWithoutUserInput[] | Prisma.OrderUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutUserInput | Prisma.OrderCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.OrderCreateManyUserInputEnvelope
+export type OrderUncheckedCreateNestedManyWithoutPromotionInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput> | Prisma.OrderCreateWithoutPromotionInput[] | Prisma.OrderUncheckedCreateWithoutPromotionInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromotionInput | Prisma.OrderCreateOrConnectWithoutPromotionInput[]
+  createMany?: Prisma.OrderCreateManyPromotionInputEnvelope
   connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
 }
 
-export type OrderUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput> | Prisma.OrderCreateWithoutUserInput[] | Prisma.OrderUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutUserInput | Prisma.OrderCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutUserInput | Prisma.OrderUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.OrderCreateManyUserInputEnvelope
+export type OrderUpdateManyWithoutPromotionNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput> | Prisma.OrderCreateWithoutPromotionInput[] | Prisma.OrderUncheckedCreateWithoutPromotionInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromotionInput | Prisma.OrderCreateOrConnectWithoutPromotionInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutPromotionInput | Prisma.OrderUpsertWithWhereUniqueWithoutPromotionInput[]
+  createMany?: Prisma.OrderCreateManyPromotionInputEnvelope
   set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
-  update?: Prisma.OrderUpdateWithWhereUniqueWithoutUserInput | Prisma.OrderUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutUserInput | Prisma.OrderUpdateManyWithWhereWithoutUserInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutPromotionInput | Prisma.OrderUpdateWithWhereUniqueWithoutPromotionInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutPromotionInput | Prisma.OrderUpdateManyWithWhereWithoutPromotionInput[]
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
-export type OrderUncheckedUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput> | Prisma.OrderCreateWithoutUserInput[] | Prisma.OrderUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutUserInput | Prisma.OrderCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutUserInput | Prisma.OrderUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.OrderCreateManyUserInputEnvelope
+export type OrderUncheckedUpdateManyWithoutPromotionNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput> | Prisma.OrderCreateWithoutPromotionInput[] | Prisma.OrderUncheckedCreateWithoutPromotionInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromotionInput | Prisma.OrderCreateOrConnectWithoutPromotionInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutPromotionInput | Prisma.OrderUpsertWithWhereUniqueWithoutPromotionInput[]
+  createMany?: Prisma.OrderCreateManyPromotionInputEnvelope
   set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
-  update?: Prisma.OrderUpdateWithWhereUniqueWithoutUserInput | Prisma.OrderUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutUserInput | Prisma.OrderUpdateManyWithWhereWithoutUserInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutPromotionInput | Prisma.OrderUpdateWithWhereUniqueWithoutPromotionInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutPromotionInput | Prisma.OrderUpdateManyWithWhereWithoutPromotionInput[]
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
@@ -946,681 +1006,46 @@ export type OrderUncheckedUpdateManyWithoutShippingMethodNestedInput = {
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
-export type OrderCreateNestedManyWithoutPromotionInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput> | Prisma.OrderCreateWithoutPromotionInput[] | Prisma.OrderUncheckedCreateWithoutPromotionInput[]
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromotionInput | Prisma.OrderCreateOrConnectWithoutPromotionInput[]
-  createMany?: Prisma.OrderCreateManyPromotionInputEnvelope
+export type OrderCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput> | Prisma.OrderCreateWithoutUserInput[] | Prisma.OrderUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutUserInput | Prisma.OrderCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.OrderCreateManyUserInputEnvelope
   connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
 }
 
-export type OrderUncheckedCreateNestedManyWithoutPromotionInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput> | Prisma.OrderCreateWithoutPromotionInput[] | Prisma.OrderUncheckedCreateWithoutPromotionInput[]
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromotionInput | Prisma.OrderCreateOrConnectWithoutPromotionInput[]
-  createMany?: Prisma.OrderCreateManyPromotionInputEnvelope
+export type OrderUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput> | Prisma.OrderCreateWithoutUserInput[] | Prisma.OrderUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutUserInput | Prisma.OrderCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.OrderCreateManyUserInputEnvelope
   connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
 }
 
-export type OrderUpdateManyWithoutPromotionNestedInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput> | Prisma.OrderCreateWithoutPromotionInput[] | Prisma.OrderUncheckedCreateWithoutPromotionInput[]
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromotionInput | Prisma.OrderCreateOrConnectWithoutPromotionInput[]
-  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutPromotionInput | Prisma.OrderUpsertWithWhereUniqueWithoutPromotionInput[]
-  createMany?: Prisma.OrderCreateManyPromotionInputEnvelope
+export type OrderUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput> | Prisma.OrderCreateWithoutUserInput[] | Prisma.OrderUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutUserInput | Prisma.OrderCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutUserInput | Prisma.OrderUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.OrderCreateManyUserInputEnvelope
   set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
-  update?: Prisma.OrderUpdateWithWhereUniqueWithoutPromotionInput | Prisma.OrderUpdateWithWhereUniqueWithoutPromotionInput[]
-  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutPromotionInput | Prisma.OrderUpdateManyWithWhereWithoutPromotionInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutUserInput | Prisma.OrderUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutUserInput | Prisma.OrderUpdateManyWithWhereWithoutUserInput[]
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
-export type OrderUncheckedUpdateManyWithoutPromotionNestedInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput> | Prisma.OrderCreateWithoutPromotionInput[] | Prisma.OrderUncheckedCreateWithoutPromotionInput[]
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromotionInput | Prisma.OrderCreateOrConnectWithoutPromotionInput[]
-  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutPromotionInput | Prisma.OrderUpsertWithWhereUniqueWithoutPromotionInput[]
-  createMany?: Prisma.OrderCreateManyPromotionInputEnvelope
+export type OrderUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput> | Prisma.OrderCreateWithoutUserInput[] | Prisma.OrderUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutUserInput | Prisma.OrderCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutUserInput | Prisma.OrderUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.OrderCreateManyUserInputEnvelope
   set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
   connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
-  update?: Prisma.OrderUpdateWithWhereUniqueWithoutPromotionInput | Prisma.OrderUpdateWithWhereUniqueWithoutPromotionInput[]
-  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutPromotionInput | Prisma.OrderUpdateManyWithWhereWithoutPromotionInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutUserInput | Prisma.OrderUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutUserInput | Prisma.OrderUpdateManyWithWhereWithoutUserInput[]
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
-}
-
-export type EnumOrderStatusFieldUpdateOperationsInput = {
-  set?: $Enums.OrderStatus
-}
-
-export type OrderCreateNestedOneWithoutItemsInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutItemsInput
-  connect?: Prisma.OrderWhereUniqueInput
-}
-
-export type OrderUpdateOneRequiredWithoutItemsNestedInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutItemsInput
-  upsert?: Prisma.OrderUpsertWithoutItemsInput
-  connect?: Prisma.OrderWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutItemsInput, Prisma.OrderUpdateWithoutItemsInput>, Prisma.OrderUncheckedUpdateWithoutItemsInput>
-}
-
-export type OrderCreateNestedOneWithoutPaymentInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentInput, Prisma.OrderUncheckedCreateWithoutPaymentInput>
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentInput
-  connect?: Prisma.OrderWhereUniqueInput
-}
-
-export type OrderUpdateOneRequiredWithoutPaymentNestedInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutPaymentInput, Prisma.OrderUncheckedCreateWithoutPaymentInput>
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPaymentInput
-  upsert?: Prisma.OrderUpsertWithoutPaymentInput
-  connect?: Prisma.OrderWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutPaymentInput, Prisma.OrderUpdateWithoutPaymentInput>, Prisma.OrderUncheckedUpdateWithoutPaymentInput>
-}
-
-export type OrderCreateNestedOneWithoutInvoiceInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutInvoiceInput, Prisma.OrderUncheckedCreateWithoutInvoiceInput>
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutInvoiceInput
-  connect?: Prisma.OrderWhereUniqueInput
-}
-
-export type OrderUpdateOneRequiredWithoutInvoiceNestedInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutInvoiceInput, Prisma.OrderUncheckedCreateWithoutInvoiceInput>
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutInvoiceInput
-  upsert?: Prisma.OrderUpsertWithoutInvoiceInput
-  connect?: Prisma.OrderWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutInvoiceInput, Prisma.OrderUpdateWithoutInvoiceInput>, Prisma.OrderUncheckedUpdateWithoutInvoiceInput>
-}
-
-export type OrderCreateNestedOneWithoutHistoriesInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutHistoriesInput, Prisma.OrderUncheckedCreateWithoutHistoriesInput>
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutHistoriesInput
-  connect?: Prisma.OrderWhereUniqueInput
-}
-
-export type OrderUpdateOneRequiredWithoutHistoriesNestedInput = {
-  create?: Prisma.XOR<Prisma.OrderCreateWithoutHistoriesInput, Prisma.OrderUncheckedCreateWithoutHistoriesInput>
-  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutHistoriesInput
-  upsert?: Prisma.OrderUpsertWithoutHistoriesInput
-  connect?: Prisma.OrderWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutHistoriesInput, Prisma.OrderUpdateWithoutHistoriesInput>, Prisma.OrderUncheckedUpdateWithoutHistoriesInput>
-}
-
-export type OrderCreateWithoutUserInput = {
-  id?: string
-  orderNumber: string
-  idempotencyKey: string
-  requestHash: string
-  status?: $Enums.OrderStatus
-  subtotal: number
-  shippingFee: number
-  discountAmount?: number
-  totalAmount: number
-  recipientName: string
-  recipientPhone: string
-  province: string
-  ward: string
-  addressLine: string
-  customerNote?: string | null
-  shippingMethodName: string
-  promotionCode?: string | null
-  expiresAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  completedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  shippingMethod: Prisma.ShippingMethodCreateNestedOneWithoutOrdersInput
-  promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
-  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
-  payment?: Prisma.PaymentCreateNestedOneWithoutOrderInput
-  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrderInput
-  histories?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
-}
-
-export type OrderUncheckedCreateWithoutUserInput = {
-  id?: string
-  orderNumber: string
-  idempotencyKey: string
-  requestHash: string
-  status?: $Enums.OrderStatus
-  subtotal: number
-  shippingFee: number
-  discountAmount?: number
-  totalAmount: number
-  recipientName: string
-  recipientPhone: string
-  province: string
-  ward: string
-  addressLine: string
-  customerNote?: string | null
-  shippingMethodId: string
-  shippingMethodName: string
-  promotionId?: string | null
-  promotionCode?: string | null
-  expiresAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  completedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
-  payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutOrderInput
-  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutOrderInput
-  histories?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
-}
-
-export type OrderCreateOrConnectWithoutUserInput = {
-  where: Prisma.OrderWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput>
-}
-
-export type OrderCreateManyUserInputEnvelope = {
-  data: Prisma.OrderCreateManyUserInput | Prisma.OrderCreateManyUserInput[]
-  skipDuplicates?: boolean
-}
-
-export type OrderUpsertWithWhereUniqueWithoutUserInput = {
-  where: Prisma.OrderWhereUniqueInput
-  update: Prisma.XOR<Prisma.OrderUpdateWithoutUserInput, Prisma.OrderUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput>
-}
-
-export type OrderUpdateWithWhereUniqueWithoutUserInput = {
-  where: Prisma.OrderWhereUniqueInput
-  data: Prisma.XOR<Prisma.OrderUpdateWithoutUserInput, Prisma.OrderUncheckedUpdateWithoutUserInput>
-}
-
-export type OrderUpdateManyWithWhereWithoutUserInput = {
-  where: Prisma.OrderScalarWhereInput
-  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutUserInput>
-}
-
-export type OrderScalarWhereInput = {
-  AND?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
-  OR?: Prisma.OrderScalarWhereInput[]
-  NOT?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
-  id?: Prisma.StringFilter<"Order"> | string
-  orderNumber?: Prisma.StringFilter<"Order"> | string
-  userId?: Prisma.StringFilter<"Order"> | string
-  idempotencyKey?: Prisma.StringFilter<"Order"> | string
-  requestHash?: Prisma.StringFilter<"Order"> | string
-  status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
-  subtotal?: Prisma.IntFilter<"Order"> | number
-  shippingFee?: Prisma.IntFilter<"Order"> | number
-  discountAmount?: Prisma.IntFilter<"Order"> | number
-  totalAmount?: Prisma.IntFilter<"Order"> | number
-  recipientName?: Prisma.StringFilter<"Order"> | string
-  recipientPhone?: Prisma.StringFilter<"Order"> | string
-  province?: Prisma.StringFilter<"Order"> | string
-  ward?: Prisma.StringFilter<"Order"> | string
-  addressLine?: Prisma.StringFilter<"Order"> | string
-  customerNote?: Prisma.StringNullableFilter<"Order"> | string | null
-  shippingMethodId?: Prisma.StringFilter<"Order"> | string
-  shippingMethodName?: Prisma.StringFilter<"Order"> | string
-  promotionId?: Prisma.StringNullableFilter<"Order"> | string | null
-  promotionCode?: Prisma.StringNullableFilter<"Order"> | string | null
-  expiresAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
-  cancelledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
-  completedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
-}
-
-export type OrderCreateWithoutShippingMethodInput = {
-  id?: string
-  orderNumber: string
-  idempotencyKey: string
-  requestHash: string
-  status?: $Enums.OrderStatus
-  subtotal: number
-  shippingFee: number
-  discountAmount?: number
-  totalAmount: number
-  recipientName: string
-  recipientPhone: string
-  province: string
-  ward: string
-  addressLine: string
-  customerNote?: string | null
-  shippingMethodName: string
-  promotionCode?: string | null
-  expiresAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  completedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutOrdersInput
-  promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
-  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
-  payment?: Prisma.PaymentCreateNestedOneWithoutOrderInput
-  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrderInput
-  histories?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
-}
-
-export type OrderUncheckedCreateWithoutShippingMethodInput = {
-  id?: string
-  orderNumber: string
-  userId: string
-  idempotencyKey: string
-  requestHash: string
-  status?: $Enums.OrderStatus
-  subtotal: number
-  shippingFee: number
-  discountAmount?: number
-  totalAmount: number
-  recipientName: string
-  recipientPhone: string
-  province: string
-  ward: string
-  addressLine: string
-  customerNote?: string | null
-  shippingMethodName: string
-  promotionId?: string | null
-  promotionCode?: string | null
-  expiresAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  completedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
-  payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutOrderInput
-  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutOrderInput
-  histories?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
-}
-
-export type OrderCreateOrConnectWithoutShippingMethodInput = {
-  where: Prisma.OrderWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrderCreateWithoutShippingMethodInput, Prisma.OrderUncheckedCreateWithoutShippingMethodInput>
-}
-
-export type OrderCreateManyShippingMethodInputEnvelope = {
-  data: Prisma.OrderCreateManyShippingMethodInput | Prisma.OrderCreateManyShippingMethodInput[]
-  skipDuplicates?: boolean
-}
-
-export type OrderUpsertWithWhereUniqueWithoutShippingMethodInput = {
-  where: Prisma.OrderWhereUniqueInput
-  update: Prisma.XOR<Prisma.OrderUpdateWithoutShippingMethodInput, Prisma.OrderUncheckedUpdateWithoutShippingMethodInput>
-  create: Prisma.XOR<Prisma.OrderCreateWithoutShippingMethodInput, Prisma.OrderUncheckedCreateWithoutShippingMethodInput>
-}
-
-export type OrderUpdateWithWhereUniqueWithoutShippingMethodInput = {
-  where: Prisma.OrderWhereUniqueInput
-  data: Prisma.XOR<Prisma.OrderUpdateWithoutShippingMethodInput, Prisma.OrderUncheckedUpdateWithoutShippingMethodInput>
-}
-
-export type OrderUpdateManyWithWhereWithoutShippingMethodInput = {
-  where: Prisma.OrderScalarWhereInput
-  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutShippingMethodInput>
-}
-
-export type OrderCreateWithoutPromotionInput = {
-  id?: string
-  orderNumber: string
-  idempotencyKey: string
-  requestHash: string
-  status?: $Enums.OrderStatus
-  subtotal: number
-  shippingFee: number
-  discountAmount?: number
-  totalAmount: number
-  recipientName: string
-  recipientPhone: string
-  province: string
-  ward: string
-  addressLine: string
-  customerNote?: string | null
-  shippingMethodName: string
-  promotionCode?: string | null
-  expiresAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  completedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutOrdersInput
-  shippingMethod: Prisma.ShippingMethodCreateNestedOneWithoutOrdersInput
-  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
-  payment?: Prisma.PaymentCreateNestedOneWithoutOrderInput
-  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrderInput
-  histories?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
-}
-
-export type OrderUncheckedCreateWithoutPromotionInput = {
-  id?: string
-  orderNumber: string
-  userId: string
-  idempotencyKey: string
-  requestHash: string
-  status?: $Enums.OrderStatus
-  subtotal: number
-  shippingFee: number
-  discountAmount?: number
-  totalAmount: number
-  recipientName: string
-  recipientPhone: string
-  province: string
-  ward: string
-  addressLine: string
-  customerNote?: string | null
-  shippingMethodId: string
-  shippingMethodName: string
-  promotionCode?: string | null
-  expiresAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  completedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
-  payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutOrderInput
-  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutOrderInput
-  histories?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
-}
-
-export type OrderCreateOrConnectWithoutPromotionInput = {
-  where: Prisma.OrderWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput>
-}
-
-export type OrderCreateManyPromotionInputEnvelope = {
-  data: Prisma.OrderCreateManyPromotionInput | Prisma.OrderCreateManyPromotionInput[]
-  skipDuplicates?: boolean
-}
-
-export type OrderUpsertWithWhereUniqueWithoutPromotionInput = {
-  where: Prisma.OrderWhereUniqueInput
-  update: Prisma.XOR<Prisma.OrderUpdateWithoutPromotionInput, Prisma.OrderUncheckedUpdateWithoutPromotionInput>
-  create: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput>
-}
-
-export type OrderUpdateWithWhereUniqueWithoutPromotionInput = {
-  where: Prisma.OrderWhereUniqueInput
-  data: Prisma.XOR<Prisma.OrderUpdateWithoutPromotionInput, Prisma.OrderUncheckedUpdateWithoutPromotionInput>
-}
-
-export type OrderUpdateManyWithWhereWithoutPromotionInput = {
-  where: Prisma.OrderScalarWhereInput
-  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutPromotionInput>
-}
-
-export type OrderCreateWithoutItemsInput = {
-  id?: string
-  orderNumber: string
-  idempotencyKey: string
-  requestHash: string
-  status?: $Enums.OrderStatus
-  subtotal: number
-  shippingFee: number
-  discountAmount?: number
-  totalAmount: number
-  recipientName: string
-  recipientPhone: string
-  province: string
-  ward: string
-  addressLine: string
-  customerNote?: string | null
-  shippingMethodName: string
-  promotionCode?: string | null
-  expiresAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  completedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutOrdersInput
-  shippingMethod: Prisma.ShippingMethodCreateNestedOneWithoutOrdersInput
-  promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
-  payment?: Prisma.PaymentCreateNestedOneWithoutOrderInput
-  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrderInput
-  histories?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
-}
-
-export type OrderUncheckedCreateWithoutItemsInput = {
-  id?: string
-  orderNumber: string
-  userId: string
-  idempotencyKey: string
-  requestHash: string
-  status?: $Enums.OrderStatus
-  subtotal: number
-  shippingFee: number
-  discountAmount?: number
-  totalAmount: number
-  recipientName: string
-  recipientPhone: string
-  province: string
-  ward: string
-  addressLine: string
-  customerNote?: string | null
-  shippingMethodId: string
-  shippingMethodName: string
-  promotionId?: string | null
-  promotionCode?: string | null
-  expiresAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  completedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutOrderInput
-  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutOrderInput
-  histories?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
-}
-
-export type OrderCreateOrConnectWithoutItemsInput = {
-  where: Prisma.OrderWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
-}
-
-export type OrderUpsertWithoutItemsInput = {
-  update: Prisma.XOR<Prisma.OrderUpdateWithoutItemsInput, Prisma.OrderUncheckedUpdateWithoutItemsInput>
-  create: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
-  where?: Prisma.OrderWhereInput
-}
-
-export type OrderUpdateToOneWithWhereWithoutItemsInput = {
-  where?: Prisma.OrderWhereInput
-  data: Prisma.XOR<Prisma.OrderUpdateWithoutItemsInput, Prisma.OrderUncheckedUpdateWithoutItemsInput>
-}
-
-export type OrderUpdateWithoutItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
-  requestHash?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
-  shippingFee?: Prisma.IntFieldUpdateOperationsInput | number
-  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  recipientName?: Prisma.StringFieldUpdateOperationsInput | string
-  recipientPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  province?: Prisma.StringFieldUpdateOperationsInput | string
-  ward?: Prisma.StringFieldUpdateOperationsInput | string
-  addressLine?: Prisma.StringFieldUpdateOperationsInput | string
-  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
-  promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
-  shippingMethod?: Prisma.ShippingMethodUpdateOneRequiredWithoutOrdersNestedInput
-  promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
-  payment?: Prisma.PaymentUpdateOneWithoutOrderNestedInput
-  invoice?: Prisma.InvoiceUpdateOneWithoutOrderNestedInput
-  histories?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
-}
-
-export type OrderUncheckedUpdateWithoutItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
-  requestHash?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
-  shippingFee?: Prisma.IntFieldUpdateOperationsInput | number
-  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  recipientName?: Prisma.StringFieldUpdateOperationsInput | string
-  recipientPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  province?: Prisma.StringFieldUpdateOperationsInput | string
-  ward?: Prisma.StringFieldUpdateOperationsInput | string
-  addressLine?: Prisma.StringFieldUpdateOperationsInput | string
-  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shippingMethodId?: Prisma.StringFieldUpdateOperationsInput | string
-  shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
-  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  payment?: Prisma.PaymentUncheckedUpdateOneWithoutOrderNestedInput
-  invoice?: Prisma.InvoiceUncheckedUpdateOneWithoutOrderNestedInput
-  histories?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
-}
-
-export type OrderCreateWithoutPaymentInput = {
-  id?: string
-  orderNumber: string
-  idempotencyKey: string
-  requestHash: string
-  status?: $Enums.OrderStatus
-  subtotal: number
-  shippingFee: number
-  discountAmount?: number
-  totalAmount: number
-  recipientName: string
-  recipientPhone: string
-  province: string
-  ward: string
-  addressLine: string
-  customerNote?: string | null
-  shippingMethodName: string
-  promotionCode?: string | null
-  expiresAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  completedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutOrdersInput
-  shippingMethod: Prisma.ShippingMethodCreateNestedOneWithoutOrdersInput
-  promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
-  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
-  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrderInput
-  histories?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
-}
-
-export type OrderUncheckedCreateWithoutPaymentInput = {
-  id?: string
-  orderNumber: string
-  userId: string
-  idempotencyKey: string
-  requestHash: string
-  status?: $Enums.OrderStatus
-  subtotal: number
-  shippingFee: number
-  discountAmount?: number
-  totalAmount: number
-  recipientName: string
-  recipientPhone: string
-  province: string
-  ward: string
-  addressLine: string
-  customerNote?: string | null
-  shippingMethodId: string
-  shippingMethodName: string
-  promotionId?: string | null
-  promotionCode?: string | null
-  expiresAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  completedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
-  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutOrderInput
-  histories?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
-}
-
-export type OrderCreateOrConnectWithoutPaymentInput = {
-  where: Prisma.OrderWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrderCreateWithoutPaymentInput, Prisma.OrderUncheckedCreateWithoutPaymentInput>
-}
-
-export type OrderUpsertWithoutPaymentInput = {
-  update: Prisma.XOR<Prisma.OrderUpdateWithoutPaymentInput, Prisma.OrderUncheckedUpdateWithoutPaymentInput>
-  create: Prisma.XOR<Prisma.OrderCreateWithoutPaymentInput, Prisma.OrderUncheckedCreateWithoutPaymentInput>
-  where?: Prisma.OrderWhereInput
-}
-
-export type OrderUpdateToOneWithWhereWithoutPaymentInput = {
-  where?: Prisma.OrderWhereInput
-  data: Prisma.XOR<Prisma.OrderUpdateWithoutPaymentInput, Prisma.OrderUncheckedUpdateWithoutPaymentInput>
-}
-
-export type OrderUpdateWithoutPaymentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
-  requestHash?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
-  shippingFee?: Prisma.IntFieldUpdateOperationsInput | number
-  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  recipientName?: Prisma.StringFieldUpdateOperationsInput | string
-  recipientPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  province?: Prisma.StringFieldUpdateOperationsInput | string
-  ward?: Prisma.StringFieldUpdateOperationsInput | string
-  addressLine?: Prisma.StringFieldUpdateOperationsInput | string
-  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
-  promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
-  shippingMethod?: Prisma.ShippingMethodUpdateOneRequiredWithoutOrdersNestedInput
-  promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
-  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
-  invoice?: Prisma.InvoiceUpdateOneWithoutOrderNestedInput
-  histories?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
-}
-
-export type OrderUncheckedUpdateWithoutPaymentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
-  requestHash?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
-  shippingFee?: Prisma.IntFieldUpdateOperationsInput | number
-  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
-  recipientName?: Prisma.StringFieldUpdateOperationsInput | string
-  recipientPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  province?: Prisma.StringFieldUpdateOperationsInput | string
-  ward?: Prisma.StringFieldUpdateOperationsInput | string
-  addressLine?: Prisma.StringFieldUpdateOperationsInput | string
-  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shippingMethodId?: Prisma.StringFieldUpdateOperationsInput | string
-  shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
-  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
-  invoice?: Prisma.InvoiceUncheckedUpdateOneWithoutOrderNestedInput
-  histories?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutInvoiceInput = {
@@ -1760,6 +1185,146 @@ export type OrderUncheckedUpdateWithoutInvoiceInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   payment?: Prisma.PaymentUncheckedUpdateOneWithoutOrderNestedInput
+  histories?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderCreateWithoutItemsInput = {
+  id?: string
+  orderNumber: string
+  idempotencyKey: string
+  requestHash: string
+  status?: $Enums.OrderStatus
+  subtotal: number
+  shippingFee: number
+  discountAmount?: number
+  totalAmount: number
+  recipientName: string
+  recipientPhone: string
+  province: string
+  ward: string
+  addressLine: string
+  customerNote?: string | null
+  shippingMethodName: string
+  promotionCode?: string | null
+  expiresAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutOrdersInput
+  shippingMethod: Prisma.ShippingMethodCreateNestedOneWithoutOrdersInput
+  promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutOrderInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrderInput
+  histories?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutItemsInput = {
+  id?: string
+  orderNumber: string
+  userId: string
+  idempotencyKey: string
+  requestHash: string
+  status?: $Enums.OrderStatus
+  subtotal: number
+  shippingFee: number
+  discountAmount?: number
+  totalAmount: number
+  recipientName: string
+  recipientPhone: string
+  province: string
+  ward: string
+  addressLine: string
+  customerNote?: string | null
+  shippingMethodId: string
+  shippingMethodName: string
+  promotionId?: string | null
+  promotionCode?: string | null
+  expiresAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutOrderInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutOrderInput
+  histories?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutItemsInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
+}
+
+export type OrderUpsertWithoutItemsInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutItemsInput, Prisma.OrderUncheckedUpdateWithoutItemsInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutItemsInput, Prisma.OrderUncheckedCreateWithoutItemsInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutItemsInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutItemsInput, Prisma.OrderUncheckedUpdateWithoutItemsInput>
+}
+
+export type OrderUpdateWithoutItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  requestHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  shippingFee?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  recipientName?: Prisma.StringFieldUpdateOperationsInput | string
+  recipientPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  province?: Prisma.StringFieldUpdateOperationsInput | string
+  ward?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
+  promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
+  shippingMethod?: Prisma.ShippingMethodUpdateOneRequiredWithoutOrdersNestedInput
+  promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
+  payment?: Prisma.PaymentUpdateOneWithoutOrderNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutOrderNestedInput
+  histories?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  requestHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  shippingFee?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  recipientName?: Prisma.StringFieldUpdateOperationsInput | string
+  recipientPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  province?: Prisma.StringFieldUpdateOperationsInput | string
+  ward?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingMethodId?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payment?: Prisma.PaymentUncheckedUpdateOneWithoutOrderNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateOneWithoutOrderNestedInput
   histories?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
@@ -1903,7 +1468,385 @@ export type OrderUncheckedUpdateWithoutHistoriesInput = {
   invoice?: Prisma.InvoiceUncheckedUpdateOneWithoutOrderNestedInput
 }
 
-export type OrderCreateManyUserInput = {
+export type OrderCreateWithoutPaymentInput = {
+  id?: string
+  orderNumber: string
+  idempotencyKey: string
+  requestHash: string
+  status?: $Enums.OrderStatus
+  subtotal: number
+  shippingFee: number
+  discountAmount?: number
+  totalAmount: number
+  recipientName: string
+  recipientPhone: string
+  province: string
+  ward: string
+  addressLine: string
+  customerNote?: string | null
+  shippingMethodName: string
+  promotionCode?: string | null
+  expiresAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutOrdersInput
+  shippingMethod: Prisma.ShippingMethodCreateNestedOneWithoutOrdersInput
+  promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrderInput
+  histories?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutPaymentInput = {
+  id?: string
+  orderNumber: string
+  userId: string
+  idempotencyKey: string
+  requestHash: string
+  status?: $Enums.OrderStatus
+  subtotal: number
+  shippingFee: number
+  discountAmount?: number
+  totalAmount: number
+  recipientName: string
+  recipientPhone: string
+  province: string
+  ward: string
+  addressLine: string
+  customerNote?: string | null
+  shippingMethodId: string
+  shippingMethodName: string
+  promotionId?: string | null
+  promotionCode?: string | null
+  expiresAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutOrderInput
+  histories?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutPaymentInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPaymentInput, Prisma.OrderUncheckedCreateWithoutPaymentInput>
+}
+
+export type OrderUpsertWithoutPaymentInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutPaymentInput, Prisma.OrderUncheckedUpdateWithoutPaymentInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPaymentInput, Prisma.OrderUncheckedCreateWithoutPaymentInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutPaymentInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutPaymentInput, Prisma.OrderUncheckedUpdateWithoutPaymentInput>
+}
+
+export type OrderUpdateWithoutPaymentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  requestHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  shippingFee?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  recipientName?: Prisma.StringFieldUpdateOperationsInput | string
+  recipientPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  province?: Prisma.StringFieldUpdateOperationsInput | string
+  ward?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
+  promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
+  shippingMethod?: Prisma.ShippingMethodUpdateOneRequiredWithoutOrdersNestedInput
+  promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutOrderNestedInput
+  histories?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutPaymentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  requestHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  subtotal?: Prisma.IntFieldUpdateOperationsInput | number
+  shippingFee?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  recipientName?: Prisma.StringFieldUpdateOperationsInput | string
+  recipientPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  province?: Prisma.StringFieldUpdateOperationsInput | string
+  ward?: Prisma.StringFieldUpdateOperationsInput | string
+  addressLine?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingMethodId?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateOneWithoutOrderNestedInput
+  histories?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderCreateWithoutPromotionInput = {
+  id?: string
+  orderNumber: string
+  idempotencyKey: string
+  requestHash: string
+  status?: $Enums.OrderStatus
+  subtotal: number
+  shippingFee: number
+  discountAmount?: number
+  totalAmount: number
+  recipientName: string
+  recipientPhone: string
+  province: string
+  ward: string
+  addressLine: string
+  customerNote?: string | null
+  shippingMethodName: string
+  promotionCode?: string | null
+  expiresAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutOrdersInput
+  shippingMethod: Prisma.ShippingMethodCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutOrderInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrderInput
+  histories?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutPromotionInput = {
+  id?: string
+  orderNumber: string
+  userId: string
+  idempotencyKey: string
+  requestHash: string
+  status?: $Enums.OrderStatus
+  subtotal: number
+  shippingFee: number
+  discountAmount?: number
+  totalAmount: number
+  recipientName: string
+  recipientPhone: string
+  province: string
+  ward: string
+  addressLine: string
+  customerNote?: string | null
+  shippingMethodId: string
+  shippingMethodName: string
+  promotionCode?: string | null
+  expiresAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutOrderInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutOrderInput
+  histories?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutPromotionInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput>
+}
+
+export type OrderCreateManyPromotionInputEnvelope = {
+  data: Prisma.OrderCreateManyPromotionInput | Prisma.OrderCreateManyPromotionInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderUpsertWithWhereUniqueWithoutPromotionInput = {
+  where: Prisma.OrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutPromotionInput, Prisma.OrderUncheckedUpdateWithoutPromotionInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPromotionInput, Prisma.OrderUncheckedCreateWithoutPromotionInput>
+}
+
+export type OrderUpdateWithWhereUniqueWithoutPromotionInput = {
+  where: Prisma.OrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutPromotionInput, Prisma.OrderUncheckedUpdateWithoutPromotionInput>
+}
+
+export type OrderUpdateManyWithWhereWithoutPromotionInput = {
+  where: Prisma.OrderScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutPromotionInput>
+}
+
+export type OrderScalarWhereInput = {
+  AND?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+  OR?: Prisma.OrderScalarWhereInput[]
+  NOT?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+  id?: Prisma.StringFilter<"Order"> | string
+  orderNumber?: Prisma.StringFilter<"Order"> | string
+  userId?: Prisma.StringFilter<"Order"> | string
+  idempotencyKey?: Prisma.StringFilter<"Order"> | string
+  requestHash?: Prisma.StringFilter<"Order"> | string
+  status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
+  subtotal?: Prisma.IntFilter<"Order"> | number
+  shippingFee?: Prisma.IntFilter<"Order"> | number
+  discountAmount?: Prisma.IntFilter<"Order"> | number
+  totalAmount?: Prisma.IntFilter<"Order"> | number
+  recipientName?: Prisma.StringFilter<"Order"> | string
+  recipientPhone?: Prisma.StringFilter<"Order"> | string
+  province?: Prisma.StringFilter<"Order"> | string
+  ward?: Prisma.StringFilter<"Order"> | string
+  addressLine?: Prisma.StringFilter<"Order"> | string
+  customerNote?: Prisma.StringNullableFilter<"Order"> | string | null
+  shippingMethodId?: Prisma.StringFilter<"Order"> | string
+  shippingMethodName?: Prisma.StringFilter<"Order"> | string
+  promotionId?: Prisma.StringNullableFilter<"Order"> | string | null
+  promotionCode?: Prisma.StringNullableFilter<"Order"> | string | null
+  expiresAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  cancelledAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+}
+
+export type OrderCreateWithoutShippingMethodInput = {
+  id?: string
+  orderNumber: string
+  idempotencyKey: string
+  requestHash: string
+  status?: $Enums.OrderStatus
+  subtotal: number
+  shippingFee: number
+  discountAmount?: number
+  totalAmount: number
+  recipientName: string
+  recipientPhone: string
+  province: string
+  ward: string
+  addressLine: string
+  customerNote?: string | null
+  shippingMethodName: string
+  promotionCode?: string | null
+  expiresAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutOrdersInput
+  promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutOrderInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrderInput
+  histories?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutShippingMethodInput = {
+  id?: string
+  orderNumber: string
+  userId: string
+  idempotencyKey: string
+  requestHash: string
+  status?: $Enums.OrderStatus
+  subtotal: number
+  shippingFee: number
+  discountAmount?: number
+  totalAmount: number
+  recipientName: string
+  recipientPhone: string
+  province: string
+  ward: string
+  addressLine: string
+  customerNote?: string | null
+  shippingMethodName: string
+  promotionId?: string | null
+  promotionCode?: string | null
+  expiresAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutOrderInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutOrderInput
+  histories?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutShippingMethodInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutShippingMethodInput, Prisma.OrderUncheckedCreateWithoutShippingMethodInput>
+}
+
+export type OrderCreateManyShippingMethodInputEnvelope = {
+  data: Prisma.OrderCreateManyShippingMethodInput | Prisma.OrderCreateManyShippingMethodInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderUpsertWithWhereUniqueWithoutShippingMethodInput = {
+  where: Prisma.OrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutShippingMethodInput, Prisma.OrderUncheckedUpdateWithoutShippingMethodInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutShippingMethodInput, Prisma.OrderUncheckedCreateWithoutShippingMethodInput>
+}
+
+export type OrderUpdateWithWhereUniqueWithoutShippingMethodInput = {
+  where: Prisma.OrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutShippingMethodInput, Prisma.OrderUncheckedUpdateWithoutShippingMethodInput>
+}
+
+export type OrderUpdateManyWithWhereWithoutShippingMethodInput = {
+  where: Prisma.OrderScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutShippingMethodInput>
+}
+
+export type OrderCreateWithoutUserInput = {
+  id?: string
+  orderNumber: string
+  idempotencyKey: string
+  requestHash: string
+  status?: $Enums.OrderStatus
+  subtotal: number
+  shippingFee: number
+  discountAmount?: number
+  totalAmount: number
+  recipientName: string
+  recipientPhone: string
+  province: string
+  ward: string
+  addressLine: string
+  customerNote?: string | null
+  shippingMethodName: string
+  promotionCode?: string | null
+  expiresAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  shippingMethod: Prisma.ShippingMethodCreateNestedOneWithoutOrdersInput
+  promotion?: Prisma.PromotionCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  payment?: Prisma.PaymentCreateNestedOneWithoutOrderInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutOrderInput
+  histories?: Prisma.OrderStatusHistoryCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutUserInput = {
   id?: string
   orderNumber: string
   idempotencyKey: string
@@ -1928,9 +1871,66 @@ export type OrderCreateManyUserInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  payment?: Prisma.PaymentUncheckedCreateNestedOneWithoutOrderInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutOrderInput
+  histories?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutOrderInput
 }
 
-export type OrderUpdateWithoutUserInput = {
+export type OrderCreateOrConnectWithoutUserInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput>
+}
+
+export type OrderCreateManyUserInputEnvelope = {
+  data: Prisma.OrderCreateManyUserInput | Prisma.OrderCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.OrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutUserInput, Prisma.OrderUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutUserInput, Prisma.OrderUncheckedCreateWithoutUserInput>
+}
+
+export type OrderUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.OrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutUserInput, Prisma.OrderUncheckedUpdateWithoutUserInput>
+}
+
+export type OrderUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.OrderScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutUserInput>
+}
+
+export type OrderCreateManyPromotionInput = {
+  id?: string
+  orderNumber: string
+  userId: string
+  idempotencyKey: string
+  requestHash: string
+  status?: $Enums.OrderStatus
+  subtotal: number
+  shippingFee: number
+  discountAmount?: number
+  totalAmount: number
+  recipientName: string
+  recipientPhone: string
+  province: string
+  ward: string
+  addressLine: string
+  customerNote?: string | null
+  shippingMethodId: string
+  shippingMethodName: string
+  promotionCode?: string | null
+  expiresAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OrderUpdateWithoutPromotionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1953,17 +1953,18 @@ export type OrderUpdateWithoutUserInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
   shippingMethod?: Prisma.ShippingMethodUpdateOneRequiredWithoutOrdersNestedInput
-  promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutOrderNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrderNestedInput
   histories?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
 }
 
-export type OrderUncheckedUpdateWithoutUserInput = {
+export type OrderUncheckedUpdateWithoutPromotionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestHash?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -1979,7 +1980,6 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingMethodId?: Prisma.StringFieldUpdateOperationsInput | string
   shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
-  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1992,9 +1992,10 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   histories?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
-export type OrderUncheckedUpdateManyWithoutUserInput = {
+export type OrderUncheckedUpdateManyWithoutPromotionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestHash?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -2010,7 +2011,6 @@ export type OrderUncheckedUpdateManyWithoutUserInput = {
   customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingMethodId?: Prisma.StringFieldUpdateOperationsInput | string
   shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
-  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2135,10 +2135,9 @@ export type OrderUncheckedUpdateManyWithoutShippingMethodInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type OrderCreateManyPromotionInput = {
+export type OrderCreateManyUserInput = {
   id?: string
   orderNumber: string
-  userId: string
   idempotencyKey: string
   requestHash: string
   status?: $Enums.OrderStatus
@@ -2154,6 +2153,7 @@ export type OrderCreateManyPromotionInput = {
   customerNote?: string | null
   shippingMethodId: string
   shippingMethodName: string
+  promotionId?: string | null
   promotionCode?: string | null
   expiresAt?: Date | string | null
   cancelledAt?: Date | string | null
@@ -2162,7 +2162,7 @@ export type OrderCreateManyPromotionInput = {
   updatedAt?: Date | string
 }
 
-export type OrderUpdateWithoutPromotionInput = {
+export type OrderUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2185,18 +2185,17 @@ export type OrderUpdateWithoutPromotionInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
   shippingMethod?: Prisma.ShippingMethodUpdateOneRequiredWithoutOrdersNestedInput
+  promotion?: Prisma.PromotionUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   payment?: Prisma.PaymentUpdateOneWithoutOrderNestedInput
   invoice?: Prisma.InvoiceUpdateOneWithoutOrderNestedInput
   histories?: Prisma.OrderStatusHistoryUpdateManyWithoutOrderNestedInput
 }
 
-export type OrderUncheckedUpdateWithoutPromotionInput = {
+export type OrderUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestHash?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -2212,6 +2211,7 @@ export type OrderUncheckedUpdateWithoutPromotionInput = {
   customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingMethodId?: Prisma.StringFieldUpdateOperationsInput | string
   shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2224,10 +2224,9 @@ export type OrderUncheckedUpdateWithoutPromotionInput = {
   histories?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
-export type OrderUncheckedUpdateManyWithoutPromotionInput = {
+export type OrderUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestHash?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -2243,6 +2242,7 @@ export type OrderUncheckedUpdateManyWithoutPromotionInput = {
   customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shippingMethodId?: Prisma.StringFieldUpdateOperationsInput | string
   shippingMethodName?: Prisma.StringFieldUpdateOperationsInput | string
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promotionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null

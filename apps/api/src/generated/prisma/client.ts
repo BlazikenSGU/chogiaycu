@@ -31,8 +31,8 @@ export * from "./enums.js"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Addresses
+ * const addresses = await prisma.address.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -42,35 +42,15 @@ export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts exten
 export { Prisma }
 
 /**
- * Model User
+ * Model Address
  * 
  */
-export type User = Prisma.UserModel
+export type Address = Prisma.AddressModel
 /**
  * Model RefreshSession
  * 
  */
 export type RefreshSession = Prisma.RefreshSessionModel
-/**
- * Model Brand
- * 
- */
-export type Brand = Prisma.BrandModel
-/**
- * Model Category
- * 
- */
-export type Category = Prisma.CategoryModel
-/**
- * Model Product
- * 
- */
-export type Product = Prisma.ProductModel
-/**
- * Model ProductImage
- * 
- */
-export type ProductImage = Prisma.ProductImageModel
 /**
  * Model PasswordResetToken
  * 
@@ -82,15 +62,15 @@ export type PasswordResetToken = Prisma.PasswordResetTokenModel
  */
 export type AuthRateLimit = Prisma.AuthRateLimitModel
 /**
- * Model ImageKitCleanupJob
- * 
- */
-export type ImageKitCleanupJob = Prisma.ImageKitCleanupJobModel
-/**
  * Model EmailVerificationToken
  * 
  */
 export type EmailVerificationToken = Prisma.EmailVerificationTokenModel
+/**
+ * Model Brand
+ * 
+ */
+export type Brand = Prisma.BrandModel
 /**
  * Model Cart
  * 
@@ -102,20 +82,20 @@ export type Cart = Prisma.CartModel
  */
 export type CartItem = Prisma.CartItemModel
 /**
- * Model Address
+ * Model Category
  * 
  */
-export type Address = Prisma.AddressModel
+export type Category = Prisma.CategoryModel
 /**
- * Model ShippingMethod
+ * Model ImageKitCleanupJob
  * 
  */
-export type ShippingMethod = Prisma.ShippingMethodModel
+export type ImageKitCleanupJob = Prisma.ImageKitCleanupJobModel
 /**
- * Model Promotion
+ * Model Invoice
  * 
  */
-export type Promotion = Prisma.PromotionModel
+export type Invoice = Prisma.InvoiceModel
 /**
  * Model Order
  * 
@@ -127,22 +107,42 @@ export type Order = Prisma.OrderModel
  */
 export type OrderItem = Prisma.OrderItemModel
 /**
- * Model Payment
- * 
- */
-export type Payment = Prisma.PaymentModel
-/**
- * Model Invoice
- * 
- */
-export type Invoice = Prisma.InvoiceModel
-/**
  * Model OrderStatusHistory
  * 
  */
 export type OrderStatusHistory = Prisma.OrderStatusHistoryModel
 /**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
+/**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel
+/**
+ * Model ProductImage
+ * 
+ */
+export type ProductImage = Prisma.ProductImageModel
+/**
+ * Model Promotion
+ * 
+ */
+export type Promotion = Prisma.PromotionModel
+/**
  * Model ProductReview
  * 
  */
 export type ProductReview = Prisma.ProductReviewModel
+/**
+ * Model ShippingMethod
+ * 
+ */
+export type ShippingMethod = Prisma.ShippingMethodModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel

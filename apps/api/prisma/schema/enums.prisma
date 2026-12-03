@@ -1,0 +1,66 @@
+enum UserRole {
+  ADMIN
+  CUSTOMER
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  SOLD_OUT
+  HIDDEN
+}
+
+enum ImageKitCleanupStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum ImageKitCleanupType {
+  DELETE_FILE
+  DELETE_FOLDER
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  PROCESSING
+  SHIPPING
+  DELIVERED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  COD
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum PromotionType {
+  PERCENTAGE
+  FIXED_AMOUNT
+  FREE_SHIPPING
+}
+
+enum OrderHistoryActor {
+  CUSTOMER
+  ADMIN
+  SYSTEM
+}
+
+enum OrderHistoryEvent {
+  CREATED
+  STATUS_CHANGED
+  PAYMENT_CONFIRMED
+  CANCELLED
+  EXPIRED
+}

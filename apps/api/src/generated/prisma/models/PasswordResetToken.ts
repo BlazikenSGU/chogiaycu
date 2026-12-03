@@ -302,16 +302,6 @@ export type PasswordResetTokenUncheckedUpdateManyInput = {
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type PasswordResetTokenListRelationFilter = {
-  every?: Prisma.PasswordResetTokenWhereInput
-  some?: Prisma.PasswordResetTokenWhereInput
-  none?: Prisma.PasswordResetTokenWhereInput
-}
-
-export type PasswordResetTokenOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type PasswordResetTokenCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -337,6 +327,16 @@ export type PasswordResetTokenMinOrderByAggregateInput = {
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   usedAt?: Prisma.SortOrder
+}
+
+export type PasswordResetTokenListRelationFilter = {
+  every?: Prisma.PasswordResetTokenWhereInput
+  some?: Prisma.PasswordResetTokenWhereInput
+  none?: Prisma.PasswordResetTokenWhereInput
+}
+
+export type PasswordResetTokenOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type PasswordResetTokenCreateNestedManyWithoutUserInput = {
