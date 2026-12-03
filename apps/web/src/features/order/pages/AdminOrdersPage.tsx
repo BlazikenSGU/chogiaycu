@@ -20,7 +20,6 @@ import { adminOrdersApi } from '../api/admin-orders.api';
 
 import {
     ORDER_STATUS_LABELS,
-    PAYMENT_STATUS_LABELS,
     formatMoney,
     formatOrderDate,
     getNextAdminStatus,
@@ -29,7 +28,6 @@ import {
 import type {
     OrderStatus,
     OrderPayment,
-    PaymentStatus,
 } from '../types/order.types';
 
 import ConfirmPaymentModal from '../components/ConfirmPaymentModal';
@@ -39,19 +37,10 @@ import { useAuth } from '../../auth/hooks/useAuth';
 import { notify } from '../../../lib/notify';
 import { getApiErrorMessage } from '../../../lib/api-error';
 import { useCurrentTime } from '../hooks/useCurrentTime';
-
-const paymentMethodLabels: Record<string, string> = {
-    BANK_TRANSFER: 'Chuyển khoản',
-    COD: 'COD',
-};
-
-const paymentStatusClasses: Record<PaymentStatus, string> = {
-    PENDING: 'bg-orange-50 text-orange-700',
-    PAID: 'bg-green-50 text-green-700',
-    FAILED: 'bg-red-50 text-red-600',
-    CANCELLED: 'bg-gray-100 text-gray-600',
-    REFUNDED: 'bg-blue-50 text-blue-700',
-};
+import ResponsiveCollection from '../../../components/layout/ResponsiveCollection';
+import AdminOrderCard from '../components/AdminOrderCard';
+import AdminOrderActions from '../components/AdminOrderActions';
+import AdminOrderPayment from '../components/AdminOrderPayment';
 
 export default function AdminOrdersPage() {
     const { user } = useAuth();
@@ -101,6 +90,35 @@ export default function AdminOrdersPage() {
 
     const orders = query.data?.items ?? [];
     const meta = query.data?.meta;
+
+    const orderViewModels = orders.map(order => {
+        const nextStatus =
+            getNextAdminStatus(order);
+
+        const payment = order.payment;
+
+        const canConfirmPayment =
+            payment?.status === 'PENDING' &&
+            (
+                (
+                    payment.method === 'BANK_TRANSFER' &&
+                    order.status === 'PENDING_PAYMENT' &&
+                    order.expiresAt !== null &&
+                    new Date(order.expiresAt).getTime() > now
+                ) ||
+                (
+                    payment.method === 'COD' &&
+                    order.status === 'DELIVERED'
+                )
+            );
+
+        return {
+            order,
+            payment,
+            nextStatus,
+            canConfirmPayment,
+        };
+    });
 
     const loading = query.isPending;
     const refreshing = query.isFetching;
@@ -173,6 +191,22 @@ export default function AdminOrdersPage() {
             id,
             status: nextStatus,
         });
+    }
+
+    function renderActions(
+        item: (typeof orderViewModels)[number],
+    ) {
+        return (
+            <AdminOrderActions
+                orderId={item.order.id}
+                nextStatus={item.nextStatus}
+                payment={item.payment}
+                canConfirmPayment={item.canConfirmPayment}
+                disabled={mutation.isPending}
+                onUpdateStatus={handleUpdateStatus}
+                onConfirmPayment={setSelectedPayment}
+            />
+        );
     }
 
     return (
@@ -344,206 +378,156 @@ export default function AdminOrdersPage() {
                         Đang tải danh sách đơn hàng...
                     </div>
                 ) : !error ? (
-                    <div className="w-full overflow-x-auto">
+                    <ResponsiveCollection
+                        mobile={
+                            orderViewModels.length > 0 ? (
+                                orderViewModels.map(item => (
+                                    <AdminOrderCard
+                                        key={item.order.id}
+                                        order={item.order}
+                                        actions={renderActions(item)}
+                                    />
+                                ))
+                            ) : (
+                                <div className="col-span-2 py-12 text-center text-sm text-gray-400">
+                                    Không tìm thấy đơn hàng nào.
+                                </div>
+                            )
+                        }
+                        desktop={
+                            <div className="w-full overflow-x-auto">
 
-                        <table className="w-full min-w-[1100px] table-fixed text-left text-sm">
+                                <table className="w-full min-w-[1100px] table-fixed text-left text-sm">
 
-                            <colgroup>
-                                <col className="w-[22%]" />
-                                <col className="w-[17%]" />
-                                <col className="w-[13%]" />
-                                <col className="w-[16%]" />
-                                <col className="w-[14%]" />
-                                <col className="w-[18%]" />
-                            </colgroup>
+                                    <colgroup>
+                                        <col className="w-[22%]" />
+                                        <col className="w-[17%]" />
+                                        <col className="w-[13%]" />
+                                        <col className="w-[16%]" />
+                                        <col className="w-[14%]" />
+                                        <col className="w-[18%]" />
+                                    </colgroup>
 
-                            <thead className="bg-gray-50 text-xs uppercase text-gray-500">
-                                <tr>
-                                    <th className="px-6 py-4 font-medium">
-                                        Mã đơn hàng
-                                    </th>
+                                    <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+                                        <tr>
+                                            <th className="px-6 py-4 font-medium">
+                                                Mã đơn hàng
+                                            </th>
 
-                                    <th className="px-6 py-4 font-medium">
-                                        Khách hàng
-                                    </th>
+                                            <th className="px-6 py-4 font-medium">
+                                                Khách hàng
+                                            </th>
 
-                                    <th className="px-6 py-4 font-medium">
-                                        Tổng tiền
-                                    </th>
+                                            <th className="px-6 py-4 font-medium">
+                                                Tổng tiền
+                                            </th>
 
-                                    <th className="px-6 py-4 font-medium">
-                                        Thanh toán
-                                    </th>
+                                            <th className="px-6 py-4 font-medium">
+                                                Thanh toán
+                                            </th>
 
-                                    <th className="px-6 py-4 font-medium">
-                                        Trạng thái
-                                    </th>
+                                            <th className="px-6 py-4 font-medium">
+                                                Trạng thái
+                                            </th>
 
-                                    <th className="px-6 py-4 text-right font-medium">
-                                        Thao tác
-                                    </th>
-                                </tr>
-                            </thead>
-
-                            <tbody className="divide-y divide-gray-100">
-                                {orders.map(order => {
-                                    const next =
-                                        getNextAdminStatus(order);
-
-                                    const payment = order.payment;
-
-                                    const canConfirmPayment =
-                                        payment?.status === 'PENDING' &&
-                                        (
-                                            (
-                                                payment.method === 'BANK_TRANSFER' &&
-                                                order.status === 'PENDING_PAYMENT' &&
-                                                order.expiresAt !== null &&
-                                                new Date(order.expiresAt).getTime() > now
-                                            ) ||
-                                            (
-                                                payment.method === 'COD' &&
-                                                order.status === 'DELIVERED'
-                                            )
-                                        );
-
-                                    return (
-                                        <tr
-                                            key={order.id}
-                                            className="transition hover:bg-gray-50"
-                                        >
-
-                                            {/* Order number */}
-                                            <td className="px-6 py-4">
-                                                <div className="flex items-center gap-3">
-
-                                                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50">
-                                                        <ShoppingBag
-                                                            size={22}
-                                                            className="text-gray-400"
-                                                        />
-                                                    </div>
-
-                                                    <div className="min-w-0">
-                                                        <p
-                                                            title={order.orderNumber}
-                                                            className="max-w-[250px] truncate font-semibold text-gray-900"
-                                                        >
-                                                            {order.orderNumber}
-                                                        </p>
-
-                                                        <p className="mt-1 truncate text-xs text-gray-400">
-                                                            {formatOrderDate(order.createdAt)}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </td>
-
-                                            {/* Customer */}
-                                            <td className="px-6 py-4">
-                                                <div className="min-w-0">
-                                                    <p className="truncate font-medium text-gray-900">
-                                                        {order.recipient.name}
-                                                    </p>
-
-                                                    <p className="mt-1 truncate text-xs text-gray-400">
-                                                        {order.recipient.phone}
-                                                    </p>
-                                                </div>
-                                            </td>
-
-                                            {/* Total amount */}
-                                            <td className="px-6 py-4 font-medium text-gray-900">
-                                                {formatMoney(order.totalAmount)}
-                                            </td>
-
-                                            {/* Payment */}
-                                            <td className="px-6 py-4">
-                                                {payment ? (
-                                                    <div className="space-y-1">
-                                                        <p className="text-gray-600">
-                                                            {paymentMethodLabels[payment.method] ??
-                                                                payment.method}
-                                                        </p>
-
-                                                        <span
-                                                            className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${paymentStatusClasses[payment.status]}`}
-                                                        >
-                                                            {PAYMENT_STATUS_LABELS[payment.status]}
-                                                        </span>
-                                                    </div>
-                                                ) : (
-                                                    <span className="text-gray-400">
-                                                        —
-                                                    </span>
-                                                )}
-                                            </td>
-
-                                            {/* Order status */}
-                                            <td className="px-6 py-4">
-                                                <OrderStatusBadge
-                                                    status={order.status}
-                                                />
-                                            </td>
-
-                                            {/* Actions */}
-                                            <td className="px-6 py-4">
-                                                <div className="flex flex-wrap justify-end gap-2">
-
-                                                    {next && (
-                                                        <button
-                                                            type="button"
-                                                            disabled={mutation.isPending}
-                                                            onClick={() =>
-                                                                handleUpdateStatus(
-                                                                    order.id,
-                                                                    next,
-                                                                )
-                                                            }
-                                                            className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium text-gray-600 transition hover:border-black hover:bg-gray-100 hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
-                                                        >
-                                                            {ORDER_STATUS_LABELS[next]}
-                                                        </button>
-                                                    )}
-
-                                                    {canConfirmPayment && payment && (
-                                                        <button
-                                                            type="button"
-                                                            disabled={mutation.isPending}
-                                                            onClick={() =>
-                                                                setSelectedPayment(payment)
-                                                            }
-                                                            className="rounded-lg border border-green-200 px-3 py-2 text-xs font-medium text-green-700 transition hover:border-green-500 hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-50"
-                                                        >
-                                                            Xác nhận thanh toán
-                                                        </button>
-                                                    )}
-
-                                                    {!next && !canConfirmPayment && (
-                                                        <span className="text-gray-400">
-                                                            —
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </td>
+                                            <th className="px-6 py-4 text-right font-medium">
+                                                Thao tác
+                                            </th>
                                         </tr>
-                                    );
-                                })}
+                                    </thead>
 
-                                {/* Empty state */}
-                                {orders.length === 0 && (
-                                    <tr>
-                                        <td
-                                            colSpan={6}
-                                            className="px-6 py-16 text-center text-gray-400"
-                                        >
-                                            Không tìm thấy đơn hàng nào.
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </table>
-                    </div>
+                                    <tbody className="divide-y divide-gray-100">
+                                        {orderViewModels.map(item => {
+                                            const { order, payment } = item;
+
+                                            return (
+                                                <tr
+                                                    key={order.id}
+                                                    className="transition hover:bg-gray-50"
+                                                >
+
+                                                    {/* Order number */}
+                                                    <td className="px-6 py-4">
+                                                        <div className="flex items-center gap-3">
+
+                                                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50">
+                                                                <ShoppingBag
+                                                                    size={22}
+                                                                    className="text-gray-400"
+                                                                />
+                                                            </div>
+
+                                                            <div className="min-w-0">
+                                                                <p
+                                                                    title={order.orderNumber}
+                                                                    className="max-w-[250px] truncate font-semibold text-gray-900"
+                                                                >
+                                                                    {order.orderNumber}
+                                                                </p>
+
+                                                                <p className="mt-1 truncate text-xs text-gray-400">
+                                                                    {formatOrderDate(order.createdAt)}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+
+                                                    {/* Customer */}
+                                                    <td className="px-6 py-4">
+                                                        <div className="min-w-0">
+                                                            <p className="truncate font-medium text-gray-900">
+                                                                {order.recipient.name}
+                                                            </p>
+
+                                                            <p className="mt-1 truncate text-xs text-gray-400">
+                                                                {order.recipient.phone}
+                                                            </p>
+                                                        </div>
+                                                    </td>
+
+                                                    {/* Total amount */}
+                                                    <td className="px-6 py-4 font-medium text-gray-900">
+                                                        {formatMoney(order.totalAmount)}
+                                                    </td>
+
+                                                    {/* Payment */}
+                                                    <td className="px-6 py-4">
+                                                        <AdminOrderPayment
+                                                            payment={payment}
+                                                        />
+                                                    </td>
+
+                                                    {/* Order status */}
+                                                    <td className="px-6 py-4">
+                                                        <OrderStatusBadge
+                                                            status={order.status}
+                                                        />
+                                                    </td>
+
+                                                    {/* Actions */}
+                                                    <td className="px-6 py-4">
+                                                        {renderActions(item)}
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+
+                                        {/* Empty state */}
+                                        {orders.length === 0 && (
+                                            <tr>
+                                                <td
+                                                    colSpan={6}
+                                                    className="px-6 py-16 text-center text-gray-400"
+                                                >
+                                                    Không tìm thấy đơn hàng nào.
+                                                </td>
+                                            </tr>
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    />
                 ) : null}
 
                 {/* Pagination */}
