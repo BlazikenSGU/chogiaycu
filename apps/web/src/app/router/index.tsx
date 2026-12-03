@@ -9,6 +9,10 @@ import ProfilePage from '../../features/customer/pages/ProfilePage';
 import { useEffect } from 'react';
 import { updatePageTitle } from '../utils/pageTitle';
 import CartPage from '../../features/cart/pages/CartPage';
+import CheckoutPage from '../../features/checkout/pages/CheckoutPage';
+import BankTransferPage from '../../features/payment/pages/BankTransferPage';
+import OrderSuccessPage from '../../features/payment/pages/OrderSuccessPage';
+import PaymentExpiredPage from '../../features/payment/pages/PaymentExpiredPage';
 
 const router = createBrowserRouter([
     ...publicRoutes,
@@ -23,6 +27,22 @@ const router = createBrowserRouter([
             {
                 path: '/cart',
                 element: <CartPage />
+            },
+            {
+                path: '/checkout',
+                element: <CheckoutPage />,
+            },
+            {
+                path: '/payment/:orderId',
+                element: <BankTransferPage />,
+            },
+            {
+                path: '/payment/:orderId/expired',
+                element: <PaymentExpiredPage />,
+            },
+            {
+                path: '/orders/:orderId/success',
+                element: <OrderSuccessPage />,
             },
         ],
     },
