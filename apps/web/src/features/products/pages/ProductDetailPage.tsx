@@ -106,12 +106,7 @@ export default function ProductDetailPage() {
 
       </main>
 
-      <div className={product && !isError
-        ? 'pb-32 md:pb-0'
-        : ''}
-      >
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }
