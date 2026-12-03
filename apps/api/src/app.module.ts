@@ -11,6 +11,7 @@ import { CategoriesModule } from './categories/categories.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { UploadsModule } from './uploads/uploads.module.js';
 import { HealthModule } from './health/health.module.js';
+import { CartModule } from './cart/cart.module.js';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { HealthModule } from './health/health.module.js';
     ProductsModule,
     UploadsModule,
     HealthModule,
+    CartModule,
   ],
   controllers: [AppController],
   providers: [AppService],

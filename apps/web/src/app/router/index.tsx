@@ -8,6 +8,7 @@ import ProtectedRoute from './ProtectedRoute';
 import ProfilePage from '../../features/customer/pages/ProfilePage';
 import { useEffect } from 'react';
 import { updatePageTitle } from '../utils/pageTitle';
+import CartPage from '../../features/cart/pages/CartPage';
 
 const router = createBrowserRouter([
     ...publicRoutes,
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
             {
                 path: '/profile',
                 element: <ProfilePage />
+            },
+            {
+                path: '/cart',
+                element: <CartPage />
             },
         ],
     },

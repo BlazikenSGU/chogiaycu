@@ -9,6 +9,7 @@ interface Props {
   originalTotalPrice?: number | null;
   available: boolean;
   onAddToCart?: () => void;
+  isPending?: boolean;
 }
 
 export default function ProductPurchaseBar({
@@ -16,9 +17,10 @@ export default function ProductPurchaseBar({
   originalTotalPrice,
   available,
   onAddToCart,
+  isPending = false,
 }: Props) {
   const disabled =
-    !available || !onAddToCart;
+    !available || !onAddToCart || isPending;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-100 bg-white px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(0,0,0,0.04)] md:static md:z-auto md:px-0 md:pb-0 md:pt-6 md:shadow-none">
@@ -57,18 +59,14 @@ export default function ProductPurchaseBar({
           />
 
           <span>
-            {!available
-              ? 'Hết hàng'
-              : 'Thêm vào giỏ'}
+            {isPending
+              ? 'Đang thêm...'
+              : !available
+                ? 'Hết hàng'
+                : 'Thêm vào giỏ'}
           </span>
         </button>
       </div>
-
-      {available && !onAddToCart && (
-        <p className="mt-2 text-right text-[11px] text-neutral-500">
-          Giỏ hàng đang được phát triển.
-        </p>
-      )}
     </div>
   );
 }

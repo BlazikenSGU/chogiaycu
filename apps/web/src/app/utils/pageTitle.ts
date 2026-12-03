@@ -16,7 +16,9 @@ const pageTitles: Record<string, string> = {
 
     '/check-email': 'Kiểm tra email',
     '/verify-email': 'Xác thực email',
-    '/portfolio': 'Personal Portfolio | NNT',
+    '/portfolio': 'Portfolio | NNT',
+
+    '/cart': 'Giỏ hàng | 72Market',
 };
 
 export function getPageTitle(pathname: string): string {
