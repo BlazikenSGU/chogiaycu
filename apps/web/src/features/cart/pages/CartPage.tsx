@@ -5,7 +5,7 @@ import {
     ShoppingBag,
 } from 'lucide-react';
 
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, } from 'react-router-dom';
 import { notify } from '../../../lib/notify';
 
 import {
@@ -56,6 +56,8 @@ export default function CartPage() {
         (sum, item) => sum + item.quantity,
         0,
     );
+
+    const navigate = useNavigate();
 
     function toggleItem(
         id: string,
@@ -196,6 +198,16 @@ export default function CartPage() {
                         <CartSummary
                             selectedCount={selectedCount}
                             totalPrice={totalPrice}
+                            disabled={actions.isPending}
+                            onCheckout={() => {
+                                const params = new URLSearchParams();
+
+                                selectedItems.forEach((item) => {
+                                    params.append('item', item.id);
+                                });
+
+                                navigate(`/checkout?${params.toString()}`);
+                            }}
                         />
                     </div>
                 )}

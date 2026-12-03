@@ -31,6 +31,9 @@ model User {
   refreshSessions     RefreshSession[]
   passwordResetTokens PasswordResetToken[]
 
+  addresses Address[]
+  orders    Order[]
+
   @@map("users")
 }
 
@@ -102,6 +105,8 @@ model Product {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  orderItems OrderItem[]
 
   @@index([brandId])
   @@index([categoryId])
@@ -239,4 +244,211 @@ model CartItem {
   @@unique([cartId, productId])
   @@index([productId])
   @@map("cart_items")
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  PROCESSING
+  SHIPPING
+  DELIVERED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  COD
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum PromotionType {
+  PERCENTAGE
+  FIXED_AMOUNT
+  FREE_SHIPPING
+}
+
+model Address {
+  id            String   @id @default(uuid())
+  userId        String
+  label         String
+  recipientName String
+  phone         String
+  province      String
+  ward          String
+  addressLine   String
+  isDefault     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+model ShippingMethod {
+  id            String  @id @default(uuid())
+  code          String  @unique
+  name          String
+  description   String?
+  fee           Int
+  estimatedDays String
+  isActive      Boolean @default(true)
+  sortOrder     Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders Order[]
+
+  @@map("shipping_method")
+}
+
+model Promotion {
+  id             String        @id @default(uuid())
+  code           String        @unique
+  name           String
+  description    String?
+  type           PromotionType
+  value          Int
+  minOrderAmount Int           @default(0)
+  maxDiscount    Int?
+  usageLimit     Int?
+  usedCount      Int           @default(0)
+  isActive       Boolean       @default(true)
+
+  startsAt DateTime
+  endsAt   DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders Order[]
+
+  @@index([isActive, startsAt, endsAt])
+  @@map("promotions")
+}
+
+model Order {
+  id             String      @id @default(uuid())
+  orderNumber    String      @unique
+  userId         String
+  idempotencyKey String
+  requestHash    String
+  status         OrderStatus @default(PENDING_PAYMENT)
+
+  subtotal       Int
+  shippingFee    Int
+  discountAmount Int @default(0)
+  totalAmount    Int
+
+  recipientName  String
+  recipientPhone String
+  province       String
+  ward           String
+  addressLine    String
+  customerNote   String? @db.Text
+
+  shippingMethodId   String
+  shippingMethodName String
+
+  promotionId   String?
+  promotionCode String?
+
+  expiresAt   DateTime?
+  cancelledAt DateTime?
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user           User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  shippingMethod ShippingMethod @relation(fields: [shippingMethodId], references: [id], onDelete: Restrict)
+  promotion      Promotion?     @relation(fields: [promotionId], references: [id], onDelete: SetNull)
+
+  items   OrderItem[]
+  payment Payment?
+  invoice Invoice?
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([status, expiresAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  productId String?
+
+  productName      String
+  productSlug      String
+  productImageUrl  String?
+  size             String
+  conditionPercent Int?
+
+  unitPrice Int
+  quantity  Int
+  subtotal  Int
+
+  createdAt DateTime @default(now())
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model Payment {
+  id            String        @id @default(uuid())
+  orderId       String        @unique
+  paymentNumber String        @unique
+  method        PaymentMethod
+  status        PaymentStatus @default(PENDING)
+
+  amount         Int
+  transactionRef String?   @unique
+  confirmedBy    String?
+  paidAt         DateTime?
+  failedAt       DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@index([status])
+  @@map("payments")
+}
+
+model Invoice {
+  id            String @id @default(uuid())
+  orderId       String @unique
+  invoiceNumber String @unique
+
+  subtotal       Int
+  shippingFee    Int
+  discountAmount Int
+  totalAmount    Int
+
+  customerName    String
+  customerPhone   String
+  customerAddress String
+
+  issuedAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@map("invoices")
 }
