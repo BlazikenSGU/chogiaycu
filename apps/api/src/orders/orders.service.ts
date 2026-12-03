@@ -27,12 +27,33 @@ import {
   CreateOrderDto,
 } from './dto/create-order.dto.js';
 
+import {
+  orderInclude,
+} from './order-response.mapper.js';
+import { ConfigService } from '@nestjs/config';
+
 @Injectable()
 export class OrdersService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly checkout: CheckoutService,
-  ) {}
+    private readonly config: ConfigService,
+  ) { }
+
+  private getPaymentTimeoutMs(): number {
+    const minutes = Number(
+      this.config.get<string>(
+        'ORDER_PAYMENT_TIMEOUT_MINUTES',
+        '10',
+      ),
+    );
+
+    if (!Number.isSafeInteger(minutes) || minutes <= 0) {
+      return 10 * 60_000;
+    }
+
+    return minutes * 60_000;
+  }
 
   async createOrder(
     userId: string,
@@ -62,10 +83,7 @@ export class OrdersService {
                   idempotencyKey: dto.idempotencyKey,
                 },
               },
-              include: {
-                items: true,
-                payment: true,
-              },
+              include: orderInclude,
             });
 
             if (existing) {
@@ -141,7 +159,7 @@ export class OrdersService {
 
                 expiresAt:
                   dto.paymentMethod === PaymentMethod.BANK_TRANSFER
-                    ? new Date(Date.now() + 30 * 60_000)
+                    ? new Date(Date.now() + this.getPaymentTimeoutMs())
                     : null,
 
                 subtotal: preview.subtotal,
@@ -191,10 +209,7 @@ export class OrdersService {
                 },
               },
 
-              include: {
-                items: true,
-                payment: true,
-              },
+              include: orderInclude,
             });
 
             await tx.cartItem.deleteMany({
@@ -214,7 +229,7 @@ export class OrdersService {
       } catch (error) {
         const retryable =
           error instanceof
-            Prisma.PrismaClientKnownRequestError &&
+          Prisma.PrismaClientKnownRequestError &&
           ['P2034', 'P2002'].includes(error.code);
 
         if (!retryable) throw error;
