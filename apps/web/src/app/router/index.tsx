@@ -17,21 +17,62 @@ import MyOrdersPage from '../../features/order/pages/MyOrdersPage';
 import OrderDetailPage from '../../features/order/pages/OrderDetailPage';
 import TrackOrderPage from '../../features/order/pages/TrackOrderPage';
 import InvoicePage from '../../features/invoice/pages/InvoicePage';
+import StoreLayout from '../layouts/StoreLayout';
 
 const router = createBrowserRouter([
-    ...publicRoutes,
     ...adminRoutes,
+
+    ...publicRoutes.filter(
+        route => !route.index &&
+            route.path !== '/products/:slug'
+    ),
+
+    {
+        element: <StoreLayout />,
+
+        children: [
+            ...publicRoutes.filter(
+                route => route.index ||
+                    route.path === '/products/:slug'
+            ),
+
+            {
+                element: <ProtectedRoute />,
+
+                children: [
+                    {
+                        path: '/profile',
+                        element: <ProfilePage />,
+                    },
+                    {
+                        path: '/cart',
+                        element: <CartPage />,
+                    },
+                    {
+                        path: '/orders',
+                        element: <MyOrdersPage />,
+                    },
+                    {
+                        path: '/orders/:orderId',
+                        element: <OrderDetailPage />,
+                    },
+                    {
+                        path: '/orders/:orderId/track',
+                        element: <TrackOrderPage />,
+                    },
+                    {
+                        path: '/orders/:orderId/invoice',
+                        element: <InvoicePage />,
+                    },
+                ],
+            },
+        ],
+    },
+
     {
         element: <ProtectedRoute />,
+
         children: [
-            {
-                path: '/profile',
-                element: <ProfilePage />
-            },
-            {
-                path: '/cart',
-                element: <CartPage />
-            },
             {
                 path: '/checkout',
                 element: <CheckoutPage />,
@@ -48,24 +89,9 @@ const router = createBrowserRouter([
                 path: '/orders/:orderId/success',
                 element: <OrderSuccessPage />,
             },
-            {
-                path: '/orders',
-                element: <MyOrdersPage />,
-            },
-            {
-                path: '/orders/:orderId',
-                element: <OrderDetailPage />,
-            },
-            {
-                path: '/orders/:orderId/track',
-                element: <TrackOrderPage />,
-            },
-            {
-                path: '/orders/:orderId/invoice',
-                element: <InvoicePage />,
-            },
         ],
     },
+
     {
         path: '*',
         element: <div>404 - Không tìm thấy trang</div>,

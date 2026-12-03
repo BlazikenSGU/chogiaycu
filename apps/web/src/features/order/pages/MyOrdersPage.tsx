@@ -49,7 +49,7 @@ export default function MyOrdersPage() {
             <header className="border-b border-neutral-100">
                 <div className="mx-auto flex max-w-5xl items-center gap-4 px-5 py-5">
                     <Link
-                        to="/profile"
+                        to="/"
                         aria-label="Quay lại"
                         className="rounded-full bg-neutral-100 p-3"
                     >

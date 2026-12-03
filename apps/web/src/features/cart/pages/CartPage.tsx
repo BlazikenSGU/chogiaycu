@@ -17,7 +17,7 @@ import CartItemCard from '../components/CartItemCard';
 import CartSummary from '../components/CartSummary';
 import CartEmptyState from '../components/CartEmptyState';
 
-import Footer from '../../../components/layout/Footer';
+import Footer from '../../../app/layouts/components/Footer';
 import ErrorState from '../../../components/common/ErrorState';
 
 export default function CartPage() {

@@ -39,7 +39,7 @@ import ShippingMethodModal from '../components/ShippingMethodModal';
 import PromotionModal from '../components/PromotionModal';
 import PaymentMethodModal from '../components/PaymentMethodModal';
 
-import Footer from '../../../components/layout/Footer';
+import Footer from '../../../app/layouts/components/Footer';
 import ErrorState from '../../../components/common/ErrorState';
 
 import type {
