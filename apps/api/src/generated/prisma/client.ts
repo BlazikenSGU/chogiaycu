@@ -137,6 +137,11 @@ export type Promotion = Prisma.PromotionModel
  */
 export type ProductReview = Prisma.ProductReviewModel
 /**
+ * Model PaymentSettings
+ * 
+ */
+export type PaymentSettings = Prisma.PaymentSettingsModel
+/**
  * Model ShippingMethod
  * 
  */

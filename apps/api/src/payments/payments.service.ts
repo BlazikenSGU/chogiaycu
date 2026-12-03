@@ -75,10 +75,27 @@ export class PaymentsService {
             paymentStatus:
                 payment.status,
 
-            amount: payment.amount,
+            amount:
+                payment.amount,
 
             expiresAt:
                 payment.order.expiresAt,
+
+            // Bank transfer snapshot
+            bankBin:
+                payment.bankBin,
+
+            bankName:
+                payment.bankName,
+
+            accountNumber:
+                payment.accountNumber,
+
+            accountName:
+                payment.accountName,
+
+            qrTemplate:
+                payment.qrTemplate,
         };
     }
 

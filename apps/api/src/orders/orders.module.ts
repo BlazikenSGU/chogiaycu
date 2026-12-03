@@ -39,12 +39,16 @@ import {
 import {
     OrderExpirationJob,
 } from './jobs/order-expiration.job.js';
+import {
+    SettingsModule,
+} from '../settings/settings.module.js';
 
 @Module({
     imports: [
         PrismaModule,
         AuthModule,
         CheckoutModule,
+        SettingsModule,
     ],
 
     controllers: [

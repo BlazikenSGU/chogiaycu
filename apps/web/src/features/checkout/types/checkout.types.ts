@@ -91,3 +91,9 @@ export interface CreateOrderDto
     expectedTotal: number;
     customerNote?: string;
 }
+
+export interface PaymentMethodOption {
+    method: PaymentMethod;
+    enabled: boolean;
+    disabledReason: string | null;
+}

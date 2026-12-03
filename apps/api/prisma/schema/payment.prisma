@@ -11,6 +11,13 @@ model Payment {
   paidAt         DateTime?
   failedAt       DateTime?
 
+  // Bank transfer snapshot
+  bankBin       String?
+  bankName      String?
+  accountNumber String?
+  accountName   String?
+  qrTemplate    String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

@@ -1,0 +1,18 @@
+model PaymentSettings {
+  id                  String  @id @default("default")
+  bankTransferEnabled Boolean @default(false)
+
+  bankBin       String?
+  bankName      String?
+  accountNumber String?
+  accountName   String?
+
+  qrTemplate String @default("compact2")
+
+  updatedBy String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("payment_settings")
+}
