@@ -17,7 +17,7 @@ import {
 } from 'react-router-dom';
 
 import { useAuth } from '../../auth/hooks/useAuth';
-import CartIcon from '../../cart/components/cartIcon';
+import CartIcon from '../../cart/components/CartIcon';
 
 export default function HomeHeader() {
   const {
