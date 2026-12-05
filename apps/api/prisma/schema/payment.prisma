@@ -21,6 +21,8 @@ model Payment {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  transactions PaymentTransaction[]
+
   order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
 
   @@index([status])

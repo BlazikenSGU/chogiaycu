@@ -1,0 +1,38 @@
+model PaymentTransaction {
+  id String @id @default(uuid())
+
+  paymentId String?
+
+  source PaymentTransactionSource @default(MANUAL)
+
+  transactionRef String
+
+  bankBin       String
+  accountNumber String
+
+  amount Int
+
+  description String? @db.Text
+
+  receivedAt DateTime
+
+  status ReconciliationStatus @default(UNMATCHED)
+
+  recordedBy String?
+
+  reconciledBy String?
+  reconciledAt DateTime?
+
+  resolutionNote String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  payment Payment? @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  @@unique([bankBin, accountNumber, transactionRef])
+  @@index([paymentId])
+  @@index([status, receivedAt])
+  @@index([receivedAt])
+  @@map("payment_transactions")
+}

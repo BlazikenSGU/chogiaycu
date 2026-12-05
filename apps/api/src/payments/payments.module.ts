@@ -38,6 +38,22 @@ import {
     BankTransferPaymentStrategy,
 } from './strategies/bank-transfer-payment.strategy.js';
 
+import {
+    PaymentQueryService,
+} from './payment-query.service.js';
+
+import {
+    PaymentTransactionService,
+} from './payment-transaction.service.js';
+
+import {
+    PaymentReconciliationService,
+} from './payment-reconciliation.service.js';
+
+import {
+    AdminPaymentTransactionsController,
+} from './admin-payment-transactions.controller.js';
+
 @Module({
     imports: [
         PrismaModule,
@@ -48,10 +64,14 @@ import {
     controllers: [
         PaymentsController,
         AdminPaymentsController,
+        AdminPaymentTransactionsController,
     ],
 
     providers: [
         PaymentsService,
+        PaymentQueryService,
+        PaymentTransactionService,
+        PaymentReconciliationService,
         PaymentStrategyFactory,
         CodPaymentStrategy,
         BankTransferPaymentStrategy,
@@ -61,4 +81,4 @@ import {
         PaymentsService,
     ],
 })
-export class PaymentsModule {}
+export class PaymentsModule { }

@@ -104,3 +104,25 @@ export const OrderHistoryEvent = {
 } as const
 
 export type OrderHistoryEvent = (typeof OrderHistoryEvent)[keyof typeof OrderHistoryEvent]
+
+
+export const PaymentTransactionSource = {
+  MANUAL: 'MANUAL',
+  BANK_WEBHOOK: 'BANK_WEBHOOK',
+  BANK_STATEMENT: 'BANK_STATEMENT'
+} as const
+
+export type PaymentTransactionSource = (typeof PaymentTransactionSource)[keyof typeof PaymentTransactionSource]
+
+
+export const ReconciliationStatus = {
+  UNMATCHED: 'UNMATCHED',
+  MATCHED: 'MATCHED',
+  AMOUNT_MISMATCH: 'AMOUNT_MISMATCH',
+  EXPIRED: 'EXPIRED',
+  DUPLICATE: 'DUPLICATE',
+  REVIEW_REQUIRED: 'REVIEW_REQUIRED',
+  RESOLVED: 'RESOLVED'
+} as const
+
+export type ReconciliationStatus = (typeof ReconciliationStatus)[keyof typeof ReconciliationStatus]

@@ -6,6 +6,8 @@ import {
     Patch,
     Req,
     UseGuards,
+    Get,
+    Query,
 } from '@nestjs/common';
 
 import type {
@@ -36,6 +38,14 @@ import {
     ConfirmPaymentDto,
 } from './dto/confirm-payment.dto.js';
 
+import {
+    PaymentQueryService,
+} from './payment-query.service.js';
+
+import {
+    QueryPaymentDto,
+} from './dto/query-payment.dto.js';
+
 type AuthRequest = Request & {
     user: {
         id: string;
@@ -48,7 +58,27 @@ type AuthRequest = Request & {
 export class AdminPaymentsController {
     constructor(
         private readonly paymentsService: PaymentsService,
-    ) {}
+        private readonly paymentQueryService: PaymentQueryService,
+    ) { }
+
+    @Get()
+    findAll(
+        @Query() query: QueryPaymentDto,
+    ) {
+        return this.paymentQueryService.findAll(query);
+    }
+
+    @Get('summary')
+    getSummary() {
+        return this.paymentQueryService.getSummary();
+    }
+
+    @Get(':id')
+    findById(
+        @Param('id', ParseUUIDPipe) id: string,
+    ) {
+        return this.paymentQueryService.findById(id);
+    }
 
     @Patch(':id/confirm')
     confirm(

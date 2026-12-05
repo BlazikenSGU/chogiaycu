@@ -40,6 +40,10 @@ import {
     OrderHistoryWriter,
 } from '../orders/domain/order-history.writer.js';
 
+import {
+    PrismaTransactionService,
+} from '../prisma/prisma-transaction.service.js';
+
 const paymentInclude = {
     order: true,
 } satisfies Prisma.PaymentInclude;
@@ -55,6 +59,7 @@ export class PaymentsService {
         private readonly prisma: PrismaService,
         private readonly factory: PaymentStrategyFactory,
         private readonly invoices: InvoicesService,
+        private readonly transaction: PrismaTransactionService,
     ) { }
 
     private createContext(
@@ -211,232 +216,195 @@ export class PaymentsService {
         paymentId: string,
         dto: ConfirmPaymentDto,
     ) {
+        return this.transaction.run(
+            async tx => {
+                const payment =
+                    await tx.payment.findUniqueOrThrow({
+                        where: { id: paymentId },
+                    });
+
+                if (
+                    payment.method ===
+                    PaymentMethod.BANK_TRANSFER
+                ) {
+                    throw new ConflictException(
+                        'Vui lòng xác nhận qua module đối soát',
+                    );
+                }
+
+                return this.confirmWithinTransaction(
+                    tx,
+                    adminId,
+                    paymentId,
+                    dto,
+                );
+            },
+        );
+    }
+
+
+    async confirmWithinTransaction(
+        tx: Prisma.TransactionClient,
+        adminId: string,
+        paymentId: string,
+        dto: ConfirmPaymentDto,
+    ) {
         const transactionRef =
             dto.transactionRef?.trim() || null;
 
-        for (let attempt = 0; attempt < 3; attempt++) {
-            try {
-                return await this.prisma.$transaction(
-                    async (tx) => {
-                        const payment =
-                            await tx.payment.findUnique({
-                                where: {
-                                    id: paymentId,
-                                },
+        const payment =
+            await tx.payment.findUnique({
+                where: { id: paymentId },
+                include: paymentInclude,
+            });
 
-                                include: paymentInclude,
-                            });
-
-                        if (!payment) {
-                            throw new NotFoundException(
-                                'Không tìm thấy thanh toán',
-                            );
-                        }
-
-                        if (
-                            dto.receivedAmount !==
-                            payment.amount
-                        ) {
-                            throw new BadRequestException(
-                                'Số tiền thực nhận không khớp',
-                            );
-                        }
-
-                        if (
-                            payment.method ===
-                            PaymentMethod.BANK_TRANSFER &&
-                            !transactionRef
-                        ) {
-                            throw new BadRequestException(
-                                'Vui lòng nhập mã giao dịch ngân hàng',
-                            );
-                        }
-
-                        // Idempotency
-                        if (
-                            payment.status ===
-                            PaymentStatus.PAID
-                        ) {
-                            if (
-                                payment.transactionRef !==
-                                transactionRef
-                            ) {
-                                throw new ConflictException(
-                                    'Thanh toán đã được xác nhận bằng giao dịch khác',
-                                );
-                            }
-
-                            const invoice =
-                                await this.invoices.issue(
-                                    tx,
-                                    payment.orderId,
-                                );
-
-                            return {
-                                payment:
-                                    PaymentResponseMapper
-                                        .toAdminResponse(payment),
-
-                                orderStatus:
-                                    payment.order.status,
-
-                                invoice,
-                            };
-                        }
-
-                        const strategy =
-                            this.factory.getStrategy(
-                                payment.method,
-                            );
-
-                        const context =
-                            this.createContext(payment);
-
-                        strategy.validateConfirmation(
-                            context,
-                        );
-
-                        const nextStatus =
-                            strategy.getNextOrderStatus(
-                                context,
-                            );
-
-                        const now = new Date();
-
-                        // Claim order trước để đồng nhất
-                        // thứ tự cập nhật với Cancel Order.
-                        const orderResult =
-                            await tx.order.updateMany({
-                                where: {
-                                    id: payment.orderId,
-
-                                    status:
-                                        payment.order.status,
-
-                                    ...(payment.method ===
-                                        PaymentMethod.BANK_TRANSFER && {
-                                        expiresAt: {
-                                            gt: now,
-                                        },
-                                    }),
-                                },
-
-                                data: {
-                                    status: nextStatus,
-
-                                    expiresAt: null,
-                                },
-                            });
-
-                        if (orderResult.count !== 1) {
-                            throw new ConflictException(
-                                'Đơn hàng đã thay đổi hoặc hết hạn',
-                            );
-                        }
-
-                        const paymentResult =
-                            await tx.payment.updateMany({
-                                where: {
-                                    id: payment.id,
-
-                                    status:
-                                        PaymentStatus.PENDING,
-                                },
-
-                                data: {
-                                    status:
-                                        PaymentStatus.PAID,
-
-                                    transactionRef,
-
-                                    confirmedBy: adminId,
-
-                                    paidAt: now,
-                                },
-                            });
-
-                        if (
-                            paymentResult.count !== 1
-                        ) {
-                            throw new ConflictException(
-                                'Trạng thái thanh toán đã thay đổi',
-                            );
-                        }
-
-                        await OrderHistoryWriter.write(tx, {
-                            orderId: payment.orderId,
-
-                            event: 'PAYMENT_CONFIRMED',
-
-                            fromStatus: payment.order.status,
-
-                            toStatus: nextStatus,
-
-                            actorType: 'ADMIN',
-
-                            actorId: adminId,
-
-                            description:
-                                payment.method === PaymentMethod.COD
-                                    ? 'Đã xác nhận thu tiền COD'
-                                    : 'Đã xác nhận thanh toán chuyển khoản',
-                        });
-
-                        const invoice =
-                            await this.invoices.issue(
-                                tx,
-                                payment.orderId,
-                            );
-
-                        const updatedPayment =
-                            await tx.payment
-                                .findUniqueOrThrow({
-                                    where: {
-                                        id: payment.id,
-                                    },
-                                });
-
-                        return {
-                            payment:
-                                PaymentResponseMapper
-                                    .toAdminResponse(
-                                        updatedPayment,
-                                    ),
-
-                            orderStatus: nextStatus,
-
-                            invoice,
-                        };
-                    },
-
-                    {
-                        isolationLevel:
-                            Prisma.TransactionIsolationLevel
-                                .Serializable,
-                    },
-                );
-            } catch (error) {
-                if (
-                    error instanceof
-                    Prisma.PrismaClientKnownRequestError
-                ) {
-                    if (error.code === 'P2002') {
-                        throw new ConflictException(
-                            'Mã giao dịch đã được sử dụng hoặc dữ liệu bị trùng',
-                        );
-                    }
-
-                    if (error.code === 'P2034') {
-                        continue;
-                    }
-                }
-
-                throw error;
-            }
+        if (!payment) {
+            throw new NotFoundException(
+                'Không tìm thấy thanh toán',
+            );
         }
 
-        throw new ConflictException(
-            'Thanh toán vừa thay đổi, vui lòng thử lại',
-        );
+        if (dto.receivedAmount !== payment.amount) {
+            throw new BadRequestException(
+                'Số tiền thực nhận không khớp',
+            );
+        }
+
+        if (
+            payment.method === PaymentMethod.BANK_TRANSFER &&
+            !transactionRef
+        ) {
+            throw new BadRequestException(
+                'Vui lòng nhập mã giao dịch ngân hàng',
+            );
+        }
+
+        // Idempotency
+        if (payment.status === PaymentStatus.PAID) {
+            if (payment.transactionRef !== transactionRef) {
+                throw new ConflictException(
+                    'Thanh toán đã được xác nhận bằng giao dịch khác',
+                );
+            }
+
+            const invoice =
+                await this.invoices.issue(
+                    tx,
+                    payment.orderId,
+                );
+
+            return {
+                payment:
+                    PaymentResponseMapper.toAdminResponse(
+                        payment,
+                    ),
+
+                orderStatus: payment.order.status,
+                invoice,
+            };
+        }
+
+        const strategy =
+            this.factory.getStrategy(payment.method);
+
+        const context =
+            this.createContext(payment);
+
+        strategy.validateConfirmation(context);
+
+        const nextStatus =
+            strategy.getNextOrderStatus(context);
+
+        const now = new Date();
+
+        // Claim Order trước Payment
+        const orderResult =
+            await tx.order.updateMany({
+                where: {
+                    id: payment.orderId,
+
+                    status: payment.order.status,
+
+                    ...(payment.method ===
+                        PaymentMethod.BANK_TRANSFER && {
+                        expiresAt: {
+                            gt: now,
+                        },
+                    }),
+                },
+
+                data: {
+                    status: nextStatus,
+                    expiresAt: null,
+                },
+            });
+
+        if (orderResult.count !== 1) {
+            throw new ConflictException(
+                'Đơn hàng đã thay đổi hoặc hết hạn',
+            );
+        }
+
+        const paymentResult =
+            await tx.payment.updateMany({
+                where: {
+                    id: payment.id,
+                    status: PaymentStatus.PENDING,
+                },
+
+                data: {
+                    status: PaymentStatus.PAID,
+                    transactionRef,
+                    confirmedBy: adminId,
+                    paidAt: now,
+                },
+            });
+
+        if (paymentResult.count !== 1) {
+            throw new ConflictException(
+                'Trạng thái thanh toán đã thay đổi',
+            );
+        }
+
+        await OrderHistoryWriter.write(tx, {
+            orderId: payment.orderId,
+
+            event: 'PAYMENT_CONFIRMED',
+
+            fromStatus: payment.order.status,
+            toStatus: nextStatus,
+
+            actorType: 'ADMIN',
+            actorId: adminId,
+
+            description:
+                payment.method === PaymentMethod.COD
+                    ? 'Đã xác nhận thu tiền COD'
+                    : 'Đã đối soát thanh toán chuyển khoản',
+        });
+
+        const invoice =
+            await this.invoices.issue(
+                tx,
+                payment.orderId,
+            );
+
+        const updatedPayment =
+            await tx.payment.findUniqueOrThrow({
+                where: {
+                    id: payment.id,
+                },
+            });
+
+        return {
+            payment:
+                PaymentResponseMapper.toAdminResponse(
+                    updatedPayment,
+                ),
+
+            orderStatus: nextStatus,
+            invoice,
+        };
     }
+
 }

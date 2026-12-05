@@ -65,6 +65,7 @@ export const ModelName = {
   Order: 'Order',
   OrderItem: 'OrderItem',
   OrderStatusHistory: 'OrderStatusHistory',
+  PaymentTransaction: 'PaymentTransaction',
   Payment: 'Payment',
   Product: 'Product',
   ProductImage: 'ProductImage',
@@ -304,6 +305,28 @@ export const OrderStatusHistoryScalarFieldEnum = {
 } as const
 
 export type OrderStatusHistoryScalarFieldEnum = (typeof OrderStatusHistoryScalarFieldEnum)[keyof typeof OrderStatusHistoryScalarFieldEnum]
+
+
+export const PaymentTransactionScalarFieldEnum = {
+  id: 'id',
+  paymentId: 'paymentId',
+  source: 'source',
+  transactionRef: 'transactionRef',
+  bankBin: 'bankBin',
+  accountNumber: 'accountNumber',
+  amount: 'amount',
+  description: 'description',
+  receivedAt: 'receivedAt',
+  status: 'status',
+  recordedBy: 'recordedBy',
+  reconciledBy: 'reconciledBy',
+  reconciledAt: 'reconciledAt',
+  resolutionNote: 'resolutionNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentTransactionScalarFieldEnum = (typeof PaymentTransactionScalarFieldEnum)[keyof typeof PaymentTransactionScalarFieldEnum]
 
 
 export const PaymentScalarFieldEnum = {

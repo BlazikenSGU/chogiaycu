@@ -64,3 +64,19 @@ enum OrderHistoryEvent {
   CANCELLED
   EXPIRED
 }
+
+enum PaymentTransactionSource {
+  MANUAL
+  BANK_WEBHOOK
+  BANK_STATEMENT
+}
+
+enum ReconciliationStatus {
+  UNMATCHED
+  MATCHED
+  AMOUNT_MISMATCH
+  EXPIRED
+  DUPLICATE
+  REVIEW_REQUIRED
+  RESOLVED
+}

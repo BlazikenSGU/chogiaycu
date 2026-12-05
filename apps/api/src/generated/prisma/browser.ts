@@ -88,6 +88,11 @@ export type OrderItem = Prisma.OrderItemModel
  */
 export type OrderStatusHistory = Prisma.OrderStatusHistoryModel
 /**
+ * Model PaymentTransaction
+ * 
+ */
+export type PaymentTransaction = Prisma.PaymentTransactionModel
+/**
  * Model Payment
  * 
  */

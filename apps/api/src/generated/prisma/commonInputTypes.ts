@@ -304,6 +304,40 @@ export type EnumOrderHistoryActorWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumOrderHistoryActorFilter<$PrismaModel>
 }
 
+export type EnumPaymentTransactionSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentTransactionSource | Prisma.EnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.PaymentTransactionSource[] | Prisma.ListEnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PaymentTransactionSource[] | Prisma.ListEnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPaymentTransactionSourceFilter<$PrismaModel> | $Enums.PaymentTransactionSource
+}
+
+export type EnumReconciliationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReconciliationStatus | Prisma.EnumReconciliationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReconciliationStatus[] | Prisma.ListEnumReconciliationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReconciliationStatus[] | Prisma.ListEnumReconciliationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReconciliationStatusFilter<$PrismaModel> | $Enums.ReconciliationStatus
+}
+
+export type EnumPaymentTransactionSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentTransactionSource | Prisma.EnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.PaymentTransactionSource[] | Prisma.ListEnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PaymentTransactionSource[] | Prisma.ListEnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPaymentTransactionSourceWithAggregatesFilter<$PrismaModel> | $Enums.PaymentTransactionSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPaymentTransactionSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPaymentTransactionSourceFilter<$PrismaModel>
+}
+
+export type EnumReconciliationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReconciliationStatus | Prisma.EnumReconciliationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReconciliationStatus[] | Prisma.ListEnumReconciliationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReconciliationStatus[] | Prisma.ListEnumReconciliationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReconciliationStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReconciliationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReconciliationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReconciliationStatusFilter<$PrismaModel>
+}
+
 export type EnumPaymentMethodFilter<$PrismaModel = never> = {
   equals?: $Enums.PaymentMethod | Prisma.EnumPaymentMethodFieldRefInput<$PrismaModel>
   in?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel>
@@ -690,6 +724,40 @@ export type NestedEnumOrderHistoryActorWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumOrderHistoryActorFilter<$PrismaModel>
   _max?: Prisma.NestedEnumOrderHistoryActorFilter<$PrismaModel>
+}
+
+export type NestedEnumPaymentTransactionSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentTransactionSource | Prisma.EnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.PaymentTransactionSource[] | Prisma.ListEnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PaymentTransactionSource[] | Prisma.ListEnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPaymentTransactionSourceFilter<$PrismaModel> | $Enums.PaymentTransactionSource
+}
+
+export type NestedEnumReconciliationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReconciliationStatus | Prisma.EnumReconciliationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReconciliationStatus[] | Prisma.ListEnumReconciliationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReconciliationStatus[] | Prisma.ListEnumReconciliationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReconciliationStatusFilter<$PrismaModel> | $Enums.ReconciliationStatus
+}
+
+export type NestedEnumPaymentTransactionSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentTransactionSource | Prisma.EnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.PaymentTransactionSource[] | Prisma.ListEnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PaymentTransactionSource[] | Prisma.ListEnumPaymentTransactionSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPaymentTransactionSourceWithAggregatesFilter<$PrismaModel> | $Enums.PaymentTransactionSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPaymentTransactionSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPaymentTransactionSourceFilter<$PrismaModel>
+}
+
+export type NestedEnumReconciliationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReconciliationStatus | Prisma.EnumReconciliationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReconciliationStatus[] | Prisma.ListEnumReconciliationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReconciliationStatus[] | Prisma.ListEnumReconciliationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReconciliationStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReconciliationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReconciliationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReconciliationStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumPaymentMethodFilter<$PrismaModel = never> = {
