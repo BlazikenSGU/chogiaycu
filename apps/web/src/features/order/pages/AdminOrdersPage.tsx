@@ -8,6 +8,7 @@ import {
     ChevronRight,
     RotateCcw,
     X,
+    ArrowRight,
 } from 'lucide-react';
 
 import {
@@ -41,21 +42,25 @@ import ResponsiveCollection from '../../../components/layout/ResponsiveCollectio
 import AdminOrderCard from '../components/AdminOrderCard';
 import AdminOrderActions from '../components/AdminOrderActions';
 import AdminOrderPayment from '../components/AdminOrderPayment';
+import ConfirmDialog from '../../../components/common/ConfirmDialog';
+
+interface PendingOrderStatus {
+    orderId: string;
+    orderNumber: string;
+    currentStatus: OrderStatus;
+    nextStatus: OrderStatus;
+}
 
 export default function AdminOrdersPage() {
     const { user } = useAuth();
     const queryClient = useQueryClient();
     const now = useCurrentTime();
-
     const [page, setPage] = useState<number>(1);
     const [search, setSearch] = useState<string>('');
     const [debouncedSearch, setDebouncedSearch] = useState('');
-
-    const [status, setStatus] =
-        useState<OrderStatus | ''>('');
-
-    const [selectedPayment, setSelectedPayment] =
-        useState<OrderPayment | null>(null);
+    const [status, setStatus] = useState<OrderStatus | ''>('');
+    const [selectedPayment, setSelectedPayment] = useState<OrderPayment | null>(null);
+    const [pendingStatus, setPendingStatus] = useState<PendingOrderStatus | null>(null);
 
     // Debounce search
     useEffect(() => {
@@ -151,7 +156,11 @@ export default function AdminOrdersPage() {
         }) => adminOrdersApi.updateStatus(id, status),
 
         onSuccess: () => {
-            notify.success('Đã cập nhật đơn hàng');
+            setPendingStatus(null);
+
+            notify.success(
+                'Đã cập nhật đơn hàng',
+            );
 
             void queryClient.invalidateQueries({
                 queryKey: ['admin-orders'],
@@ -173,23 +182,34 @@ export default function AdminOrdersPage() {
         setPage(1);
     }
 
+    function handleConfirmUpdateStatus() {
+        if (!pendingStatus || mutation.isPending) {
+            return;
+        }
+
+        mutation.mutate({
+            id: pendingStatus.orderId,
+            status: pendingStatus.nextStatus,
+        });
+    }
+
     function handleUpdateStatus(
         id: string,
         nextStatus: OrderStatus,
     ) {
         if (mutation.isPending) return;
 
-        if (
-            !window.confirm(
-                `Chuyển đơn sang ${ORDER_STATUS_LABELS[nextStatus]}?`,
-            )
-        ) {
-            return;
-        }
+        const order = orders.find(
+            item => item.id === id,
+        );
 
-        mutation.mutate({
-            id,
-            status: nextStatus,
+        if (!order) return;
+
+        setPendingStatus({
+            orderId: order.id,
+            orderNumber: order.orderNumber,
+            currentStatus: order.status,
+            nextStatus,
         });
     }
 
@@ -211,6 +231,52 @@ export default function AdminOrdersPage() {
 
     return (
         <div className="space-y-6">
+
+            {/* Confirm order status dialog */}
+            {pendingStatus && (
+                <ConfirmDialog
+                    open={true}
+                    title="Xác nhận cập nhật đơn hàng"
+                    description="Bạn có chắc chắn muốn chuyển trạng thái đơn hàng này không?"
+                    confirmText="Xác nhận"
+                    cancelText="Quay lại"
+                    loading={mutation.isPending}
+                    variant={
+                        pendingStatus.nextStatus === 'CANCELLED'
+                            ? 'danger'
+                            : 'default'
+                    }
+                    onClose={() => setPendingStatus(null)}
+                    onConfirm={handleConfirmUpdateStatus}
+                >
+                    <div className="space-y-4 rounded-xl border border-gray-100 bg-gray-50 p-4">
+                        <div>
+                            <p className="text-xs text-gray-500">
+                                Mã đơn hàng
+                            </p>
+
+                            <p className="mt-1 break-all text-xs font-semibold text-gray-900">
+                                {pendingStatus.orderNumber}
+                            </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-center gap-3">
+                            <OrderStatusBadge
+                                status={pendingStatus.currentStatus}
+                            />
+
+                            <ArrowRight
+                                size={17}
+                                className="shrink-0 text-gray-400"
+                            />
+
+                            <OrderStatusBadge
+                                status={pendingStatus.nextStatus}
+                            />
+                        </div>
+                    </div>
+                </ConfirmDialog>
+            )}
 
             {/* Confirm payment modal */}
             {selectedPayment && (
